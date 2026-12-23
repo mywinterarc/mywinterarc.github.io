@@ -1307,14 +1307,14 @@ body.isDragging *{-webkit-touch-callout:none}
 .rfSum small{color:var(--muted)}.rfSum .rfMiss{color:#B45309}
 /* v2.0.113 Trainingstage wählen */
 .swapMore .btn:disabled{opacity:.4}
-.dayStrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.dayStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 8px}
 .dayStrip::-webkit-scrollbar{display:none}
-.dayT{flex:0 0 94px;min-height:78px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:transform .2s var(--swift)}
+.dayT{min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:transform .2s var(--swift)}
 .dayT:active{transform:scale(.95)}
 .dayT small{font-size:11.5px;color:var(--muted)}
 .dayT b{font-size:13.5px;line-height:1.2;flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .dayT span{font-size:11.5px;font-weight:700;color:var(--muted)}
-.dayT.done span{color:var(--done)}.dayT.drop{opacity:.55}
+.dayT.done span{color:var(--done)}.dayT.drop,.dayT.past{opacity:.6}
 .dayT.open{border:1.5px dashed #F59E0B;background:color-mix(in srgb,#F59E0B 12%,var(--bg))}
 .dayT.open span{color:color-mix(in srgb,#F59E0B 72%,var(--ink))}
 .dayT.cur{background:var(--accent);border-color:var(--accent)}
@@ -3170,7 +3170,8 @@ function openBackfill(day){
     const b=el("button","btn wide","Nachtragen");
     b.addEventListener("click",()=>{ const d=iD.value, u=sel.value; if(!d){ toast("Bitte Tag wählen"); return; }
       const extra={}; const m=parseInt(iM.value,10); if(m>0) extra.min=m;
-      if(u===SEQ[state.train.idx%SEQ.length]){ advance(u,d,extra); } else { const pk=curPick(), ms=missedList().find(x=>x.u===u), key=pk&&pk.u===u&&pk.mk||(ms&&skipKey(ms)); if(key) extra.mk=key; if(pk&&pk.u===u) delete state.train.pick; state.train.log.push(Object.assign({d,u},extra)); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); persist(); render(); }
+      const M=missedList().filter(x=>x.u===u), same=M.find(x=>x.d===d);
+      if(u===SEQ[state.train.idx%SEQ.length] && !same){ advance(u,d,extra); } else { const pk=curPick(), ms=same||M[0], key=same?skipKey(same):pk&&pk.u===u&&pk.mk||(ms&&skipKey(ms)); if(key) extra.mk=key; if(pk&&pk.u===u) delete state.train.pick; state.train.log.push(Object.assign({d,u},extra)); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); persist(); render(); }
       closeSheet(); toast((u==="P"?"Pause":"Einheit "+u)+" am "+fmtDate(d)+" nachgetragen"); });
     p.append(b);
   });
@@ -7541,8 +7542,8 @@ function liveRemove(u,i,name){
 // v2.0.113: Trainingstage frei wählen. Übersprungenes bleibt offen und kann nachgeholt werden, der Plan läuft danach normal weiter.
 const skipKey=e=>e.d+"|"+e.u+"|"+(e.ts||"");
 function curPick(){ const p=state.train.pick; return p && p.plan===P().plan && UNITS[p.u] && p.d===activeDay() ? p : null; }
-function caughtUp(s){ const L=state.train.log, key=skipKey(s), once=SEQ.filter(x=>x===s.u).length<2;
-  return L.some(e=>!e.skip && (e.mk===key || (e.u===s.u && !e.mk && ((e.d>s.d && (!e.adv || once)) || (e.d===s.d && !e.adv))))); }
+function caughtUp(s){ const L=state.train.log, key=skipKey(s);
+  return L.some(e=>!e.skip && e.u===s.u && (e.mk===key || (e.mk && e.mk.slice(0,10)>=s.d) || (!e.mk && (e.d>s.d || (e.d===s.d && !e.adv))))); }
 // Eintrag zu einem vergangenen Tag der laufenden Runde
 function slotEntry(i, cur, adv){ let b=null; adv.forEach(e=>{ if(e.slot===i && e.u===SEQ[i] && e.plan===P().plan && (!b || e.at>b.at)) b=e; }); if(b) return b; const x=adv[cur-1-i]; return x && x.slot==null && x.u===SEQ[i] ? x : null; }
 function roundEntries(){ const cur=state.train.idx%SEQ.length, adv=state.train.log.filter(e=>e.adv); return SEQ.map((u,i)=>i<cur?slotEntry(i,cur,adv):null); }
@@ -7551,10 +7552,22 @@ function missedList(){ const from=addDays(calToday(),-14), R=new Set(roundEntrie
 function roundDays(){
   const n=SEQ.length, cur=state.train.idx % n, R0=roundEntries(), miss=missedList(), pk=curPick(), used=new Set();
   const days=SEQ.map((u,i)=>{ let st = i>cur?"next":i===cur?(pk?"wait":"cur"):"done", e=null;
-    if(i<cur){ const x=R0[i]; if(x){ e=x; if(x.skip){ if(miss.includes(x)){ st="open"; used.add(x); } else st = x.drop ? "drop" : "done"; } } }
+    if(i<cur){ const x=R0[i]; if(x){ e=x; if(x.skip){ if(miss.includes(x)){ st="open"; used.add(x); } else st = x.drop ? "drop" : "done"; } } else st="past"; }
     if(pk && pk.mk && e && skipKey(e)===pk.mk) st="cur"; else if(pk && !pk.mk && pk.slot===i) st="cur";
     return {i,u,st,e}; });
   return {days, cur, old:miss.filter(m=>!used.has(m)), pk};
+}
+// Jedes Training genau einmal, ohne Ruhetage. Was heute dran ist, steht nicht noch einmal als offen da.
+function dayTiles(){
+  const R=roundDays(), L=[], today=SEQ[R.cur], miss=missedList(), adv=state.train.log.filter(e=>e.adv), from=R.cur && adv[R.cur-1] ? adv[R.cur-1].d : addDays(calToday(),-7);
+  SEQ.forEach((u,i)=>{ if(u==="P" || L.some(x=>x.u===u)) return; const D=R.days.filter(x=>x.u===u), no=L.length+1; let x;
+    if(R.pk ? R.pk.u===u : today===u) x={i:R.pk&&R.pk.slot!=null?R.pk.slot:u===today?R.cur:i, st:"cur"};
+    else if(today===u) x={i:R.cur, st:"wait"};
+    else { const m=miss.filter(e=>e.u===u).sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0))[0], nx=D.find(d=>d.st==="next"), old=D.filter(d=>d.i<R.cur).pop();
+      x = m ? {i, st:"open", e:m} : nx ? {i:nx.i, st:"next"} : {i:old?old.i:i, st:old?old.st:"past", e:old&&old.e};
+      if((x.st==="past"||x.st==="drop") && state.train.log.some(e=>!e.skip && e.u===u && e.d>=(x.e?x.e.d:from))) x.st="done"; }
+    L.push(Object.assign(x,{u,no})); });
+  return {L, pk:R.pk, today};
 }
 const dayName=u=>u==="P"?"Ruhetag":(UNITS[u]?UNITS[u].t:u);
 const dayShort=u=>{ const n=dayName(u), m=n.match(/^(\w{1,2}):\s*([^:,(]+)/); return m ? m[2].trim()+" "+m[1] : n.split(/[:,(]/)[0].trim(); };
@@ -7573,41 +7586,35 @@ function tapDay(x){
   if(x.u==="P"){ toast("Ruhetag ist schon vorbei"); return; }
   if(x.st==="open") pickUnit(x.u,{mk:skipKey(x.e)}); else pickUnit(x.u,{slot:x.i});
 }
-const DAY_ST={done:"✓ fertig", open:"offen", cur:"heute", wait:"danach", next:"kommt", drop:"ausgelassen"};
+const DAY_ST={done:"✓ fertig", open:"offen", cur:"heute", wait:"danach", next:"kommt", drop:"ausgelassen", past:"vorbei"};
 function renderDays(){
-  const box=$("seq"); if(!box) return; const sl=box.dataset.on?box.scrollLeft:null; box.className="dayStrip"; box.innerHTML=""; const R=roundDays();
-  const tile=(x,top)=>{ const b=el("button","dayT "+x.st); b.type="button"; b.append(el("small",null,top), el("b",null,dayShort(x.u)), el("span",null,DAY_ST[x.st])); b.setAttribute("aria-label",top+", "+dayName(x.u)+", "+DAY_ST[x.st]); if(x.st==="cur") b.setAttribute("aria-current","true"); b.addEventListener("click",()=>tapDay(x)); box.append(b); return b; };
-  R.old.slice().reverse().forEach(e=>tile({u:e.u, st:R.pk&&R.pk.mk===skipKey(e)?"cur":"open", e}, "vom "+fmtDate(e.d)));
-  R.days.forEach(x=>tile(x,"Tag "+(x.i+1)));
+  const box=$("seq"); if(!box) return; box.className="dayStrip"; box.innerHTML=""; const T=dayTiles();
+  T.L.forEach(x=>{ const top=x.st==="open"?"vom "+fmtDate(x.e.d):"Training "+x.no, b=el("button","dayT "+x.st); b.type="button"; b.append(el("small",null,top), el("b",null,dayShort(x.u)), el("span",null,DAY_ST[x.st])); b.setAttribute("aria-label",top+", "+dayName(x.u)+", "+DAY_ST[x.st]); if(x.st==="cur") b.setAttribute("aria-current","true"); b.addEventListener("click",()=>tapDay(x)); box.append(b); });
   let h=$("dayHint"); if(!h){ h=el("div","note"); h.id="dayHint"; box.after(h); }
-  const no=missedList().length; h.textContent = R.pk ? "Heute außer der Reihe. Danach geht es mit "+dayShort(SEQ[R.cur])+" weiter." : no ? no+(no===1?" Tag ist":" Tage sind")+" noch offen. Antippen und nachholen, der Plan wartet so lange." : "Tippe einen Tag an, wenn du heute etwas anderes machen willst.";
-  const c=box.querySelector(".cur")||box.querySelector(".wait");
-  const key=c?[...box.children].indexOf(c)+"|"+box.children.length:""; const center=()=>{ if(c && box.clientWidth) { box.scrollLeft=c.offsetLeft-box.offsetLeft-(box.clientWidth-c.offsetWidth)/2; box.dataset.on=key; } };
-  if(sl!=null && box.dataset.on===key) box.scrollLeft=sl; else { delete box.dataset.on; center(); if(!box.dataset.on) requestAnimationFrame(center); }
+  const no=T.L.filter(x=>x.st==="open").length, rest=T.today==="P";
+  h.textContent = T.pk ? (rest?"Heute wäre laut Plan Ruhetag. Mit Überspringen gehst du dahin zurück.":"Heute außer der Reihe. Danach geht es mit "+dayShort(T.today)+" weiter.") : (rest?"Heute ist Ruhetag. ":"")+(no ? no+(no===1?" Training ist":" Trainings sind")+" noch offen. Antippen, wenn du es heute nachholen willst." : rest ? "Tippe ein Training an, wenn du trotzdem willst." : "Tippe ein anderes Training an, wenn du heute tauschen willst.");
 }
 openDaySwap=function(){
   if(liveRun()){ toast("Erst das laufende Training beenden"); return; }
-  const R=roundDays(), rec=recentMuscles(activeDay());
+  const T=dayTiles(), rec=recentMuscles(activeDay());
   openSheet(p=>{
     sheetHead(p,"📅 Trainingstag wählen");
     const info=u=>{ const ms=unitMuscles(u), hit=ms.filter(m=>rec[m]!=null); return {ms,hit,load:hit.reduce((t,m)=>t+(rec[m]===1?2:1),0)/Math.max(1,ms.length)}; };
-    const open=R.old.map(e=>({u:e.u,st:"open",e,sub:"übersprungen am "+fmtDate(e.d)})).concat(R.days.filter(x=>x.st==="open").map(x=>Object.assign({sub:"Tag "+(x.i+1)+", übersprungen am "+fmtDate(x.e.d)},x)));
-    const uniq=(L)=>{ const s=new Set(); return L.filter(x=>{ if(s.has(x.u)) return false; s.add(x.u); return true; }); };
-    const next=uniq(R.days.filter(x=>x.st==="next"&&x.u!=="P"&&(R.pk||x.u!==SEQ[R.cur]))).map(x=>Object.assign({sub:"Tag "+(x.i+1)},x));
-    const wait=R.days.filter(x=>x.st==="wait"&&x.u!=="P").map(x=>Object.assign({sub:"laut Plan heute"},x));
-    const done=uniq(R.days.filter(x=>(x.st==="done"||x.st==="drop")&&x.u!=="P")).map(x=>Object.assign({sub:"Tag "+(x.i+1)},x));
+    const by=(sts,f)=>T.L.filter(x=>sts.includes(x.st)).map(x=>Object.assign({},x,{sub:f(x)}));
+    const open=by(["open"],x=>"übersprungen am "+fmtDate(x.e.d)), next=by(["next"],x=>"Training "+x.no), wait=by(["wait"],()=>"laut Plan heute"), done=by(["done"],x=>"Training "+x.no), gone=by(["drop","past"],x=>"Training "+x.no+", nicht gemacht");
     const all=open.concat(wait,next); const best=all.length>1?all.slice().sort((a,b)=>info(a.u).load-info(b.u).load)[0]:null;
     let n=0; const group=(t,hint,L)=>{ if(!L.length) return; p.append(el("div","cat",t)); if(hint) p.append(el("div","note",hint)); const box=el("div","swapDays");
       L.forEach(o=>{ const f=info(o.u), wrap=el("div","sdWrap"), b=el("button","sdRow"+(o===best?" best":"")); b.type="button"; b.style.setProperty("--i",n++); const tx=el("div"); tx.append(el("b",null,UNITS[o.u].t));
         const ch=el("div","sdChips"); f.ms.slice(0,5).forEach(m=>ch.append(el("span","trChip"+(rec[m]!=null?" sore":""),(MUSCLE_EMO[m]||"")+" "+m))); tx.append(ch);
         tx.append(el("small",null,o.sub+" · "+(f.hit.length?(o===best?"am wenigsten belastet, ":"")+f.hit.join(", ")+" "+(Math.min(...f.hit.map(m=>rec[m]))===1?"gestern":"vorgestern")+" trainiert":o===best?"frisch, passt heute am besten":"frische Muskeln")));
         b.append(tx, el("span","sdGo","›")); b.onclick=()=>tapDay(o); wrap.append(b);
-        if(o.st==="open"){ const d=el("button","zx","×"); d.type="button"; d.setAttribute("aria-label","Nicht nachholen: "+UNITS[o.u].t); d.onclick=()=>{ o.e.drop=true; afterPick(dayShort(o.u)+" ausgelassen", ()=>{ delete o.e.drop; }); }; wrap.append(d); }
+        if(o.st==="open"){ const d=el("button","zx","×"); d.type="button"; d.setAttribute("aria-label","Nicht nachholen: "+UNITS[o.u].t); d.onclick=()=>{ const M=missedList().filter(e=>e.u===o.u); M.forEach(e=>{ e.drop=true; }); afterPick(dayShort(o.u)+" ausgelassen", ()=>{ M.forEach(e=>{ delete e.drop; }); }); }; wrap.append(d); }
         box.append(wrap); }); p.append(box); };
     group("Noch offen","Übersprungen und nicht nachgeholt. × lässt es endgültig weg.",open);
     group("Laut Plan",null,wait);
     group("Kommt noch","Tauscht mit heute den Platz, es fällt nichts weg.",next);
     group("Schon gemacht","Nochmal als Extra. Der Plan bleibt stehen.",done);
+    group("Nicht gemacht","Geht trotzdem noch. Der Plan bleibt stehen.",gone);
     if(Object.keys(rec).length) p.append(el("div","note","Orange: in den letzten zwei Tagen trainiert. Bei Muskelkater lieber etwas ohne diese Muskeln."));
     if(seqSwaps().length){ const rs=el("button","link","Reihenfolge wieder wie im Plan"); rs.onclick=()=>{ delete state.train.swaps; delete state.train.pick; applyPlan(); afterPick("Reihenfolge wieder wie im Plan"); }; p.append(rs); }
   }, "daySwap");
