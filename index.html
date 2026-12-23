@@ -1933,8 +1933,8 @@ function openPlanEditor(id){
       p.append(el("div","cat","Reihenfolge"), el("div","note","So dreht sich dein Plan weiter, Pause ist ein Ruhetag. Antippen fügt hinten an, × entfernt."));
       const sq=el("div","chips"); sq.style.flexWrap="wrap"; pl.seq.forEach((k,i)=>{ const b=el("button",null,(k==="P"?"Pause":(pl.units[k]||{}).t||k)+" ×"); b.addEventListener("click",()=>{ pl.seq.splice(i,1); draw(); }); sq.append(b); }); p.append(sq);
       const add=el("div","chips"); add.style.flexWrap="wrap"; Object.entries(pl.units).map(([k,u])=>[k,u.t]).concat([["P","Pause"]]).forEach(([k,t])=>{ const b=el("button",null,"+ "+t); b.addEventListener("click",()=>{ pl.seq.push(k); draw(); }); add.append(b); }); p.append(add);
-      const sv=el("button","btn wide","Speichern und nutzen"); sv.addEventListener("click",()=>{ if(!pl.seq.some(k=>k!=="P")){ toast("Bitte mindestens eine Einheit in die Reihenfolge"); return; } pl.n=(pl.n||"Mein Plan").trim(); state.myPlans[pid]=pl; P().plan=pid; state.train.idx=0; applyPlan(); persist(); closeSheet(); render(); toast("Plan „"+pl.n+"“ aktiv"); }); p.append(sv);
-      if(ex){ const dl=el("button","link warnlink","Plan löschen"); dl.addEventListener("click",()=>{ delete state.myPlans[pid]; delete PLANS[pid]; if(P().plan===pid){ P().plan="win"; state.train.idx=0; } applyPlan(); persist(); closeSheet(); render(); toast("Plan gelöscht"); }); p.append(dl); }
+      const sv=el("button","btn wide","Speichern und nutzen"); sv.addEventListener("click",()=>{ if(!pl.seq.some(k=>k!=="P")){ toast("Bitte mindestens eine Einheit in die Reihenfolge"); return; } pl.n=(pl.n||"Mein Plan").trim(); state.myPlans[pid]=pl; P().plan=pid; newRound(); applyPlan(); persist(); closeSheet(); render(); toast("Plan „"+pl.n+"“ aktiv"); }); p.append(sv);
+      if(ex){ const dl=el("button","link warnlink","Plan löschen"); dl.addEventListener("click",()=>{ delete state.myPlans[pid]; delete PLANS[pid]; if(P().plan===pid){ P().plan="win"; newRound(); } applyPlan(); persist(); closeSheet(); render(); toast("Plan gelöscht"); }); p.append(dl); }
     };
     draw();
   });
@@ -1947,7 +1947,7 @@ function openPlans(){
     const draw=()=>{ box.innerHTML=""; const q=normTxt(iq.value);
       Object.entries(PLANS).filter(([k,x])=>!q || normTxt(x.n+" "+x.d+" "+x.lvl+" "+x.pw).includes(q)).forEach(([k,x])=>{ const cur=(P().plan||"win")===k; const r=el("div","recrow"), tt=el("div","tt"); const top=el("div","between"); top.append(el("b",null,x.n), el("span","lvl "+(cur?"l1":"l3"), cur?"aktiv":x.pw+" × pro Woche"));
         tt.append(top, el("div","note",x.d+" Niveau: "+x.lvl+"."), el("div","note",[...new Set(x.seq.filter(u=>u!=="P"))].map(u=>UNITS[u].t).join(" · "))); r.append(tt);
-        const bc=el("div"); bc.style.cssText="display:flex;flex-direction:column;gap:6px"; if(!cur){ const b=el("button","btn small","Wählen"); b.addEventListener("click",()=>{ P().plan=k; state.train.idx=0; applyPlan(); persist(); closeSheet(); render(); toast("Plan: "+x.n); }); bc.append(b); }
+        const bc=el("div"); bc.style.cssText="display:flex;flex-direction:column;gap:6px"; if(!cur){ const b=el("button","btn small","Wählen"); b.addEventListener("click",()=>{ P().plan=k; newRound(); applyPlan(); persist(); closeSheet(); render(); toast("Plan: "+x.n); }); bc.append(b); }
         if(x.mine){ const e=el("button","btn small ghost","Bearbeiten"); e.addEventListener("click",()=>{ closeSheet(); setTimeout(()=>openPlanEditor(k),250); }); bc.append(e); }
         else { const cp=el("button","link","Kopieren"); cp.style.fontSize="12px"; cp.addEventListener("click",()=>{ state.myPlans=state.myPlans||{}; const id="p"+Date.now().toString(36), units={}, map={}; [...new Set(x.seq.filter(u=>u!=="P"))].forEach((u,i)=>{ const nk=id+"_"+(i+1); map[u]=nk; units[nk]={t:UNITS[u].t, s:JSON.parse(JSON.stringify(UNITS[u].s))}; }); state.myPlans[id]={n:x.n+" (meins)", d:"Kopie von "+x.n+", frei änderbar.", units, seq:x.seq.map(u=>u==="P"?"P":map[u])}; applyPlan(); persist(); closeSheet(); setTimeout(()=>openPlanEditor(id),250); }); bc.append(cp); }
         r.append(bc); box.append(r); }); };
@@ -2354,7 +2354,7 @@ function widgetPush(){ clearTimeout(widgetT); widgetT=setTimeout(async ()=>{ try
   await Prefs.set({key:"widget", value:JSON.stringify(data)}); const WB=plug("WidgetBridge"); if(WB && WB.update) await WB.update();
 }catch(e){} }, 1500); }
 function render(){ try{ v106Labels(); }catch(e){ console.error(e); } try{ v98Sync(); }catch(e){ console.error(e); } try{ requestAnimationFrame(()=>{ try{ decorateTraining(); }catch(e){ console.error(e); } try{ v98Post(); }catch(e){ console.error(e); } try{ v99Sortables(); }catch(e){ console.error(e); } try{ v100Post(); }catch(e){ console.error(e); } try{ v101Post(); }catch(e){ console.error(e); } try{ v106Post(); }catch(e){ console.error(e); } try{ v92Post(); }catch(e){ console.error(e); } }); }catch(e){} try{ renderTrainRules(); }catch(e){} try{ renderSleepCard(); }catch(e){} try{ renderAlarmCard(); }catch(e){}
-  try{ v103Once(); }catch(e){} applyPlan(); applyTheme(); STEP_GOAL = Number(P().stepGoal)||8000; widgetPush(); setTimeout(checkBadges, 50);
+  try{ v103Once(); }catch(e){} applyPlan(); try{ settlePlan(); }catch(e){ console.error(e); } applyTheme(); STEP_GOAL = Number(P().stepGoal)||8000; widgetPush(); setTimeout(checkBadges, 50);
   const k = activeDay(), w = planWeek(k), ph = phase(w);
   $("dateLabel").textContent = (P().name ? "Hi "+P().name+" · " : "") + parseKey(k).toLocaleDateString("de-DE",{weekday:"long", day:"numeric", month:"long"}) + (k!==calToday() ? " · Schicht läuft noch" : "");
   $("weekLabel").textContent = w===0 ? "Start in "+dayDiff(k, startKey())+" Tagen" : "Woche "+w+" von "+(P().weeks||22);
@@ -3054,7 +3054,7 @@ function renderTraining(k, ph){
       const st=el("button","btn","Training starten"); st.addEventListener("click",()=>startLive(u,k,ph)); btns.appendChild(st);
       const hs=el("button","btn ghost","🏠 Zu Hause"); hs.addEventListener("click",()=>startHome(u,k,ph)); btns.appendChild(hs);
       const b=el("button","btn ghost","Überspringen"); b.addEventListener("click",()=>{ if(curPick()){ const o=state.train.pick; delete state.train.pick; afterPick("Doch nicht. Heute wieder: "+dayShort(SEQ[state.train.idx%SEQ.length]), ()=>{ state.train.pick=o; }); return; } advance(u,k,{skip:true, ts:Date.now()}); toast(dayShort(u)+" übersprungen, bleibt offen zum Nachholen",undoLast); }); btns.appendChild(b);
-      const s=el("button","btn ghost","Heute Pause"); s.addEventListener("click",()=>{ state.train.log.unshift({d:k,u:"P"}); state.train.log=state.train.log.slice(0,300); persist(); render(); toast("Pause eingetragen, Einheit "+u+" bleibt dran",undoLast); }); btns.appendChild(s);
+      const s=el("button","btn ghost","Heute Pause"); s.addEventListener("click",()=>{ state.train.log.unshift({d:k,u:"P",nt:Date.now()}); state.train.log=state.train.log.slice(0,300); persist(); render(); toast("Pause eingetragen, Einheit "+u+" bleibt dran",undoLast); }); btns.appendChild(s);
     }
   }
   const wl=$("warmup"); wl.innerHTML=""; WARM.forEach(t=>{ const li=el("li","item nt"); li.append(el("span",null,t)); wl.appendChild(li); });
@@ -3153,9 +3153,9 @@ function openSwap(u,i,hand){
 }
 function advance(u,k,extra){
   const pk=state.train.pick, mine=pk && pk.u===u && pk.d===k && pk.plan===P().plan && !(extra&&extra.skip);
-  const e=Object.assign({d:k,u,adv:u!=="Q" && !mine && u===SEQ[state.train.idx%SEQ.length]}, extra||{}); if(mine){ if(pk.mk) e.mk=pk.mk; delete state.train.pick; }
+  const e=Object.assign({d:k,u,adv:u!=="Q" && !mine && u===SEQ[state.train.idx%SEQ.length], nt:Date.now()}, extra||{}); if(mine){ if(pk.mk) e.mk=pk.mk; delete state.train.pick; }
   state.train.log.unshift(e); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); state.train.log=state.train.log.slice(0,300);
-  if(e.adv){ e.slot=state.train.idx%SEQ.length; e.plan=P().plan; e.at=Date.now(); state.train.idx=(state.train.idx+1)%SEQ.length; if(state.train.idx===0 && state.train.swaps){ e.sw=state.train.swaps; delete state.train.swaps; applyPlan(); } }
+  if(e.adv){ stepOn(e); }
   const sh=state.shift[k]; if(u!=="P" && sh){ const i=TPL[sh].findIndex(x=>x[2]==="gym"); if(i>=0) dayChecks(k)["gym@"+i]=true; }
   persist(); render(); if(!extra) toast(u==="P"?"Pause erledigt":"Einheit "+u+" erledigt. Stark.",undoLast);
 }
@@ -3171,7 +3171,7 @@ function openBackfill(day){
     b.addEventListener("click",()=>{ const d=iD.value, u=sel.value; if(!d){ toast("Bitte Tag wählen"); return; }
       const extra={}; const m=parseInt(iM.value,10); if(m>0) extra.min=m;
       const M=missedList().filter(x=>x.u===u), same=M.find(x=>x.d===d);
-      if(u===SEQ[state.train.idx%SEQ.length] && !same){ advance(u,d,extra); } else { const pk=curPick(), ms=same||M[0], key=same?skipKey(same):pk&&pk.u===u&&pk.mk||(ms&&skipKey(ms)); if(key) extra.mk=key; if(pk&&pk.u===u) delete state.train.pick; state.train.log.push(Object.assign({d,u},extra)); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); persist(); render(); }
+      if(u===SEQ[state.train.idx%SEQ.length] && !same){ advance(u,d,extra); } else { const pk=curPick(), ms=same||M[0], key=same?skipKey(same):pk&&pk.u===u&&pk.mk||(ms&&skipKey(ms)); if(key) extra.mk=key; if(pk&&pk.u===u) delete state.train.pick; state.train.log.push(Object.assign({d,u,nt:Date.now()},extra)); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); persist(); render(); }
       closeSheet(); toast((u==="P"?"Pause":"Einheit "+u)+" am "+fmtDate(d)+" nachgetragen"); });
     p.append(b);
   });
@@ -3179,7 +3179,7 @@ function openBackfill(day){
 
 // ---------- Laufendes Training
 const REST_ID=7001;
-function liveRun(){ const r=state.train.run; return r && r.ex && Date.now()-r.t < 12*3600000 ? r : null; }
+function liveRun(){ const r=state.train.run; return r && r.ex && (Date.now()-r.t < 12*3600000 || r.ex.some(x=>x.done || (x.sets||[]).some(z=>z.done))) ? r : null; }
 function restDefault(r){ return !r ? 120 : r.lo<=8 ? 150 : r.lo<=10 ? 120 : 90; }
 function startLive(u,k,ph){
   const setup=unitSetup(u,k,ph);
@@ -4899,7 +4899,7 @@ function openSettings(first){
     if(!first){ const tb=el("button","btn ghost small","Kurze Tour nochmal ansehen"); tb.addEventListener("click",()=>{ closeSheet(); const h=document.querySelector('nav.tabs [data-tab="heute"]'); if(h) h.click(); setTimeout(()=>startTour(0),450); }); p.append(tb); }
     { const ls=el("label","f","Schrittziel pro Tag"), ss=el("select"); [6000,8000,10000,12000].forEach(v=>{ const o=el("option",null,v.toLocaleString("de-DE")); o.value=v; ss.append(o); }); ss.value=String(pr.stepGoal||8000); ss.addEventListener("change",()=>{ P().stepGoal=Number(ss.value); persist(); }); ls.append(ss); p.append(ls); }
     sec("Trainingsplan");
-    { const ls=el("label","f","Plan"), ss=el("select"); Object.entries(PLANS).forEach(([k,x])=>{ const o=el("option",null,x.n+" ("+x.pw+" × pro Woche, "+x.lvl+")"); o.value=k; ss.append(o); }); ss.value=pr.plan||"win"; ss.addEventListener("change",()=>{ P().plan=ss.value; state.train.idx=0; applyPlan(); persist(); toast("Plan: "+PLANS[ss.value].n); }); ls.append(ss); p.append(ls); p.append(el("div","note","Im Training unter „Plan wechseln“ siehst du alle Pläne mit Beschreibung.")); }
+    { const ls=el("label","f","Plan"), ss=el("select"); Object.entries(PLANS).forEach(([k,x])=>{ const o=el("option",null,x.n+" ("+x.pw+" × pro Woche, "+x.lvl+")"); o.value=k; ss.append(o); }); ss.value=pr.plan||"win"; ss.addEventListener("change",()=>{ P().plan=ss.value; newRound(); applyPlan(); persist(); toast("Plan: "+PLANS[ss.value].n); }); ls.append(ss); p.append(ls); p.append(el("div","note","Im Training unter „Plan wechseln“ siehst du alle Pläne mit Beschreibung.")); }
     sec("Kohlenhydrate");
     const tcc=el("div"); let cc=P().carbCycle!==false; const sCC=toggleRow(tcc,"An Trainingstage anpassen", cc, null, "Ruhetag: 60 g weniger Kohlenhydrate. Trainingstag: etwas mehr. Über die Woche gleich viel, Eiweiß bleibt immer gleich."); sCC.addEventListener("click",()=>{ cc=!cc; sCC.setAttribute("aria-checked",cc?"true":"false"); P().carbCycle=cc; persist(); }); p.append(tcc);
     sec("Daten aus anderen Apps");
@@ -4980,10 +4980,10 @@ $("wSave").addEventListener("click",()=>{
   if(!(v>30 && v<250)){ toast("Bitte ein gültiges Gewicht eingeben"); return; }
   wLogAdd(Date.now(), v, "von Hand"); wDay(calToday()); $("wInput").value=""; toast(kg(v)+" kg für heute gespeichert"); $("wInput").blur(); persist(); render(); toast("Gewicht gespeichert");
 });
-function undoLast(){ const e=state.train.log.shift(); if(!e) return; if(e.adv) undoAdv(e); (e.ex||[]).forEach(n=>{ const arr=state.lifts[n]; if(!arr) return; const s=arr.find(x=>x.d===e.d); if(s){ arr.splice(arr.indexOf(s),1); if(!arr.length) delete state.lifts[n]; } }); persist(); render(); }
-$("undoTrain").addEventListener("click",()=>{ const e=state.train.log.shift(); if(!e) return; const idx0=state.train.idx; if(e.adv) undoAdv(e);
+function undoLast(){ const e=takeLast(); if(!e) return; if(e.adv) undoAdv(e); (e.ex||[]).forEach(n=>{ const arr=state.lifts[n]; if(!arr) return; const s=arr.find(x=>x.d===e.d); if(s){ arr.splice(arr.indexOf(s),1); if(!arr.length) delete state.lifts[n]; } }); persist(); render(); }
+$("undoTrain").addEventListener("click",()=>{ const snap=JSON.stringify(state.train); const e=takeLast(); if(!e) return; if(e.adv) undoAdv(e);
   const removed={}; (e.ex||[]).forEach(n=>{ const arr=state.lifts[n]; if(!arr) return; const s=arr.find(x=>x.d===e.d); if(s){ removed[n]=s; arr.splice(arr.indexOf(s),1); if(!arr.length) delete state.lifts[n]; } });
-  persist(); render(); toast("Eintrag vom "+fmtDate(e.d)+" zurückgenommen"+(Object.keys(removed).length?", samt Sätzen":""),()=>{ state.train.log.unshift(e); state.train.idx=idx0; if(e.sw){ delete state.train.swaps; applyPlan(); } Object.entries(removed).forEach(([n,s])=>insertLift(n,s)); persist(); render(); }); });
+  persist(); render(); toast("Eintrag vom "+fmtDate(e.d)+" zurückgenommen"+(Object.keys(removed).length?", samt Sätzen":""),()=>{ state.train=JSON.parse(snap); applyPlan(); Object.entries(removed).forEach(([n,s])=>insertLift(n,s)); persist(); render(); }); });
 $("backfill").addEventListener("click",()=>openBackfill());
 $("notifAllow").addEventListener("click", async ()=>{ if(!LN) return; try{ await LN.requestPermissions(); }catch(e){} await refreshPerm(); render(); scheduleAll(); });
 $("notifTest").addEventListener("click", async ()=>{ if(!LN) return; try{ await LN.schedule({notifications:[{id:9999, title:"Test von Winterarc", body:"So sehen deine Erinnerungen aus.", channelId:"plan", schedule:{at:new Date(Date.now()+10000), allowWhileIdle:true}}]}); toast("Kommt in 10 Sekunden"); }catch(e){ toast("Test hat nicht geklappt"); } });
@@ -5131,7 +5131,7 @@ function renderTodayCard(k){
     B("wbtn","▶ Training starten",()=>startLive(u,k,ph));
     B("gbtn","🏠 Zu Hause",()=>startHome(u,k,ph));
     B("gbtn","Was anderes machen",openQuickStart);
-    B("gbtn","Heute Pause",()=>{ state.train.log.unshift({d:k,u:"P"}); state.train.log=state.train.log.slice(0,300); persist(); render(); toast("Pause eingetragen, "+unit.t+" bleibt dran",undoLast); }); }
+    B("gbtn","Heute Pause",()=>{ state.train.log.unshift({d:k,u:"P",nt:Date.now()}); state.train.log=state.train.log.slice(0,300); persist(); render(); toast("Pause eingetragen, "+unit.t+" bleibt dran",undoLast); }); }
   tc.append(btns); box.append(el("span","shine"), tc, mascotEl(mood,"bob"));
 }
 
@@ -5171,7 +5171,7 @@ function renderWeekStrip(){
   if(d<=today){ const bb=el("div","dayBtns");
     const a=el("button","main","Einheit nachtragen"); a.addEventListener("click",()=>openBackfill(d));
     const hasP=es.some(e=>e.u==="P"), r=el("button",null,"Ruhetag"); r.setAttribute("aria-pressed",hasP?"true":"false");
-    r.addEventListener("click",()=>{ if(!hasP){ openFreeDay(d,"rest"); return; } if(hasP){ const rm=state.train.log.filter(e=>e.d===d && e.u==="P"); rm.forEach(e=>{ if(e.adv) undoAdv(e); }); state.train.log=state.train.log.filter(e=>!(e.d===d && e.u==="P")); } else { state.train.log.push({d,u:"P"}); state.train.log.sort((x,y)=>y.d.localeCompare(x.d)); } persist(); render(); });
+    r.addEventListener("click",()=>{ if(!hasP){ openFreeDay(d,"rest"); return; } if(hasP){ const rm=state.train.log.filter(e=>e.d===d && e.u==="P"); rm.forEach(e=>{ if(e.adv) undoAdv(e); }); state.train.log=state.train.log.filter(e=>!(e.d===d && e.u==="P")); } else { state.train.log.push({d,u:"P",nt:Date.now()}); state.train.log.sort((x,y)=>y.d.localeCompare(x.d)); } persist(); render(); });
     const s=el("button",null,"Krank"); s.setAttribute("aria-pressed",state.sick[d]?"true":"false"); s.addEventListener("click",()=>{ if(state.sick[d]){ delete state.sick[d]; persist(); render(); } else openFreeDay(d,"sick"); });
     bb.append(a,r,s); db.append(bb); }
   box.append(db);
@@ -5412,7 +5412,7 @@ function openOnboarding(){
     const pr=P(); const g=calcGoals({weight:d.weight,height:d.height,age:d.age,target:d.target||d.weight,sex:d.sex,goal:d.goal,act:num(d.act)});
     Object.assign(pr,{setup:true, name:d.name.trim(), sex:d.sex, age:d.age, height:d.height, weight:d.weight, startWeight:d.weight, target:d.target||null, goal:d.goal, act:num(d.act), start:today, weeks:20, kcal:g.kcal, p:g.p, c:g.c, f:g.f, injury:false, alpha:false, sleepGoal:8, measEvery:14, plan:d.plan,
       wake:pr.wake||{frueh:"05:00", spaet:"08:00", nacht:"15:00", frei:"09:00", urlaub:"09:00"}});
-    state.preDays=Object.assign({},d.pre); state.train.idx=0; applyPlan();
+    state.preDays=Object.assign({},d.pre); newRound(); applyPlan();
     state.weights[today]=d.weight; state.wManual[today]=true;
     obClose(); persist(); render(); heroWaved=false; render(); confetti(120);
     if(tour) setTimeout(()=>startTour(0),700); else toast("Eingerichtet. Viel Erfolg!");
@@ -5636,7 +5636,7 @@ function finishActivity(){
     const g=el("div","grid2"); const [lm,im]=field("Dauer in Minuten","number",Math.min(mins,600)); g.append(lm); let ik=null; if(A.c==="a"){ const [lk,x]=field("Strecke in km (optional)","number",""); ik=x; g.append(lk); } p.append(g);
     const sv=el("button","btn wide","Speichern"); sv.addEventListener("click",()=>{ const m=parseInt(im.value,10)||mins, km=ik?num(ik.value):null; const d=keyOf(new Date(A.t));
       const e={d,u:"A",act:A.n,min:m,kcal:Math.round(A.met*(curBW()||80)*m/60)}; if(km>0) e.km=Math.round(km*100)/100;
-      state.train.log.push(e); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); state.train.log=state.train.log.slice(0,300); state.train.act=null; clearInterval(actTimer); const v=$("actView"); if(v) v.remove(); document.body.classList.remove("noscroll"); persist(); closeSheet(); render(); confetti(80);
+      e.nt=Date.now(); state.train.log.push(e); state.train.log.sort((a,b)=>b.d.localeCompare(a.d)); state.train.log=state.train.log.slice(0,300); state.train.act=null; clearInterval(actTimer); const v=$("actView"); if(v) v.remove(); document.body.classList.remove("noscroll"); persist(); closeSheet(); render(); confetti(80);
       toast(A.n+" gespeichert · "+m+" Min."+(e.km?" · "+String(e.km).replace(".",",")+" km":"")+(m>=6?" · +"+hTxt(m/60)+" Studio":"")); });
     const ds=el("button","link warnlink","Verwerfen"); ds.addEventListener("click",()=>{ state.train.act=null; clearInterval(actTimer); const v=$("actView"); if(v) v.remove(); document.body.classList.remove("noscroll"); persist(); closeSheet(); render(); toast("Verworfen"); });
     p.append(sv, ds);
@@ -6599,7 +6599,7 @@ function decorateTraining(){
   nextBox.classList.add("trHide");
   const k=activeDay(); let u=null; try{ u=nextSlot(); }catch(e){}
   [...hero.children].forEach(c=>{ if(c.id!=="unitBtns") c.remove(); });
-  const top=el("div","trTop"); const left=el("div"); left.append(el("div","trLab","Heute dran"), el("div","trTitle",tit.textContent), el("div","trNote",($("unitNote")||{}).textContent||""));
+  const top=el("div","trTop"); const left=el("div"); left.append(el("div","trLab",!curPick() && !liveRun() && state.train.log.some(e=>e.d===k && e.u!=="P" && !e.skip)?"Als Nächstes":"Heute dran"), el("div","trTitle",tit.textContent), el("div","trNote",($("unitNote")||{}).textContent||""));
   const pw=(curPlan()&&curPlan().pw)||4, done=weekTrainCount(); const ring=el("div","trRing"); ring.innerHTML=ringSVG(Math.min(1,done/pw),"#fff",'<text x="32" y="31" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">'+done+'/'+pw+'</text><text x="32" y="43" text-anchor="middle" font-size="7.5" font-weight="700" fill="rgba(255,255,255,.8)">Woche</text>');
   top.append(left, ring); hero.append(top);
   const chips=el("div","trChips");
@@ -7262,7 +7262,25 @@ function openSetsEdit(e, name){
 // v2.0.102: Tage tauschen. Heute eine andere Einheit machen, die geplante rückt auf deren Platz.
 function seqSwaps(){ const s=state.train.swaps; return s && s.plan===P().plan ? s.list : []; }
 { const _ap=applyPlan; applyPlan=function(){ _ap(); const L=seqSwaps(); if(L.length){ const q=SEQ.slice(); L.forEach(([a,b])=>{ if(a<q.length && b<q.length){ const t=q[a]; q[a]=q[b]; q[b]=t; } }); SEQ=q; } }; }
-function undoAdv(e){ state.train.idx=(state.train.idx-1+SEQ.length)%SEQ.length; if(e.sw && e.sw.plan===P().plan){ state.train.swaps=JSON.parse(JSON.stringify(e.sw)); applyPlan(); } }
+function newRound(){ state.train.idx=0; state.train.r0={d:activeDay(),t:Date.now()+1,plan:P().plan}; }
+// Zuletzt gespeicherter Eintrag, nicht der mit dem spätesten Datum
+function lastSaved(){ const L=state.train.log; let b=null; L.forEach(e=>{ if(e.nt && (!b || e.nt>b.nt)) b=e; }); return b||L[0]; }
+function takeLast(){ const e=lastSaved(); if(e) state.train.log.splice(state.train.log.indexOf(e),1); return e; }
+// Ein Schritt im Plan. Am Rundenende startet eine neue Runde
+function stepOn(e){ const T=state.train, n=SEQ.length; e.slot=T.idx%n; e.plan=P().plan; e.at=Date.now(); T.idx=(e.slot+1)%n; if(T.idx===0){ e.pr=T.r0||null; T.r0={d:activeDay(),t:Date.now()+1,plan:P().plan}; if(T.swaps){ e.sw=T.swaps; delete T.swaps; applyPlan(); } } }
+function undoAdv(e){ const T=state.train, n=SEQ.length; const au=e.slot==null?[]:T.log.filter(x=>x!==e && x.auto && x.plan===P().plan && x.at>=e.at);
+  if(e.plan && (e.plan!==P().plan || (T.r0 && T.r0.plan===e.plan && e.at<T.r0.t && !au.concat(e).some(x=>x.pr!==undefined)))) return;
+  if(e.slot!=null && e.plan===P().plan && (e.slot+1+au.length)%n===T.idx%n) T.idx=e.slot; else { au.length=0; T.idx=(T.idx-1+n)%n; }
+  au.concat(e).forEach(x=>{ if(x.pr!==undefined){ if(x.pr) T.r0=x.pr; else delete T.r0; delete x.pr; } if(x.sw && x.sw.plan===P().plan){ T.swaps=JSON.parse(JSON.stringify(x.sw)); applyPlan(); } });
+  au.forEach(x=>{ x.adv=false; ["auto","slot","plan","at","sw"].forEach(q=>delete x[q]); }); }
+// Gehört ein Eintrag zur laufenden Runde?
+function inRound(){ const T=state.train, r=T.r0; if(r && r.plan===P().plan) return e=>e.d>r.d || (e.d===r.d && (e.nt||e.ts||0)>=r.t); const adv=T.log.filter(e=>e.adv), c=T.idx%SEQ.length, a=adv[c?c-1:0], from=a?a.d:addDays(calToday(),-7); return e=>e.d>=from; }
+const earlyDone=(u,I)=>u!=="P" && SEQ.filter(x=>x===u).length===1 ? state.train.log.find(e=>e.u===u && !e.skip && I(e) && (!e.adv || (state.train.idx%SEQ.length>0 && ((state.train.r0||{}).t>0 || e.d>=addDays(calToday(),-2))))) : null;
+// Außer der Reihe schon gemacht: Der Plan bietet es in dieser Runde nicht noch einmal an
+function settlePlan(){ let ch=false; const T=state.train, c=T.idx%SEQ.length, adv=T.log.filter(e=>e.adv);
+  const r1=JSON.stringify(T.r0); if(T.r0 && T.r0.plan!==P().plan) T.r0={d:activeDay(),t:Date.now()+1,plan:P().plan};
+  if(!T.r0) T.r0 = c && adv[c-1] ? {d:adv[c-1].d,t:0,plan:P().plan} : adv[0] ? {d:adv[0].d,t:Date.now()+1,plan:P().plan} : {d:addDays(calToday(),-7),t:0,plan:P().plan};
+  for(let g=0; g<SEQ.length; g++){ const e=earlyDone(SEQ[state.train.idx%SEQ.length], inRound()); if(!e) break; e.adv=true; e.auto=true; stepOn(e); ch=true; } if(ch || JSON.stringify(T.r0)!==r1) persist(); }
 function unitMuscles(u){ return UNITS[u] ? [...new Set(UNITS[u].s.map(([pk])=>PK_MUSCLE[pk]).filter(m=>m && m!=="Cardio"))] : []; }
 function recentMuscles(k){ const out={}; state.train.log.forEach(e=>{ if(e.u==="P"||e.skip||!UNITS[e.u]) return; const dd=Math.round((parseKey(k)-parseKey(e.d))/86400000); if(dd<1||dd>2) return; unitMuscles(e.u).forEach(m=>{ if(out[m]==null||dd<out[m]) out[m]=dd; }); }); return out; }
 function openDaySwap(){
@@ -7543,7 +7561,7 @@ function liveRemove(u,i,name){
 const skipKey=e=>e.d+"|"+e.u+"|"+(e.ts||"");
 function curPick(){ const p=state.train.pick; return p && p.plan===P().plan && UNITS[p.u] && p.d===activeDay() ? p : null; }
 function caughtUp(s){ const L=state.train.log, key=skipKey(s);
-  return L.some(e=>!e.skip && e.u===s.u && (e.mk===key || (e.mk && e.mk.slice(0,10)>=s.d) || (!e.mk && (e.d>s.d || (e.d===s.d && !e.adv))))); }
+  return L.some(e=>!e.skip && e.u===s.u && (e.mk===key || (e.mk && e.mk.slice(0,10)>=s.d) || (!e.mk && (e.d>s.d || (e.d===s.d && (!e.adv || (e.nt && s.nt && e.nt>s.nt))))))); }
 // Eintrag zu einem vergangenen Tag der laufenden Runde
 function slotEntry(i, cur, adv){ let b=null; adv.forEach(e=>{ if(e.slot===i && e.u===SEQ[i] && e.plan===P().plan && (!b || e.at>b.at)) b=e; }); if(b) return b; const x=adv[cur-1-i]; return x && x.slot==null && x.u===SEQ[i] ? x : null; }
 function roundEntries(){ const cur=state.train.idx%SEQ.length, adv=state.train.log.filter(e=>e.adv); return SEQ.map((u,i)=>i<cur?slotEntry(i,cur,adv):null); }
@@ -7553,19 +7571,19 @@ function roundDays(){
   const n=SEQ.length, cur=state.train.idx % n, R0=roundEntries(), miss=missedList(), pk=curPick(), used=new Set();
   const days=SEQ.map((u,i)=>{ let st = i>cur?"next":i===cur?(pk?"wait":"cur"):"done", e=null;
     if(i<cur){ const x=R0[i]; if(x){ e=x; if(x.skip){ if(miss.includes(x)){ st="open"; used.add(x); } else st = x.drop ? "drop" : "done"; } } else st="past"; }
-    if(pk && pk.mk && e && skipKey(e)===pk.mk) st="cur"; else if(pk && !pk.mk && pk.slot===i) st="cur";
+    if(pk && pk.mk && e && skipKey(e)===pk.mk) st="cur"; else if(pk && !pk.mk && pk.slot===i && pk.u===u) st="cur";
     return {i,u,st,e}; });
   return {days, cur, old:miss.filter(m=>!used.has(m)), pk};
 }
 // Jedes Training genau einmal, ohne Ruhetage. Was heute dran ist, steht nicht noch einmal als offen da.
 function dayTiles(){
-  const R=roundDays(), L=[], today=SEQ[R.cur], miss=missedList(), adv=state.train.log.filter(e=>e.adv), from=R.cur && adv[R.cur-1] ? adv[R.cur-1].d : addDays(calToday(),-7);
+  const R=roundDays(), L=[], today=SEQ[R.cur], miss=missedList(), I=inRound();
   SEQ.forEach((u,i)=>{ if(u==="P" || L.some(x=>x.u===u)) return; const D=R.days.filter(x=>x.u===u), no=L.length+1; let x;
     if(R.pk ? R.pk.u===u : today===u) x={i:R.pk&&R.pk.slot!=null?R.pk.slot:u===today?R.cur:i, st:"cur"};
     else if(today===u) x={i:R.cur, st:"wait"};
     else { const m=miss.filter(e=>e.u===u).sort((a,b)=>b.d.localeCompare(a.d)||(b.ts||0)-(a.ts||0))[0], nx=D.find(d=>d.st==="next"), old=D.filter(d=>d.i<R.cur).pop();
-      x = m ? {i, st:"open", e:m} : nx ? {i:nx.i, st:"next"} : {i:old?old.i:i, st:old?old.st:"past", e:old&&old.e};
-      if((x.st==="past"||x.st==="drop") && state.train.log.some(e=>!e.skip && e.u===u && e.d>=(x.e?x.e.d:from))) x.st="done"; }
+      const log=state.train.log.filter(e=>e.u===u), sk=log.filter(e=>e.skip).map(e=>e.d).sort().pop()||"", did=log.some(e=>!e.skip && I(e) && e.d>=sk) || log.some(e=>e.skip && e.d===sk && caughtUp(e)), twice=SEQ.filter(q=>q===u).length>1 && log.some(e=>!e.skip && e.d===activeDay());
+      x = nx && (twice||earlyDone(u,I)) ? {i:nx.i, st:"done"} : m ? {i, st:"open", e:m} : nx ? {i:nx.i, st:"next"} : {i:old?old.i:i, st:did||(old&&old.st==="done"&&old.e&&!old.e.skip)?"done":sk&&log.some(e=>e.skip&&e.d===sk&&I(e))?"drop":"past", e:old&&old.e}; }
     L.push(Object.assign(x,{u,no})); });
   return {L, pk:R.pk, today};
 }
@@ -7592,7 +7610,8 @@ function renderDays(){
   T.L.forEach(x=>{ const top=x.st==="open"?"vom "+fmtDate(x.e.d):"Training "+x.no, b=el("button","dayT "+x.st); b.type="button"; b.append(el("small",null,top), el("b",null,dayShort(x.u)), el("span",null,DAY_ST[x.st])); b.setAttribute("aria-label",top+", "+dayName(x.u)+", "+DAY_ST[x.st]); if(x.st==="cur") b.setAttribute("aria-current","true"); b.addEventListener("click",()=>tapDay(x)); box.append(b); });
   let h=$("dayHint"); if(!h){ h=el("div","note"); h.id="dayHint"; box.after(h); }
   const no=T.L.filter(x=>x.st==="open").length, rest=T.today==="P";
-  h.textContent = T.pk ? (rest?"Heute wäre laut Plan Ruhetag. Mit Überspringen gehst du dahin zurück.":"Heute außer der Reihe. Danach geht es mit "+dayShort(T.today)+" weiter.") : (rest?"Heute ist Ruhetag. ":"")+(no ? no+(no===1?" Training ist":" Trainings sind")+" noch offen. Antippen, wenn du es heute nachholen willst." : rest ? "Tippe ein Training an, wenn du trotzdem willst." : "Tippe ein anderes Training an, wenn du heute tauschen willst.");
+  const dn=state.train.log.find(e=>e.d===activeDay() && e.u!=="P" && !e.skip);
+  h.textContent = dn && !T.pk ? "Heute geschafft: "+(dn.u==="Q"?"Freies Training":dayShort(dn.u))+". Als Nächstes laut Plan: "+dayShort(T.today)+"."+(no?" "+no+(no===1?" Training ist":" Trainings sind")+" noch offen, das geht auch an einem anderen Tag.":"") : T.pk ? (rest?"Heute wäre laut Plan Ruhetag. Mit Überspringen gehst du dahin zurück.":"Heute außer der Reihe. Danach geht es mit "+dayShort(T.today)+" weiter.") : (rest?"Heute ist Ruhetag. ":"")+(no ? no+(no===1?" Training ist":" Trainings sind")+" noch offen. Antippen, wenn du es heute nachholen willst." : rest ? "Tippe ein Training an, wenn du trotzdem willst." : "Tippe ein anderes Training an, wenn du heute tauschen willst.");
 }
 openDaySwap=function(){
   if(liveRun()){ toast("Erst das laufende Training beenden"); return; }
@@ -7616,7 +7635,7 @@ openDaySwap=function(){
     group("Schon gemacht","Nochmal als Extra. Der Plan bleibt stehen.",done);
     group("Nicht gemacht","Geht trotzdem noch. Der Plan bleibt stehen.",gone);
     if(Object.keys(rec).length) p.append(el("div","note","Orange: in den letzten zwei Tagen trainiert. Bei Muskelkater lieber etwas ohne diese Muskeln."));
-    if(seqSwaps().length){ const rs=el("button","link","Reihenfolge wieder wie im Plan"); rs.onclick=()=>{ delete state.train.swaps; delete state.train.pick; applyPlan(); afterPick("Reihenfolge wieder wie im Plan"); }; p.append(rs); }
+    const cs=state.train.idx%SEQ.length; if(seqSwaps().some(([a])=>a>=cs)){ const rs=el("button","link","Reihenfolge wieder wie im Plan"); rs.onclick=()=>{ const keep=seqSwaps().filter(([a])=>a<cs); if(keep.length) state.train.swaps={plan:P().plan,list:keep}; else delete state.train.swaps; delete state.train.pick; applyPlan(); afterPick("Reihenfolge wieder wie im Plan"); }; p.append(rs); }
   }, "daySwap");
 };
 
