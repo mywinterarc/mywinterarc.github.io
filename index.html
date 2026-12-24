@@ -2321,8 +2321,10 @@ function normalize(s){
 let saveTimer = null;
 const BOOT_AT=Date.now();
 let memoOn=false, memoV={}; function memoStart(){ memoV={}; memoOn=true; queueMicrotask(()=>{ memoOn=false; memoV={}; }); } function memo(k,f){ if(!memoOn) return f(); if(!(k in memoV)) memoV[k]=f(); return memoV[k]; }
-function persist(){ memoV={}; if(!(typeof FB==='function' && FB() && !cloudReady && Date.now()-BOOT_AT<10000)) state.updatedAt = Date.now(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); scheduleSoon(); cloudUpload(); }
+let dataReady=false;
+function persist(){ memoV={}; if(!dataReady) return; if(!(typeof FB==='function' && FB() && !cloudReady && Date.now()-BOOT_AT<10000)) state.updatedAt = Date.now(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); scheduleSoon(); cloudUpload(); }
 async function save(){
+  if(!dataReady) return;
   saveTimer=null;
   const json = JSON.stringify(state);
   let ok=false; try{ localStorage.setItem("winterplan", json); ok=true; }catch(e){}
@@ -2349,6 +2351,7 @@ async function load(){
   let best=null, bu=-1, bn=-1;
   cands.forEach(raw=>{ try{ const o=JSON.parse(raw), u=o.updatedAt||0, n=raw.length; if(u>bu || (u===bu && n>bn)){ best=o; bu=u; bn=n; } }catch(e){} });
   if(best) state = healState(best);
+  dataReady=true;
 }
 const dayChecks = k => state.checks[k] || (state.checks[k] = {});
 const dayFood = k => state.food[k] || (state.food[k] = []);
