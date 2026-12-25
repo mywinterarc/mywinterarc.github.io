@@ -1519,6 +1519,7 @@ html.sheetOpen .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .credit,.plus{white-space:nowrap;flex:none}#pane>svg.chart{flex:none;height:auto;aspect-ratio:2/1;width:100%}
 body:has(#studioView) #toast{bottom:auto;top:calc(6px + env(safe-area-inset-top,0px))}.pctRow{grid-template-columns:minmax(62px,auto) 1fr auto}
 .studioHead h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pane>.pick,#pane>.note{flex:none}.lhBox{display:grid;gap:6px}.lhRow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}.lhT{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;padding:6px 0;display:grid;gap:2px;font-size:14px}.lhT small{color:var(--muted);font-size:12.5px}.lhRow .zx{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:var(--bg);color:var(--muted);font-size:20px}
 </style>
 </head>
 <body>
@@ -3117,7 +3118,7 @@ function drawLift(svg, ser, old, rate, onPick){
   const X=d=>L+(dayDiff(x0,d)/span)*(W-L-R), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   const raw=(hi-lo)/4, mag=Math.pow(10,Math.floor(Math.log10(raw))), stepY=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw)||raw;
   for(let v=Math.ceil(lo/stepY)*stepY; v<=hi; v+=stepY){ mk("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":1}); mk("text",{x:L-6,y:Y(v)+4,"text-anchor":"end","font-size":10,fill:"var(--muted)"}).textContent=Math.round(v); }
-  [x0, last[0], endD].forEach((d,i)=>mk("text",{x:Math.min(W-R-14,Math.max(L+14,X(d))),y:H-7,"text-anchor":"middle","font-size":10,fill:"var(--muted)"}).textContent= i===2?"+4 Wo":fmtDY(d));
+  [x0, last[0], endD].forEach((d,i)=>{ if(i===1&&(X(endD)-X(d)<58||X(d)-X(x0)<58)) return; mk("text",{x:Math.min(W-R-14,Math.max(L+14,X(d))),y:H-7,"text-anchor":"middle","font-size":10,fill:"var(--muted)"}).textContent= i===2?"+4 Wo":fmtDY(d); });
   if(old){ mk("line",{x1:L,x2:W-R,y1:Y(old.v),y2:Y(old.v),stroke:"var(--muted)","stroke-width":1.2,"stroke-dasharray":"2 3"}); mk("text",{x:L+4,y:Y(old.v)-4,"font-size":10,fill:"var(--muted)"}).textContent="Bestwert früher"; }
   mk("path",{d:"M"+X(last[0]).toFixed(1)+" "+Y(last[1]).toFixed(1)+" L"+X(endD).toFixed(1)+" "+Y(proj).toFixed(1),stroke:"var(--done)","stroke-width":2,"stroke-dasharray":"5 4",fill:"none",class:"proj"});
   mk("circle",{cx:X(endD),cy:Y(proj),r:3.5,fill:"none",stroke:"var(--done)","stroke-width":2,class:"proj"});
@@ -3131,12 +3132,12 @@ function progressBlock(p, name, sr, o){
   p.append(el("div","cat","Fortschritt"));
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 340 170"); svg.setAttribute("class","chart"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Kraftverlauf "+name);
   const pick=el("div","pick note"); pick.textContent="Tipp auf einen Punkt für die Sätze von dem Tag.";
-  let mode=ser.rm?"max":(P().progMode||"max"), S=null; const ctl=el("div","kCtl");
-  const segM=el("div","seg"); const bM=el("button",null,"Maximal (1 Wdh)"), b10=el("button",null,"Bei 10 Wdh");
-  const draw=()=>{ bM.setAttribute("aria-pressed",mode==="max"?"true":"false"); b10.setAttribute("aria-pressed",mode==="10"?"true":"false"); const f=mode==="10"?0.75:1; S=strengthPts(name,kSpan,kGrp,kRaw); if(!S.pts.length) S.pts=ser.pts.slice(-1); const s2={u:ser.u, rm:ser.rm, pts:S.pts.map(([d,v])=>[d,v*f])}; ctl.innerHTML=""; strengthCtl(ctl,S,()=>{ draw(); renderStrength(); }); { const q=spikeNote(S,()=>{ draw(); renderStrength(); }); if(q) ctl.append(q); } drawLift(svg, s2, old?{v:old.v*f,txt:old.txt,when:old.when}:null, rate, (d,v)=>{ const s=L.find(x=>x.d===d); pick.textContent=fmtDY(d)+": "+(s?s.s.map(x=>fmtW(x[0])+"×"+x[1]).join("  ")+" "+s.u:"")+(ser.rm?"":" · "+(mode==="10"?"schaffbar bei 10 Wdh: ~":"Maximum ~")+de(v)+" "+ser.u); }); };
+  let mode=has10(name)?(P().progMode||"max"):"max", S=null; const ctl=el("div","kCtl"), none=el("div","note","In dieser Zeitspanne gibt es keinen Satz mit mindestens 10 Wiederholungen."); none.hidden=true;
+  const segM=el("div","seg"); const bM=el("button",null,"Maximal (1 Wdh)"), b10=el("button",null,"10 Wdh geschafft");
+  const draw=()=>{ bM.setAttribute("aria-pressed",mode==="max"?"true":"false"); b10.setAttribute("aria-pressed",mode==="10"?"true":"false"); const f=1; S=strengthPts(name,kSpan,kGrp,kRaw,mode); none.hidden=!(mode==="10"&&!S.pts.length); svg.style.display=none.hidden?"":"none"; if(mode==="10"&&!S.pts.length) S.pts=[]; if(!S.pts.length&&mode!=="10") S.pts=ser.pts.slice(-1); const s2={u:ser.u, rm:ser.rm, pts:S.pts.map(([d,v])=>[d,v*f])}; ctl.innerHTML=""; strengthCtl(ctl,S,()=>{ draw(); renderStrength(); }); { const q=spikeNote(S,()=>{ draw(); renderStrength(); }); if(q) ctl.append(q); } if(s2.pts.length) drawLift(svg, s2, old&&mode!=="10"?{v:old.v*f,txt:old.txt,when:old.when}:null, rate, (d,v)=>{ const s=L.find(x=>x.d===d); pick.textContent=fmtDY(d)+": "+(s?s.s.map(x=>fmtW(x[0])+"×"+x[1]).join("  ")+" "+s.u:"")+(ser.rm?"":" · "+(mode==="10"?"mit 10 Wdh geschafft: "+fmtW(v):"Maximum ~"+de(v))+" "+ser.u); }); };
   bM.addEventListener("click",()=>{ mode="max"; P().progMode=mode; save(); draw(); }); b10.addEventListener("click",()=>{ mode="10"; P().progMode=mode; save(); draw(); }); segM.append(bM,b10);
-  if(!ser.rm) p.append(segM); p.append(ctl, svg, pick); draw();
-  p.append(el("div","note", ser.rm ? "Orange: beste Wiederholungen je Training. Grün gestrichelt: so geht es weiter." : "Orange: geschätzte Maximalkraft je Training"+(bwFactor(o)?" (mit Körpergewicht)":"")+". Grün gestrichelt: so geht es weiter, wenn du dranbleibst."+(old?" Grau: dein Bestwert aus Alpha ("+old.txt+", "+old.when+").":"")));
+  if(has10(name)) p.append(segM); p.append(ctl, svg, none, pick); draw();
+  p.append(el("div","note", ser.rm ? "Orange: beste Wiederholungen je Training. Grün gestrichelt: so geht es weiter." : "Durchgehende Linie: geschätzte Maximalkraft oder das schwerste Gewicht, das du wirklich mit mindestens 10 Wiederholungen geschafft hast"+(bwFactor(o)?" (mit Körpergewicht)":"")+". Grün gestrichelt: so geht es weiter, wenn du dranbleibst."+(old?" Grau: dein Bestwert aus Alpha ("+old.txt+", "+old.when+").":"")));
   const t=nextTarget(o,sr,L), rows=[];
   if(t) rows.push(["Nächstes Training", targetTxt(t)]);
   const mid=Math.round((r.lo+r.hi)/2);
@@ -3151,7 +3152,7 @@ function progressBlock(p, name, sr, o){
   const tb=el("table"), body=el("tbody"); rows.forEach(([a,b])=>{ const tr=el("tr"); tr.append(el("td",null,a), el("td","r num",b)); body.append(tr); }); tb.append(body); p.append(tb);
   p.append(el("div","note","Steigerung gerechnet mit "+String(Math.round(rate*1000)/10).replace(".",",")+" % pro Woche ("+src+"). In der Diät ist Kraft halten schon gut, alles darüber ist Bonus."));
 }
-function openProgress(name){ const {sr,o}=srFor(name); openSheet(p=>{ sheetHead(p,name); { const pk=exByName(name).pk; if(pk) p.append(exPicEl(name, pk, true)); } progressBlock(p,name,sr,o); const b=el("button","btn wide ghost","Sätze eintragen oder nachtragen"); b.addEventListener("click",()=>openLog(o,sr,calToday())); p.append(b); }); }
+function openProgress(name){ const {sr,o}=srFor(name); openSheet(p=>{ sheetHead(p,name); { const pk=exByName(name).pk; if(pk) p.append(exPicEl(name, pk, true)); } progressBlock(p,name,sr,o); const b=el("button","btn wide ghost","Sätze eintragen oder nachtragen"); b.addEventListener("click",()=>openLog(o,sr,calToday())); p.append(b); if(liftInfo(name)) liftHistory(p,name); }); }
 function prCount(){ let n=0; Object.entries(state.lifts||{}).forEach(([name,L])=>{ const o=exByName(name).o; let best=0; L.slice().sort((a,b)=>a.d.localeCompare(b.d)).forEach((s,i)=>{ const v=sessBest(s,o), vv=repsMode(o)?v:conv(v,s.u,"kg"); if(i>0 && vv>best*1.005) n++; best=Math.max(best,vv); }); }); return n; }
 function strengthGain(){ let best=null; Object.entries(state.lifts||{}).forEach(([name,L])=>{ if(L.length<2) return; const o=exByName(name).o, a=L[L.length-1], b=L[0]; const va=sessBest(a,o), vb=sessBest(b,o); if(!(va>0)) return; const g=(vb/va-1)*100; if(!best || g>best.g) best={g,name}; }); return best; }
 function runDays(test){ let n=0; for(let i=1;i<400;i++){ if(test(addDays(calToday(),-i))) n++; else break; } return n; }
@@ -3753,6 +3754,7 @@ function openImport(){
     { const h=el("details"); h.append(el("summary",null,"So geht es in Alpha Progression"), el("div","note","Einstellungen öffnen, Trainingsdaten exportieren, Workouts wählen. Datei speichern und hier auswählen, oder in die Zwischenablage kopieren und unten einfügen.")); p.append(h); }
     const inp=el("input"); inp.type="file"; inp.hidden=true; const fb=el("button","btn wide","📄 Datei auswählen"); fb.type="button"; fb.addEventListener("click",()=>inp.click()); p.append(fb,inp);
     const ta=el("textarea","impTa"); ta.rows=3; ta.placeholder="Oder den kopierten Text hier einfügen"; p.append(ta); const out=el("div","impOut"); p.append(out);
+    { const N=state.train.log.filter(e=>e.imp).length; if(N) p.append(sureBtn("Übernommene Trainings wieder löschen ("+N+")","Wirklich? Nochmal tippen, dann sind "+N+" weg",()=>{ const back=snapTrain(); state.train.log.filter(e=>e.imp).forEach(e=>{ state.train.log.splice(state.train.log.indexOf(e),1); dropLifts(e); }); persist(); closeSheet(); render(); toast(N+(N===1?" Training":" Trainings")+" gelöscht",back); })); }
     const check=(txt,file)=>{ out.innerHTML=""; if(!txt.trim()){ if(file) out.append(el("div","alert bad","Die Datei ist leer.")); return; }
       if(isAlpha(txt)){ let A=null; try{ A=alphaParse(txt); }catch(e){ console.warn(e); } if(A){ out.append(el("div","alert ok","Alpha Progression erkannt: "+A.info)); alphaShow(A,out); setTimeout(()=>out.scrollIntoView({block:"nearest",behavior:"smooth"}),60); return; } }
       const a=importAnalyse(csvParse(txt)); if(!a){ out.append(el("div","alert bad","Damit kann die App nichts anfangen. Bei Alpha Progression bitte die Datei Workouts nehmen, nicht Plan oder Maße. Sonst braucht es eine Spalte mit Datum und eine mit Gewicht, oder bei Trainings Übung, Gewicht und Wiederholungen.")); return; }
@@ -5552,7 +5554,7 @@ function renderHist(){
   L.forEach(e=>{ const x=M.get(e), r=el("div","hSess"); r.style.setProperty("--c",unitCol(e.u)); const t=el("div","between"); t.append(el("b","hN",sessName(e)), el("span","note",dt)); r.append(t, el("div","hSum",[e.min?e.min+" Min.":"", x.sets?x.sets+(x.sets===1?" Satz":" Sätze"):"", x.vol?de(x.vol)+" kg":"", e.km?String(e.km).replace(".",",")+" km":"", e.hr?"♥ "+e.hr.avg:""].filter(Boolean).join(" · ")||"Nur abgehakt, ohne Sätze."));
     if(!x.sets&&!e.act) r.append(el("div","note","Darum fehlen hier Gewicht und Wiederholungen. Trag sie nach oder lösch den Eintrag, wenn du nicht trainiert hast."));
     const xs=el("div","hEx"); [...new Set(e.ex||[])].forEach(n=>{ const l=liftOn(n,e.d); if(!l || M.own[e.d+"|"+n]!==e) return; const o=exO(n), W=workSets(l,n), top=W.reduce((p,c)=>setScore(o,c,l.u)>setScore(o,p,l.u)?c:p,W[0]); if(!top) return; const y=el("div"); y.append(el("span",null,(prs.some(p=>p.d===e.d&&p.name===n)?"🏆 ":"")+n), el("span","num",setTxt(top,l.u||"kg",repsMode(o)||!(num(top[0])>0)))); xs.append(y); }); if(xs.children.length) r.append(xs);
-    if(!e.act){ const c=el("button","link","Ansehen und ändern ›"); c.addEventListener("click",()=>openSessionEdit(e)); r.append(c); } db.append(r); });
+    if(!e.act){ const c=el("button","link","Ansehen und ändern ›"); c.addEventListener("click",()=>openSessionEdit(e)); r.append(c); } { const c=el("button","link warnlink","Löschen"); c.type="button"; c.addEventListener("click",()=>deleteEntry(e)); r.append(c); } db.append(r); });
   if(!L.length){ const kd=dayKind(histSel), lo=M.loose.filter(x=>x.d===histSel), r=el("div","between"); r.append(el("span","note",dt+": "+(kd==="ps"?"Ruhetag":kd==="sk"?"Krank":kd==="tr"?"Trainiert, vor Winterarc":lo.length?"Einzelne Sätze, "+lo.reduce((q,x)=>q+x.sets,0)+" Stück, "+de(lo.reduce((q,x)=>q+x.vol,0))+" kg":skD[histSel]?skD[histSel].map(sessName).join(", ")+" übersprungen":"Nichts eingetragen"))); const c=el("button","link","Training nachtragen"); c.addEventListener("click",()=>openBackfill(histSel)); r.append(c); db.append(r); }
   box.append(db);
 }
@@ -5610,6 +5612,31 @@ function renderGrid(){
   box.append(g, el("div","note","Bewegtes Gewicht in Tonnen ohne Aufwärmsätze, Pfeil im Vergleich zum letzten Mal."+(cmp?" Gesteigert: "+up+" von "+cmp+".":"")));
 }
 let selLift=null;
+// ---------- Löschen mit Rückgängig: einzelner Tag, ganze Übung, ganzer Import
+function snapTrain(){ const s=JSON.stringify({t:state.train,l:state.lifts}); return ()=>{ const o=JSON.parse(s); state.train=o.t; state.lifts=o.l; Object.keys(exOcache).forEach(k=>delete exOcache[k]); applyPlan(); persist(); render(); }; }
+function cutLift(name,d){
+  const L=state.lifts[name], l=liftOn(name,d); if(!l) return; const E=state.train.log.filter(e=>e.d===d&&(e.ex||[]).includes(name)), own=E.map(e=>{ const q=ownPart(e,name); return q&&q.l; });
+  E.forEach((e,i)=>{ const g=e.mg&&e.mg[name], o=own[i]; if(g){ const pre={d,u:l.u,all:l.all,s:l.s.slice(0,g[0]),ds:(l.ds||[]).slice(0,g[2])}; if(e.vx){ e.vx.v+=workVol(pre,name); e.vx.s+=workSets(pre,name).length; } delete e.mg[name]; } if(o){ e.vol=Math.max(0,Math.round((e.vol||0)-workVol(o,name))); e.sets=Math.max(0,(e.sets||0)-workSets(o,name).length); } e.ex=e.ex.filter(n=>n!==name); });
+  L.splice(L.indexOf(l),1); if(!L.length) delete state.lifts[name]; state.train.log=state.train.log.filter(e=>!(E.includes(e)&&e.imp&&!e.ex.length));
+}
+function sureBtn(t,sure,fn){ const b=el("button","link warnlink",t); b.type="button"; b.style.alignSelf="center"; let on=0; b.addEventListener("click",()=>{ if(Date.now()-on<5000){ fn(); return; } on=Date.now(); b.textContent=sure; buzz(10); setTimeout(()=>{ if(Date.now()-on>=4900) b.textContent=t; },5000); }); return b; }
+// Schwerstes Gewicht, das an dem Tag wirklich mit mindestens 10 Wiederholungen ging
+const best10=l=>{ const W=(l.s||[]).filter(x=>+x[1]>=10&&num(x[0])>0).map(x=>num(x[0])); return W.length?Math.max(...W):0; };
+function series10(name){ const L=liftInfo(name); if(!L) return null; const u=L[0].u||"kg"; return {u,rm:false,pts:L.slice().reverse().map(l=>[l.d,Math.round(conv(best10(l),l.u||"kg",u)*100)/100]).filter(p=>p[1]>0)}; }
+// Mit eigenem Körpergewicht sagt das Zusatzgewicht allein nichts, dort gibt es nur das Maximum
+const has10=name=>bwFactor(exByName(name).o)===0;
+const kMode=name=>has10(name)&&P().progMode==="10"?"10":"max";
+let liftN=10;
+function liftHistory(p,name){
+  const box=el("div","lhBox"); p.append(box);
+  const draw=()=>{ box.innerHTML=""; const L=liftInfo(name)||[], rm=!has10(name); box.append(el("div","cat","Alle Trainings ("+L.length+")"));
+    L.slice(0,liftN).forEach(l=>{ const r=el("div","lhRow"), t=el("button","lhT"), w=best10(l); t.type="button"; t.append(el("b",null,fmtDY(l.d)), el("span",null,l.s.map(([a,b])=>fmtW(a)+"×"+b).join("  ")+" "+(l.u||"kg"))); if(!rm) t.append(el("small",null,w?"10 Wdh geschafft: "+fmtW(w)+" "+(l.u||"kg"):"kein Satz mit 10 Wdh"));
+      t.addEventListener("click",()=>{ const e=state.train.log.find(x=>x.d===l.d&&(x.ex||[]).includes(name)); if(!e){ toast("Dieser Eintrag gehört zu keinem Training"); return; } closeSheet(); setTimeout(()=>openSetsEdit(e,name),240); });
+      const x=el("button","zx","×"); x.type="button"; x.setAttribute("aria-label",name+" vom "+fmtDY(l.d)+" löschen"); x.addEventListener("click",()=>{ const back=snapTrain(); cutLift(name,l.d); persist(); render(); buzz(10); const left=liftInfo(name); if(left) draw(); else closeSheet(); toast(fmtDY(l.d)+" gelöscht",()=>{ back(); if(box.isConnected) draw(); }); }); r.append(t,x); box.append(r); });
+    if(L.length>liftN){ const m=el("button","btn small ghost","Mehr zeigen"); m.type="button"; m.addEventListener("click",()=>{ liftN+=30; draw(); }); box.append(m); }
+    box.append(sureBtn("Ganze Übung löschen","Wirklich? Nochmal tippen: "+L.length+(L.length===1?" Training":" Trainings")+" weg",()=>{ const back=snapTrain(); L.map(l=>l.d).forEach(d=>cutLift(name,d)); persist(); closeSheet(); render(); toast(name+" gelöscht",back); })); };
+  liftN=10; draw();
+}
 // ---------- Zeitspanne und Zusammenfassen für Kraftkurven, Muskeln und Übungen
 const SPANS=[["4w","4 Wo",28],["3m","3 Mon",91],["6m","6 Mon",182],["1y","1 Jahr",365],["all","Alles",0]], GRPS=[["t","Training"],["w","Woche"],["m","Monat"]];
 const lsPick=(k,L,d)=>{ try{ const v=localStorage.getItem(k); return L.includes(v)?v:d; }catch(e){ return d; } };
@@ -5625,8 +5652,8 @@ function cutSpikes(pts){
 }
 const autoGrp=pts=>{ const n=pts.length>1?dayDiff(pts[0][0],pts[pts.length-1][0]):0; return n>400?"m":n>120?"w":"t"; };
 // Kurve für Zeitspanne und Zusammenfassung. Je Woche oder Monat zählt der beste Wert
-function strengthPts(name,span,grp,raw){
-  const ser=liftSeries(name); if(!ser) return null; const C=raw||ser.rm?{pts:ser.pts,cut:0}:cutSpikes(ser.pts), from=spanFrom(span), all=ser.pts.filter(p=>p[0]>=from); let pts=C.pts.filter(p=>p[0]>=from); const cut=all.length-pts.length, g=grp||autoGrp(pts);
+function strengthPts(name,span,grp,raw,mode){
+  const ser=mode==="10"?series10(name):liftSeries(name); if(!ser) return null; const C=raw||ser.rm?{pts:ser.pts,cut:0}:cutSpikes(ser.pts), from=spanFrom(span), all=ser.pts.filter(p=>p[0]>=from); let pts=C.pts.filter(p=>p[0]>=from); const cut=all.length-pts.length, g=grp||autoGrp(pts);
   if(g!=="t"){ const by=new Map(); pts.forEach(p=>{ const k=g==="w"?monOf(p[0]):p[0].slice(0,7), o=by.get(k); if(!o||p[1]>o[1]) by.set(k,p); }); pts=[...by.values()]; }
   // Bestwert aus allen Trainings, außer er liegt so weit weg, dass es ein Tippfehler sein muss
   const vis=pts.length?Math.max(...pts.map(p=>p[1])):0, top=all.filter(p=>raw||ser.rm||(p[1]<=vis*1.15&&!C.bad.has(p[0]))).reduce((a,p)=>!a||p[1]>a[1]?p:a,null);
@@ -5644,12 +5671,13 @@ function renderStrength(){
   if(!selLift || !names.includes(selLift)) selLift=names[0]; const re=()=>{ renderStrength(); v92Post(); };
   const s=el("select","sxE"); s.setAttribute("aria-label","Übung wählen"); names.forEach(n=>{ const o=el("option",null,n); o.value=n; s.append(o); }); s.value=selLift; s.addEventListener("change",()=>{ selLift=s.value; re(); }); box.append(s);
   const ch=el("div","chips"); names.slice(0,12).forEach(n=>{ const b=el("button",null,n); b.setAttribute("aria-pressed",n===selLift?"true":"false"); b.addEventListener("click",()=>{ selLift=n; re(); }); ch.append(b); }); box.append(ch); ch.scrollLeft=sl;
-  const S=strengthPts(selLift,kSpan,kGrp,kRaw); strengthCtl(box,S,re);
-  if(S.pts.length<2){ const L=state.lifts[selLift][0]; box.append(el("div","note",(S.pts.length?"In dieser Zeitspanne ist es nur ein Wert, ":"In dieser Zeitspanne hast du das nicht trainiert, ")+"zuletzt am "+fmtDY(L.d).replace(/\.$/,"")+". Wähl eine längere Zeitspanne.")); }
-  else { const f=S.pts[0][1], c=S.pts[S.pts.length-1][1], g=f>0?(c/f-1)*100:0, top=S.top, long=dayDiff(S.pts[0][0],S.pts[S.pts.length-1][0])>330, fv=v=>S.rm?de(v)+" Wdh":de(v)+" "+S.u;
+  const md=kMode(selLift), S=strengthPts(selLift,kSpan,kGrp,kRaw,md); if(has10(selLift)) box.append(togRow([["max","Maximal (1 Wdh)"],["10","10 Wdh geschafft"]],md,v=>{ P().progMode=v; persist(); re(); },"Was die Kurve zeigt")); strengthCtl(box,S,re);
+  if(S.pts.length<2&&md==="10") box.append(el("div","note",S.pts.length?"In dieser Zeitspanne gibt es nur ein Training mit mindestens 10 Wiederholungen: "+de(S.pts[0][1])+" "+S.u+" am "+fmtDY(S.pts[0][0]).replace(/\.$/,"")+".":"In dieser Zeitspanne gibt es keinen Satz mit mindestens 10 Wiederholungen."));
+  else if(S.pts.length<2){ const L=state.lifts[selLift][0]; box.append(el("div","note",(S.pts.length?"In dieser Zeitspanne ist es nur ein Wert, ":"In dieser Zeitspanne hast du das nicht trainiert, ")+"zuletzt am "+fmtDY(L.d).replace(/\.$/,"")+". Wähl eine längere Zeitspanne.")); }
+  else { const f=S.pts[0][1], c=S.pts[S.pts.length-1][1], g=f>0?(c/f-1)*100:0, top=S.top, long=dayDiff(S.pts[0][0],S.pts[S.pts.length-1][0])>330, fv=v=>S.rm?de(v)+" Wdh":(md==="10"?fmtW(v):de(v))+" "+S.u;
     hd.append(el("span","plus"+(g<0?" neg":""),(g>=0?"+":"−")+Math.abs(Math.round(g))+" %"));
     const svg=svgEl(340,150,"Kraftverlauf "+selLift); lineChart(svg, S.pts.map(([d,v])=>[parseKey(d).getTime(),Math.round(v*10)/10]), {area:true, dots:S.pts.length<=40, color:"#FF5E7E", ticks:3, fmt:t=>{ const d=new Date(t); return long?pad(d.getMonth()+1)+"/"+String(d.getFullYear()).slice(2):fmtDate(keyOf(d)); }}); box.append(svg);
-    box.append(el("div","note",(S.rm?"Beste Wiederholungen":"Geschätztes Maximum")+": zuletzt "+fv(c)+", Bestwert "+fv(top[1])+" am "+fmtDY(top[0]).replace(/\.$/,"")+"."+(S.grp!=="t"?" Je "+(S.grp==="w"?"Woche":"Monat")+" zählt dein bester Wert.":""))); }
+    box.append(el("div","note",(S.rm?"Beste Wiederholungen":md==="10"?"Schwerstes Gewicht mit mindestens 10 Wiederholungen":"Geschätztes Maximum")+": zuletzt "+fv(c)+", Bestwert "+fv(top[1])+" am "+fmtDY(top[0]).replace(/\.$/,"")+"."+(S.grp!=="t"?" Je "+(S.grp==="w"?"Woche":"Monat")+" zählt dein bester Wert.":""))); }
   const sp=spikeNote(S,re); if(sp) box.append(sp);
   const b=el("button","link","Details und Ziele zur Übung ›"); b.addEventListener("click",()=>openProgress(selLift)); box.append(b);
 }
@@ -5972,7 +6000,7 @@ const itemWorth=it=>{ const d=STUDIO_ITEMS[it.id]; if(!d) return 0; const lv=can
 const stItems=()=>state.studio.items||[], stRooms=()=>Math.max(1,Math.min(ST_ROOMS.length,state.studio.rooms||1)), inRoom=r=>stItems().filter(it=>(it.r||0)===r);
 let stRoom=0;
 const hTxt = h => (Math.round(h*10)/10).toLocaleString("de-DE")+" h";
-function studioCredit(){ const earned=state.train.log.filter(e=>e.u!=="P" && !e.skip).reduce((a,e)=>a+(e.min||55)/60,0), spent=stItems().reduce((a,it)=>a+itemWorth(it),0)+ST_ROOMS.slice(0,stRooms()).reduce((a,r)=>a+r.p,0); return {earned, spent, left:Math.round((earned+(state.studio.bonus||0)-spent)*10)/10}; }
+function studioCredit(){ const earned=state.train.log.filter(e=>e.u!=="P" && !e.skip).reduce((a,e)=>a+(e.min||55)/60,0), spent=stItems().reduce((a,it)=>a+itemWorth(it),0)+ST_ROOMS.slice(0,stRooms()).reduce((a,r)=>a+r.p,0); return {earned, spent, left:Math.max(0,Math.round((earned+(state.studio.bonus||0)-spent)*10)/10)}; }
 const ST_LEVELS=[[0,"Garagen Gym"],[5,"Keller Studio"],[20,"Fitnessstudio"],[60,"Fitnesspalast"],[200,"Premium Club"],[500,"Winter Arc Arena"],[1000,"Legenden Tempel"]];
 const studioLevel=v=>{ let i=0; ST_LEVELS.forEach((l,k)=>{ if(v>=l[0]) i=k; }); return {i,n:ST_LEVELS[i][1],next:ST_LEVELS[i+1]||null,from:ST_LEVELS[i][0]}; };
 function itemDims(it){ const d=STUDIO_ITEMS[it.id]||["",1,1]; return it.rot ? [d[2],d[1]] : [d[1],d[2]]; }
@@ -7154,7 +7182,7 @@ const INFO = {
   bc:{t:"Körperanalyse", g:"Körper", was:"Fett, Muskeln, Wasser und mehr von der Waage.", wie:"Die Waage misst nur Gewicht und elektrischen Widerstand. Alles andere rechnet sie daraus. FFMI ist deine fettfreie Masse geteilt durch Größe zum Quadrat.", tun:"Nur unter gleichen Bedingungen vergleichen: morgens, barfuß, trockene Füße. Der Verlauf über Wochen sagt mehr als ein einzelner Wert."},
   bilanz:{t:"Kalorienbilanz", g:"Essen", was:"Wie viel du wirklich verbrauchst.", wie:"Sobald 10 Tage Essen und 8 Gewichtswerte da sind, vergleicht Winterarc was du gegessen hast mit dem, was die Waage macht. Daraus kommt dein echter Verbrauch, und einmal pro Woche ein Vorschlag für dein Kalorienziel.", tun:"Möglichst jeden Tag alles eintragen, auch kleine Snacks. Je vollständiger, desto genauer."},
   caf:{t:"Koffein", g:"Essen", was:"Wie viel Koffein gerade noch in dir steckt.", wie:"Koffein baut sich ungefähr zur Hälfte alle 5 Stunden ab. Die App rechnet das für jedes Getränk hoch und schaut, was zur Schlafenszeit noch übrig ist. Unter 50 mg passt es.", tun:"Den Koffeinstopp im Tagesablauf ernst nehmen. Gerade vor dem Schlafen nach der Nachtschicht."},
-  strength:{t:"Kraft pro Übung", g:"Training", was:"Ob du bei einer Übung stärker wirst.", wie:"Aus Gewicht und Wiederholungen schätzt die App dein Maximum für eine Wiederholung. So siehst du Fortschritt auch dann, wenn die Wiederholungen mal wechseln. Oben wählst du die Zeitspanne und ob jeder Punkt ein Training, eine Woche oder ein Monat ist. Einzelne Werte, die mehr als 17 Prozent neben den Trainings davor und danach liegen, blendet die Kurve aus. Gelöscht wird nichts.", tun:"Steigt die Linie über Wochen, passt alles. Stockt sie 3 Wochen, Wiederholungsbereich oder Übung wechseln."},
+  strength:{t:"Kraft pro Übung", g:"Training", was:"Ob du bei einer Übung stärker wirst.", wie:"Aus Gewicht und Wiederholungen schätzt die App dein Maximum für eine Wiederholung. So siehst du Fortschritt auch dann, wenn die Wiederholungen mal wechseln. Bei „10 Wdh geschafft“ siehst du das schwerste Gewicht, das du wirklich mit mindestens 10 Wiederholungen bewegt hast. Oben wählst du die Zeitspanne und ob jeder Punkt ein Training, eine Woche oder ein Monat ist. Einzelne Werte, die mehr als 17 Prozent neben den Trainings davor und danach liegen, blendet die Kurve aus. Gelöscht wird nichts.", tun:"Steigt die Linie über Wochen, passt alles. Stockt sie 3 Wochen, Wiederholungsbereich oder Übung wechseln."},
   hist:{t:"Verlauf", g:"Training", was:"Dein ganzer Monat auf einen Blick, jedes Training in seiner Farbe.", wie:"Verglichen wird mit dem Vormonat bis zum gleichen Tag, damit es fair bleibt. Beim Gewicht zählt jeder Arbeitssatz mit Gewicht mal Wiederholungen. Aufwärmsätze zählen nicht.", tun:"Tipp auf einen Tag, dann siehst du, was du gemacht hast, und kannst es ändern oder nachtragen."},
   recov:{t:"Muskel Erholung", g:"Training", was:"Wie frisch jeder Muskel gerade ist, von 0 bis 100 Prozent.", wie:"Die App schätzt das aus deinen Sätzen der letzten Tage. Mehr und härtere Sätze machen müder, große Muskeln wie Beine und Rücken brauchen länger. Mitarbeitende Muskeln zählen zum Teil mit, zum Beispiel der Trizeps beim Brustdrücken. An Tagen mit niedriger Bereitschaft dauert es etwas länger.", tun:"Das ist eine Schätzung, kein Messwert. Tut etwas noch weh, zählt dein Gefühl. Die Prozentzahl steht auch oben auf jedem Trainingstag. Tipp auf ein Training, um es für heute zu wählen."},
   arc:{t:"Winter Arc Challenge", g:"Heute", was:"Dein Winter als Bergtour. Alles, was du für dich tust, bringt Höhenmeter.", wie:"Die App zählt selbst aus deinen Einträgen: Training, Rekorde, Eiweiß, Schritte, Schlaf, Wasser und die drei Tagesaufgaben. Auch Ruhetage und krank sein zählen, denn Erholung gehört dazu. Trägst du etwas nach, kommen die Meter dazu.", tun:"Drei bis fünf Trainings pro Woche und halbwegs gutes Essen reichen bis zum Gipfel. Ein schlechter Tag kostet nichts. Ausblenden geht in der Karte ganz unten."},
