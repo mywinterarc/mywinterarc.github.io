@@ -1540,6 +1540,18 @@ body:has(#studioView) #toast{bottom:auto;top:calc(6px + env(safe-area-inset-top,
 .rGrid{display:flex;flex-direction:column;gap:6px;margin-top:4px}.rGrid>span{font-weight:700;font-size:14px}.rNav{margin-top:8px}.rNav .btn{flex:1}.aiTag{display:block;margin-top:6px;color:var(--muted);font-size:12px}.coGrid .addTile small{color:var(--muted);font-size:12px}
 .muPick{display:flex;flex-direction:column;gap:8px}.muFig{display:flex;justify-content:center}.muFig svg{width:min(100%,300px);height:auto;touch-action:manipulation}.muFig .mu{cursor:pointer;stroke:rgba(0,0,0,.45);stroke-width:.5}.muFig .mu:focus-visible{outline:none;stroke:var(--accent);stroke-width:1.4}.bodyFig .muBody{stroke:rgba(0,0,0,.35);stroke-width:.4}.muSel{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 12px}.muSel b{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}.muSel button:not(.x){min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:13px}.muList{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .poopG{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.poopG button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.poopG svg{width:46px;height:33px}.poopG small{font-size:11px;line-height:1.2;text-align:center}.poopH{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;align-items:end;min-height:70px}.poopH div{display:flex;flex-direction:column;align-items:center;gap:2px}.poopH i{font-style:normal;font-size:11px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#30A46C;color:#0B1220}.poopH .v1,.poopH .v2,.poopH .v5{background:#F5C542}.poopH .v6,.poopH .v7{background:#FF8A3D}.poopH small{font-size:10px;color:var(--muted)}
+/* v2.0.138 */
+#wkOpenBox:empty{display:none}
+#weekStripCard{display:none!important}
+.wkBox{display:flex;flex-direction:column;gap:10px;padding:4px 0 10px}.wkRow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.wkD{border:0;background:none;color:inherit;font:inherit;padding:4px 0;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:12px}.wkD small{font-size:12px;color:var(--muted)}.wkD i{font-style:normal;font-weight:700;font-size:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--ink);transition:transform .2s var(--swift)}.wkD:active i{transform:scale(.9)}.wkD.w-done i{background:var(--done);border-color:var(--done);color:#fff}.wkD.w-now i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.wkD.w-open i{border:1.5px dashed #F59E0B;color:color-mix(in srgb,#F59E0B 72%,var(--ink))}.wkD.w-rest i,.wkD.w-none i{border-color:transparent;color:var(--muted)}.wkD.w-sick i{border-color:transparent}.wkD.today small{color:var(--accent);font-weight:700}
+.wkOpen{display:flex;align-items:center;gap:8px;padding:8px 4px 8px 12px;border-radius:14px;border:1.5px dashed #F59E0B}.wkOpen>div{flex:1;min-width:0;display:flex;flex-direction:column}.wkOpen b{font-size:15px;overflow-wrap:anywhere}.wkOpen small{font-size:12px;color:var(--muted)}.wkOpen .zx{flex:0 0 auto;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1}
+.prL{display:flex;flex-direction:column;gap:8px}.prR{border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}.prR select,.prAdd{width:100%;min-width:0;font-weight:700}.prC{display:flex;align-items:center;gap:4px}.prC em{flex:1}.prC span{font-size:13px;min-width:54px;text-align:center}.prC button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:18px;line-height:1;flex:0 0 auto}.prC button:disabled{opacity:.3}
+.ukRow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit}.ukRow b{font-size:15px;overflow-wrap:anywhere}.ukRow small{font-size:12.5px;color:var(--muted)}
+.potN{font-size:26px;font-weight:800}.potB{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.potB i{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .5s var(--swift)}.potR{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.potR>i{font-style:normal;font-weight:800;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:var(--line)}.potR.y>i{background:var(--done);color:#fff}.potR.n>i{background:#F59E0B;color:#1a1200}.potR>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.potR small{font-size:13px;color:var(--muted);line-height:1.4}
+.zfBig{font-size:30px;font-weight:800;line-height:1.1}.zfBig.over{color:#F0596A}.zfSay{font-size:15px;line-height:1.45}.zfBars{display:flex;gap:6px;align-items:flex-end;height:80px;margin:8px 0}.zfBars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}.zfBars i{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:var(--accent)}.zfBars i.over{background:#F0596A}.zfBars small{font-size:11px;color:var(--muted)}.zfRow{padding:6px 0}
+.trBtns{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important}.trBtns .btn{min-width:0;padding-left:6px;padding-right:6px}@media(max-width:360px){.trBtns .btn,.trBtns .btn.ghost:nth-child(n+3){font-size:12px;letter-spacing:0}}
+.recrow .tt b{overflow-wrap:anywhere;min-width:0}
+.brBox{display:flex;flex-direction:column;gap:10px;border:1.5px solid #F0596A;border-radius:16px;padding:12px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -1753,7 +1765,7 @@ function skyAt(h){ var mx=function(a,b,t){ return "#"+[1,3,5].map(function(i){ r
         <button id="aOut"><svg viewBox="0 0 24 24"><use href="#i-burger"/></svg>Unterwegs</button>
         <button id="aManual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Eigenes</button>
       </div>
-      <div class="foodTxtRow"><button class="btn ghost wide" id="aText">✍️ Per Text eintragen</button><button class="micBtn" id="aVoice" aria-label="Essen einsprechen">🎤 Sprechen</button></div>
+      <div class="foodTxtRow"><button class="btn ghost wide" id="aText">🗣️ Essen erzählen</button><button class="micBtn" id="aVoice" aria-label="Essen einsprechen">🎤 Sprechen</button></div>
       <div class="card" id="againCard" hidden></div>
       <div class="card" id="fastCard" hidden></div>
       <div class="card" id="quickCard"></div>
@@ -3802,7 +3814,7 @@ function normNum(t){
   return t;
 }
 function parseLine(line){
-  let t=normNum(String(line).replace(/^\s*(?:[•\-–*·]+|\d+[.)](?=\s))\s*/,"").replace(/\(.*?\)/g," ").replace(/\bca\.?\s*/i,"")).replace(/\s+/g," ").trim();
+  let t=normNum(String(line).replace(/^\s*(?:[•\-–*·]+|\d+[.)](?=\s))\s*/,"").replace(/\(.*?\)/g," ").replace(/\bca\b\.?\s*/i,"")).replace(/\s+/g," ").trim();
   if(!t) return null; t=t.replace(/½/g,"0.5").replace(/¼/g,"0.25").replace(/¾/g,"0.75");
   let m=t.match(/^(\d+(?:[.,]\d+)?)(?:\s*(?:bis|-|–)\s*(\d+(?:[.,]\d+)?))?(?:\s*\/\s*(\d+))?\s*([a-zA-ZäöüÄÖÜß]+\.?)?\s*(.*)$/);
   let a=null, u="", n=t;
@@ -3832,9 +3844,9 @@ function lineMacro(L, m){ if(!m) return [0,0,0,0]; if(L.u==="Anteil"){ const g=l
 // Vorschau: Zeilen, Treffer, ändern
 function parsedList(box, lines, onChange){
   box.innerHTML=""; lines.forEach((L,i)=>{ const r=el("div","recrow"), tt=el("div","tt"); const mm=L.matches&&L.matches[L.pick||0];
-    const top=el("div","between"); top.append(el("b",null,L.u==="Anteil" ? (Math.round(L.a*100))+" % der Packung "+L.n+(mm?" (≈ "+de(lineGrams(L,mm))+" g von "+de(pkgG(mm))+" g)":"") : (L.a!=null?String(Math.round(L.a*100)/100).replace(".",",")+" "+(L.u||""):"")+" "+L.n)); const mc=lineMacro(L,mm); top.append(el("span","num",mm?de(mc[0])+" kcal":"?")); tt.append(top);
-    if(mm){ const sel=el("select"); L.matches.forEach((c,j)=>{ const o=el("option",null,c.n+(c.brand&&c.brand!=="Basis"?" · "+c.brand:"")+" ("+de(c.k100)+(c.ing&&PIECE_G[c.n]?" kcal/Stück)":" kcal/100 g)")); o.value=j; sel.append(o); }); const o0=el("option",null,"Weglassen"); o0.value=-1; sel.append(o0); sel.value=String(L.skip?-1:(L.pick||0)); sel.style.cssText="width:100%;font-size:13px;margin-top:4px"; sel.addEventListener("change",()=>{ const v=Number(sel.value); L.skip=v<0; if(v>=0) L.pick=v; onChange(); }); tt.append(sel); }
-    else tt.append(el("div","note","Nicht gefunden, wird weggelassen. Tipp: einfacher schreiben, z. B. „Hähnchenbrust“."));
+    const top=el("div","between"); top.append(el("b",null,L.u==="Anteil" ? (Math.round(L.a*100))+" % der Packung "+L.n+(mm?" (≈ "+de(lineGrams(L,mm))+" g von "+de(pkgG(mm))+" g)":"") : (L.a!=null?String(Math.round(L.a*100)/100).replace(".",",")+" "+(L.u||""):"")+" "+L.n)); const mc=lineMacro(L,mm); top.append(el("span","num",mm?de(mc[0])+" kcal":"?")); tt.append(top); if(mc[0]>2000) tt.append(el("div","note","Stimmt die Menge? Das wäre sehr viel."));
+    if(mm){ const sel=el("select"); L.matches.forEach((c,j)=>{ const o=el("option",null,c.n+(c.brand&&c.brand!=="Basis"?" · "+c.brand:"")+" ("+de(c.k100)+(c.por?" kcal je Portion)":c.ing&&PIECE_G[c.n]?" kcal/Stück)":" kcal/100 g)")); o.value=j; sel.append(o); }); const o0=el("option",null,"Weglassen"); o0.value=-1; sel.append(o0); sel.value=String(L.skip?-1:(L.pick||0)); sel.style.cssText="width:100%;font-size:13px;margin-top:4px"; sel.addEventListener("change",()=>{ const v=Number(sel.value); L.skip=v<0; if(v>=0) L.pick=v; onChange(); }); tt.append(sel); }
+    else tt.append(guessRow(L,onChange));
     const am=el("input","num"); am.type="text"; am.inputMode="decimal"; am.value=L.u==="Anteil" ? String(Math.round(lineGrams(L,mm)||0)) : L.a!=null?String(Math.round(L.a*100)/100).replace(".",","):""; if(L.u==="Anteil") am.addEventListener("change",()=>{ L.u="g"; L.a=num(am.value)||0; onChange(); }, {once:true}); am.style.cssText="max-width:80px;font-size:13px;padding:4px 8px;margin-top:4px"; am.setAttribute("aria-label","Menge"); am.addEventListener("change",()=>{ L.a=num(am.value)||0; onChange(); }); const ar=el("div","row nowrap"); ar.append(am, el("span","note",L.u==="Anteil"?"g":(L.u||"Stk"))); tt.append(ar);
     r.append(tt); box.append(r); });
 }
@@ -3842,14 +3854,14 @@ const mmOf = L => L.skip ? null : (L.matches&&L.matches[L.pick||0]) || null;
 function totalLines(lines){ return lines.reduce((t,L)=>{ const m=lineMacro(L,mmOf(L)); return t.map((v,i)=>v+m[i]); },[0,0,0,0]); }
 async function openTextFood(k, pre){
   await loadFoodDb();
-  openSheet(p=>{ sheetHead(p,"Per Text eintragen");
-    p.append(el("div","note","Schreib oder sprich einfach, was du gegessen hast, auch als ganzen Satz. Zum Beispiel: „Ich hab eine Banane gegessen und von der Schokolade 2 von 10 Stückchen“ oder „200 g Hähnchen, 125 g Reis“. Zum Sprechen auf der Tastatur das Mikrofon antippen. Gekaufte Sachen aus Meine Lebensmittel werden bevorzugt."));
+  openSheet(p=>{ sheetHead(p,"Essen erzählen");
+    p.append(el("div","note","Erzähl einfach, was du gegessen hast, getippt oder gesprochen. Zum Beispiel: „War beim Döner und habe mir einen gegönnt“ oder „2 Toast mit Käse und ein Kaffee“. Werte von Gerichten sind ungefähr, prüf sie kurz."));
     const ta=el("textarea"); ta.rows=3; ta.style.cssText="width:100%;font-size:15px"; ta.placeholder="Eine Banane und 2 von 10 Stück Schokolade"; p.append(ta);
     const go=el("button","btn wide ghost","Verstehen"); const mic=el("button","micBtn","🎤"); mic.setAttribute("aria-label","Einsprechen"); const gr=el("div","foodTxtRow"); gr.append(go,mic); p.append(gr);
     mic.addEventListener("click",async()=>{ mic.classList.add("rec"); const t=await speechListen(); mic.classList.remove("rec"); if(t){ ta.value=(ta.value.trim()?ta.value.trim()+", ":"")+t; go.click(); } });
     const list=el("div"), tot=el("div","alert ok"); tot.hidden=true; p.append(tot, list); const save=el("button","btn wide","Alles eintragen"); save.hidden=true; p.append(save);
     let lines=[]; const redraw=()=>{ parsedList(list, lines, redraw); const t=totalLines(lines); tot.hidden=false; tot.textContent="Zusammen: "+macroTxt({kcal:t[0],p:Math.round(t[1]),c:Math.round(t[2]),f:Math.round(t[3])}); save.hidden=!lines.some(mmOf); };
-    go.addEventListener("click",()=>{ lines=parseSentence(ta.value).map(L=>Object.assign(L,{matches:matchFood(L.n)||null, a:L.a!=null?L.a:1, u:L.u||"Stk"})); if(!lines.length){ toast("Nichts erkannt"); return; } redraw(); });
+    const aiN=el("div","note"); aiN.hidden=true; list.before(aiN); let goN=0; go.addEventListener("click",()=>{ const my=++goN, tx=ta.value; lines=tellLines(tx); aiN.hidden=true; if(!lines.length&&!(aiOk&&tx.trim())){ toast("Nichts erkannt"); return; } redraw(); const miss=L=>L.filter(x=>!x.matches).length; if(aiOk&&tx.trim()&&(!lines.length||miss(lines)||tx.trim().split(/\s+/).length>9)){ aiN.hidden=false; aiN.textContent="🤖 Die KI liest nochmal mit …"; const was=lines; tellAi(tx).then(L=>{ if(my!==goN||!aiN.isConnected) return; if(L&&lines===was&&miss(L)<=miss(was)&&!was.some(x=>x.skip||x.pick)&&(miss(L)<miss(was)||L.length>was.length||!was.length)){ lines=L; redraw(); aiN.textContent="🤖 Mit KI auf deinem Handy verstanden. Bitte kurz prüfen."; } else aiN.hidden=true; }); } });
     if(pre){ ta.value=pre; setTimeout(()=>go.click(),50); }
     save.addEventListener("click",()=>{ let n=0; lines.forEach(L=>{ const m=mmOf(L); if(!m) return; const mc=lineMacro(L,m), g=lineGrams(L,m); addFoodQuiet(k,{n:m.n+(m.brand&&m.brand!=="Basis"?" ("+m.brand+")":""), g:g?Math.round(g):undefined, kcal:Math.round(mc[0]), p:Math.round(mc[1]*10)/10, c:Math.round(mc[2]*10)/10, f:Math.round(mc[3]*10)/10, k100:m.k100, p100:m.p100, c100:m.c100, f100:m.f100}); if(!m.ing) rememberFood(Object.assign({},m)); n++; }); persist(); closeSheet(); render(); toast(n+" Einträge eingetragen"); });
   });
@@ -3858,7 +3870,7 @@ async function openTextFood(k, pre){
 const NUMW={ein:1,eine:1,einen:1,einem:1,einer:1,eins:1,zwei:2,drei:3,vier:4,"fünf":5,fuenf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,"zwölf":12,halbe:0.5,halben:0.5,halber:0.5,halb:0.5,viertel:0.25,paar:2};
 function parseSentence(text){
   let t=" "+normNum(String(text).replace(/\n/g,", "))+" ";
-  t=t.replace(/\b(ich|hab|habe|hatte|heute|gerade|eben|noch|jetzt|grad|so|ungefähr|etwa|circa|ca\.?|gegessen|getrunken|genommen|gefuttert|zum frühstück|zum mittag|zum abendessen|als snack|mir|mal|dazu|auch|davon)\b/gi," ");
+  t=t.replace(/(?<![\p{L}])(ich|hab|habe|hatte|heute|gerade|eben|noch|jetzt|grad|so|ungefähr|etwa|circa|ca\.?|gegessen|getrunken|genommen|gefuttert|zum frühstück|zum mittag|zum abendessen|als snack|mir|mal|dazu|auch|davon)(?![\p{L}])/giu," ");
   t=t.replace(/,?\s*(die|den|das)\s+[^,]*?\b(gekauft|geholt|besorgt)\b[^,]*/gi," ");
   const parts=t.split(/,|;|\.(?!\d)|\bund\b|\bsowie\b|\bplus\b/i).map(x=>x.trim()).filter(x=>x.length>1);
   return parts.map(seg=>{
@@ -4033,7 +4045,7 @@ async function scan(k){
   const code = await readCode(); if(!code) return;
   toast("Suche Produkt …");
   let m=null, off=false; try{ m = await lookupCode(code); }catch(e){ off=true; }
-  if(!m){ openManual(k, code); toast(off ? "Open Food Facts nicht erreichbar ("+(offErr||"kein Netz")+"). Werte von der Packung eintragen, ab dann kennt die App das Produkt" : "Code "+code+" ist noch nicht in der Datenbank. Werte von der Packung eintragen, ab dann kennt die App das Produkt"); return; }
+  if(!m){ openUnknown(k, code, off?"Die Online Suche war gerade nicht erreichbar.":""); return; }
   if(m.k100==null) toast("Keine Nährwerte hinterlegt, bitte von der Packung ergänzen");
   { const ah=avoidHits(m.n+" "+(m.brand||"")); if(ah.length) toast((ah.some(a=>a.lvl==="allergy")?"⚠️ Achtung, enthält vermutlich: ":"🚫 Enthält: ")+ah.map(a=>a.label).join(", ")+". Zutaten auf der Packung prüfen."); }
   openAmount(k,m);
@@ -6860,12 +6872,12 @@ function renderAlarmCard(){
     r.append(t, sw(!x.skip,()=>{ state.alarmSkip=state.alarmSkip||{}; if(x.skip) delete state.alarmSkip[x.d]; else state.alarmSkip[x.d]=true; persist(); renderAlarmCard(); waSync(true); },"Wecker "+x.d)); ul.append(r); });
   card.append(ul);
   const seg=(lab,k,opts)=>{ card.append(el("span","label",lab)); const s=el("div","seg"); opts.forEach(([v,t])=>{ const b=el("button",null,t); b.setAttribute("aria-pressed",c[k]===v?"true":"false"); b.onclick=()=>set(k,v); s.append(b); }); card.append(s); };
-  seg("Ton","sound",[["beep","Piepen"],["siren","Sirene"],["alarm","Wechselton"],["system","Handy"]]);
-  seg("Ausschalten durch","mode",[["math","Rechnen"],["hold","3 Sek. halten"]]);
+  if(c.mode!=="brutal") seg("Ton","sound",[["beep","Piepen"],["siren","Sirene"],["alarm","Wechselton"],["system","Handy"]]);
+  seg("Ausschalten durch","mode",[["math","Rechnen"],["hold","Halten"],["brutal","🔥 Brutal"]]); if(c.mode==="brutal") brutalRows(card,c,set);
   if(c.mode==="math") seg("Wie viele Aufgaben","tasks",[[1,"1"],[2,"2"],[3,"3"]]);
-  seg("Wie oft schlummern","maxSnooze",[[0,"nie"],[1,"1×"],[2,"2×"],[3,"3×"]]);
-  if(c.maxSnooze>0) seg("Schlummern","snooze",[[5,"5 Min."],[9,"9 Min."],[10,"10 Min."]]);
-  toggleRow(card,"Langsam lauter werden",c.ramp,()=>set("ramp",!c.ramp),"Aus: sofort voll laut. An: startet leiser und ist nach ca. 25 Sek. voll laut");
+  if(c.mode!=="brutal") seg("Wie oft schlummern","maxSnooze",[[0,"nie"],[1,"1×"],[2,"2×"],[3,"3×"]]);
+  if(c.mode!=="brutal"&&c.maxSnooze>0) seg("Schlummern","snooze",[[5,"5 Min."],[9,"9 Min."],[10,"10 Min."]]);
+  if(c.mode!=="brutal") toggleRow(card,"Langsam lauter werden",c.ramp,()=>set("ramp",!c.ramp),"Aus: sofort voll laut. An: startet leiser und ist nach ca. 25 Sek. voll laut");
   card.append(el("div","note","Lautstärketasten machen ihn nicht leiser, die Weckerlautstärke geht automatisch auf mindestens 90 %. Hörst du ihn nicht, macht er nach 20 Min. eine Minute Pause und klingelt dann weiter."));
   const tb=el("button","btn ghost wide","🔔 Probealarm in 10 Sek."); tb.onclick=async()=>{ await waSync(true); try{ await WA.test({seconds:10}); toast("Probealarm kommt in 10 Sekunden. Handy ruhig sperren."); }catch(e){ toast("Probealarm ging nicht"); } }; card.append(tb);
   const warn=el("div"); card.append(warn);
@@ -9490,10 +9502,10 @@ const exNames=()=>[...new Set(planSlots().map(x=>x.n).concat(Object.keys(state.l
 const rStore=(R,qq)=>qq&&qq.h||R.h?(HL.r=HL.r||{}):(CO().r=CO().r||{});
 function rGet(id){ const R=ROUNDS[id], O=x=>!!x&&typeof x==="object"&&!Array.isArray(x), a=Object.assign({},((CO().r||{})[id]||{}).a,((HL.r||{})[id]||{}).a), o={}, S=CO().start||{}; R.q.forEach(x=>{ let v=a[x.k]; if(x.ty==="body"){ if(x.k==="weak"||x.k==="fok"){ const W=startA("weak").filter(n=>muId(n)); v=W.length?Object.fromEntries(W.map(n=>[n,0])):null; } else v=O(v)?v:null; } else if(x.ty==="grid") v=O(S.minS)&&Object.keys(S.minS).length?S.minS:null; else if(x.m) v=v==null?null:[].concat(v).filter(z=>typeof z==="string"); else v=typeof v==="string"?v:null; if(v!=null&&!(Array.isArray(v)&&!v.length)) o[x.k]=v; }); return o; }
 function rPut(id,k,v){ const R=ROUNDS[id], qq=R.q.find(x=>x.k===k), S=rStore(R,qq), r=S[id]=S[id]&&S[id].a?S[id]:{a:{}}; if(v==null||Array.isArray(v)&&!v.length||typeof v==="object"&&!Object.keys(v).length) delete r.a[k]; else r.a[k]=v; applyOne(id,k,v); if(qq&&qq.h||R.h) hlSave(); else persist(); }
-function openRound(id,o){ o=o||{}; const R=ROUNDS[id]; if(!R) return; const A=rGet(id), C=CO(); let quick=o.quick, i=0, msg=""; const rest=o.rest?new Set(R.q.filter(x=>A[x.k]==null).map(x=>x.k)):null, L=()=>rest?R.q.filter(x=>rest.has(x.k)&&(!x.if||x.if(A))):o.only?R.q.filter(x=>x.k===o.only):R.q.filter(x=>(!quick||x.s)&&(!x.if||x.if(A))), key=id+(quick?"_s":rest?"_r":""); C.rp=C.rp||{}; if(C.rp[key]>0&&C.rp[key]%1===0&&!o.only&&!rest) i=Math.max(0,Math.min(C.rp[key],L().length-1));
-  openSheet(p=>{ p.classList.add("tall"); let tok=0; const mark=()=>{ if(o.only||rest) return; if(i>=L().length) delete C.rp[key]; else C.rp[key]=i; persist(); }, draw=()=>{ tok++; const T=L(), my=tok; p.innerHTML=""; if(i>=T.length){ mark(); if(!o.only){ (C.rt=C.rt||{})[id]=Date.now(); persist(); } roundEnd(p,id,A,quick,msg); return; } const x=T[i]; sheetHead(p,R.e+" "+R.n); const b=el("div","bar"), f=el("i"); f.style.width=(i/T.length*100)+"%"; b.append(f); p.append(b); let ch=null; for(let z=R.q.indexOf(x);z>=0&&!ch;z--) ch=R.q[z].ch; p.append(el("div","note",(ch?ch+" · ":"")+(i+1)+" von "+T.length)); if(msg){ p.append(el("div","alert bad",msg)); msg=""; } p.append(el("div","coQ big",x.t)); if(x.sub) p.append(el("div","note",x.sub));
+function openRound(id,o){ o=o||{}; const R=ROUNDS[id]; if(!R) return; const A=rGet(id), C=CO(); let quick=o.quick, i=0, msg=""; const rest=o.rest?new Set(R.q.filter(x=>A[x.k]==null&&!(o.mar&&o.mar.skip(x))).map(x=>x.k)):null, L=()=>rest?R.q.filter(x=>rest.has(x.k)&&(!x.if||x.if(A))):o.only?R.q.filter(x=>x.k===o.only):R.q.filter(x=>(!quick||x.s)&&(!x.if||x.if(A))), key=id+(quick?"_s":rest?"_r":""); C.rp=C.rp||{}; if(C.rp[key]>0&&C.rp[key]%1===0&&!o.only&&!rest) i=Math.max(0,Math.min(C.rp[key],L().length-1));
+  openSheet(p=>{ p.classList.add("tall"); let tok=0; const mark=()=>{ if(o.only||rest) return; if(i>=L().length) delete C.rp[key]; else C.rp[key]=i; persist(); }, draw=()=>{ tok++; const T=L(), my=tok; p.innerHTML=""; if(i>=T.length&&o.mar){ o.mar.done(p); return; } if(i>=T.length){ mark(); if(!o.only){ (C.rt=C.rt||{})[id]=Date.now(); persist(); } roundEnd(p,id,A,quick,msg); return; } const x=T[i]; sheetHead(p,R.e+" "+R.n); const b=el("div","bar"), f=el("i"); f.style.width=(i/T.length*100)+"%"; b.append(f); p.append(b); let ch=null; for(let z=R.q.indexOf(x);z>=0&&!ch;z--) ch=R.q[z].ch; if(o.mar) f.style.width=o.mar.pct()+"%"; p.append(el("div","note",o.mar?o.mar.label()+(ch?" · "+ch:""):(ch?ch+" · ":"")+(i+1)+" von "+T.length)); if(o.mar&&o.mar.last) p.append(el("div","alert","💡 "+o.mar.last)); if(msg){ p.append(el("div","alert bad",msg)); msg=""; } p.append(el("div","coQ big",x.t)); if(x.sub) p.append(el("div","note",x.sub));
       const kn=x.kn&&coKnow().find(z=>z[0]===x.kn); if(kn){ const kb=el("div","knowB"); kb.append(el("b",null,"Das sehe ich schon: "),document.createTextNode(kn[2])); p.append(kb); }
-      let flush=null; const next=()=>{ if(my!==tok) return; if(flush&&flush()) return; if(o.only&&A[x.k]==null){ (C.sk=C.sk||{})[id+"."+x.k]=calToday(); persist(); } i++; mark(); draw(); }, nb=btnEl("btn","",next), lbl=()=>{ const v=A[x.k]; nb.textContent=v!=null&&(typeof v!=="object"||Object.keys(v).length)?"Weiter":"Überspringen"; }, set=v=>{ if(v==null) delete A[x.k]; else A[x.k]=v; rPut(id,x.k,v); if(x.k==="weh"||x.k==="wo"){ const g=rGet(id); Object.keys(A).forEach(z=>{ if(g[z]==null) delete A[z]; }); } lbl(); };
+      let flush=null; const next=()=>{ if(my!==tok) return; if(flush&&flush()) return; if(o.mar){ if(A[x.k]==null) o.mar.skipped(x); o.mar.last=tipFor(x,A[x.k]); } if(o.only&&A[x.k]==null){ (C.sk=C.sk||{})[id+"."+x.k]=calToday(); persist(); } i++; mark(); draw(); }, nb=btnEl("btn","",next), lbl=()=>{ const v=A[x.k]; nb.textContent=v!=null&&(typeof v!=="object"||Object.keys(v).length)?"Weiter":"Überspringen"; }, set=v=>{ if(v==null) delete A[x.k]; else A[x.k]=v; rPut(id,x.k,v); if(x.k==="weh"||x.k==="wo"){ const g=rGet(id); Object.keys(A).forEach(z=>{ if(g[z]==null) delete A[z]; }); } lbl(); };
       if(x.ty==="body") p.append(bodyPick(Array.isArray(A[x.k])?Object.fromEntries(A[x.k].map(n=>[n,0])):A[x.k]||{},set,{lv:x.lv}));
       else if(x.ty==="grid") ["frueh","spaet","nacht","frei"].forEach(s=>{ const g=el("div","rGrid"); g.append(el("span",null,SHIFT_NAMES[s]),chipRow(x.a,(A[x.k]||{})[s],v=>{ const o=Object.assign({},A[x.k]); if(v==null) delete o[s]; else o[s]=v; set(o); })); p.append(g); });
       else { const O=(typeof x.a==="function"?x.a():x.a).map(lab), cur=A[x.k], ex=[].concat(cur==null?[]:cur).filter(v=>!O.includes(v)); const all=O.concat(ex).concat("anderes"), row=chipRow(all,cur,v=>{ if(x.m) v=v||[]; if([].concat(v).includes("anderes")){ inp.focus(); v=x.m?v.filter(z=>z!=="anderes"):undefined; [...row.children].pop().setAttribute("aria-pressed","false"); } if(x.m){ const no=["nichts","nichts davon","nirgends","nirgends mehr","will ich nicht sagen"], last=v[v.length-1]; const w=no.includes(last)?[last]:v.filter(z=>!no.includes(z)); if(w.length!==v.length){ set(w); draw(); return; } set(v); } else { set(v); if(v!=null) setTimeout(next,220); } },x.m); if(x.m) p.append(el("div","note","Mehrere sind möglich.")); p.append(row);
@@ -9567,6 +9579,703 @@ function openPoop(){ openSheet(p=>{ const draw=()=>{ p.innerHTML=""; sheetHead(p
 setTimeout(()=>{ if(AI) aiCheck(false); },6000);
 { const f=coFix; coFix=function(){ const n=coRef!==state; f(); if(n) hlMove(); }; }
 { const f=openAiTest; openAiTest=function(){ f(); const b=$("pane").querySelector(".btn.wide"), c=b&&b.onclick; if(c) b.onclick=async()=>{ await c(); aiCheck(false); }; }; }
+
+// ===================== v2.0.138: Zeitfresser, Essen erzählen, Wochenübersicht, Training anpassen, Fragen Marathon, Potenzial
+// ---------- Gerichte mit üblicher Portion: Name|Suchwörter|Gramm|Eiweiß|Kohlenhydrate|Fett|kcal, Näherungswerte
+const DISH_TXT=`@Sushi|🍣
+Sushi Box Lachs und Avocado|sushi;sushi box;sushi platte;eat happy;eathappy|390|26|93.5|18.7
+Nigiri Lachs, 1 Stück|nigiri;lachs nigiri;sake nigiri|32|2.6|7.2|1.1
+Nigiri Thunfisch, 1 Stück|thunfisch nigiri|32|2.9|7.2|0.3
+Nigiri Garnele, 1 Stück|garnelen nigiri|30|2.2|7.2|0.2
+Maki Lachs, 1 Stück|maki;lachs maki;hosomaki|18|0.9|4.6|0.4
+Maki Gurke, 1 Stück|gurken maki;kappa maki|16|0.4|4.4|0.1
+Maki Avocado, 1 Stück|avocado maki|17|0.4|4.3|0.7
+California Roll, 1 Stück|california roll;california rolls;inside out roll;uramaki|30|1.6|7|1.5
+Futomaki Lachs, 1 Stück|futomaki|38|2.2|9.2|1.6
+Crunchy Roll, 1 Stück|crunchy roll;tempura roll;crispy roll|34|1.8|9|2.9
+Sashimi Lachs, 1 Scheibe|sashimi;lachs sashimi|20|4|0|2.6
+Sushi Menü gemischt, 12 Stück|sushi menü;gemischtes sushi|320|18|80|9
+EatHappy Veggie Premium Box vegan|veggie sushi box|384|11.3|101.2|12.8
+EatHappy Mixed Box Klassik|mixed box klassik|145|9.8|36|4.2
+EatHappy Sake Avocado Box|sake avocado box|225|15.5|55|9.4
+EatHappy Futo Nigiri Box|futo nigiri box|349|22.5|87|14.5
+EatHappy Sake Box|sake box|392|26.1|93.9|18.8
+EatHappy Big Happy Box|big happy box|410|26.1|104.2|13.7
+EatHappy Maki Avocado|eathappy maki avocado|102|2.7|25.9|4.2
+EatHappy California Teriyaki Thunfisch|california teriyaki thunfisch|217|11.6|55.8|13.4
+EatHappy Sake Supreme|sake supreme|390|28.8|90|17.4
+EatHappy California Crunchy Tuna|crunchy tuna|236|11.5|62.2|20.2
+EatHappy Feel Good Box Lachs|feel good box|399|25.1|99.8|29.9
+Poke Bowl Lachs|poke bowl;pokebowl;poke;bowl mit lachs|450|28|75|19
+Poke Bowl Hähnchen|poke bowl hähnchen;hähnchen bowl|450|34|74|14
+Onigiri|onigiri|100|4|30|2
+Edamame, Schale|edamame|150|17|11|8
+Misosuppe|misosuppe;miso suppe|250|4|5|2
+Wakame Salat|wakame;algensalat|100|1.5|12|4
+@Asia|🥡
+Gebratene Nudeln mit Hähnchen|gebratene nudeln;asia nudeln;bratnudeln;chinanudeln;nudelbox|450|30|75|22
+Gebratene Nudeln mit Gemüse|gebratene nudeln gemüse|400|13|72|17
+Gebratener Reis mit Ei|gebratener reis;eierreis;bratreis|400|14|78|15
+Ente kross mit Reis|knusprige ente;gebackene ente;ente mit reis|500|36|80|32
+Hähnchen süß sauer mit Reis|süß sauer;hähnchen süß sauer;chicken sweet sour|500|30|100|18
+Rotes Curry mit Hähnchen und Reis|rotes curry;thai curry;curry mit reis|500|32|75|25
+Grünes Curry mit Hähnchen und Reis|grünes curry|500|32|74|25
+Butter Chicken mit Reis|butter chicken;chicken tikka masala;tikka masala|500|36|75|30
+Pad Thai|pad thai|400|24|75|20
+Pho Suppe|pho|600|28|55|7
+Ramen Suppe|ramen;ramensuppe|600|28|70|22
+Frühlingsrolle, 1 Stück|frühlingsrolle;frühlingsrollen|60|2|14|7
+Sommerrolle, 1 Stück|sommerrolle;sommerrollen|100|5|18|2
+Bibimbap|bibimbap|500|28|80|18
+Naan Brot|naan;naan brot|100|9|50|7
+Gyoza, 1 Stück|gyoza;teigtaschen asiatisch|20|1.4|3.8|1.6
+Dal mit Reis|dal;linsencurry|450|18|80|10
+Yum Yum Nudeln|yum yum;instantnudeln;yumyum;tütennudeln|60|5|38|12
+@Imbiss|🌭
+Döner im Brot|döner;doener;döner kebab;döner kebap;kebab;kebap;hähnchen döner;dönner|350|35|70|28
+Dürüm Döner|dürüm;yufka;döner dürüm;dürüm döner|380|35|65|29
+Döner Box mit Pommes|döner box;dönerbox|350|30|55|32
+Dönerteller mit Pommes|dönerteller;döner teller|500|42|60|42
+Lahmacun mit Salat|lahmacun;türkische pizza|250|17|55|14
+Lahmacun mit Dönerfleisch|lahmacun mit fleisch|350|32|57|25
+Falafel im Brot|falafel;falafel döner;falafel sandwich|330|18|78|24
+Falafel, 1 Stück|falafel bällchen|20|1.8|4.4|2.4
+Pommes, normale Portion|pommes;fritten;pommes frites|150|5|52|21
+Pommes rot weiß|pommes rot weiß;pommes schranke;pommes mit mayo;pommes mit mayonnaise|190|5|57|42
+Currywurst|currywurst|200|18|15|33
+Currywurst mit Pommes|currywurst mit pommes;currywurst pommes|350|23|67|54
+Bratwurst|bratwurst;bratwürste;rostbratwurst;grillwurst|110|15|1|28
+Thüringer Bratwurst im Brötchen|bratwurst im brötchen;thüringer bratwurst;thüringer im brötchen;roster;bratwurst mit brötchen|180|22|33|34
+Bockwurst|bockwurst;bockwürste|100|12|1|24
+Bockwurst mit Brötchen|bockwurst mit brötchen|160|17|32|25
+Hot Dog|hot dog;hotdog|150|12|32|17
+Rostbrätel im Brötchen|rostbrätel;brätel;rostbrätl;brätel im brötchen|230|34|34|21
+Halbes Hähnchen|halbes hähnchen;broiler;brathähnchen;grillhähnchen|350|75|1|45
+Hamburger|hamburger|110|13|30|9
+Cheeseburger|cheeseburger|120|15|31|13
+Burger vom Grill|burger;großer burger;cheese burger|280|35|42|35
+Chicken Burger|chicken burger;hähnchenburger|230|24|50|22
+Chicken Nuggets, 1 Stück|chicken nuggets;nuggets;nugget|18|2.7|2.8|2.4
+Chicken Wings, 1 Stück|chicken wings;wings;hähnchenflügel|35|7|1|5.5
+Gyros Teller mit Pommes|gyros;gyros teller;gyrosteller|500|45|58|45
+Gyros Pita|gyros pita;pita gyros|330|28|50|30
+Souvlaki Teller|souvlaki;souvlaki teller|450|45|50|28
+Burrito|burrito|350|30|75|23
+Quesadilla|quesadilla|200|22|38|24
+Taco, 1 Stück|taco;tacos|90|8|13|8
+Wrap mit Hähnchen|wrap;chicken wrap;hähnchen wrap|230|24|42|14
+Leberkäse im Brötchen|leberkäsebrötchen;leberkäse im brötchen;lkw;leberkässemmel|190|20|32|32
+Fischbrötchen|fischbrötchen;matjesbrötchen|180|16|35|15
+Fish and Chips|fish and chips;backfisch mit pommes|450|32|80|42
+Mozzarella Sticks, 1 Stück|mozzarella sticks|25|3|5|4
+@Pizza und Pasta|🍕
+Pizza Margherita|pizza;pizza margherita;margherita|400|38|120|30
+Pizza Salami|pizza salami;salamipizza|430|44|118|42
+Pizza Schinken|pizza schinken;pizza prosciutto|430|48|119|32
+Pizza Thunfisch|pizza thunfisch;pizza tonno|450|52|119|35
+Pizza Hawaii|pizza hawaii|460|47|128|32
+Pizza Spezial|pizza spezial;pizza speciale|470|50|120|42
+Pizza Döner|dönerpizza;pizza döner|500|56|118|46
+Tiefkühlpizza|tiefkühlpizza;tk pizza;fertigpizza|340|32|90|32
+Pizzastück|pizzastück;stück pizza;stücke pizza|120|12|34|10
+Pizzabrötchen, 1 Stück|pizzabrötchen|40|3|15|4
+Calzone|calzone|430|45|112|34
+Spaghetti Bolognese|spaghetti bolognese;bolognese;nudeln bolognese;bolo;nudeln mit bolognese|450|34|80|20
+Spaghetti Carbonara|carbonara;spaghetti carbonara|400|29|78|35
+Nudeln mit Tomatensoße|nudeln mit tomatensoße;nudeln mit tomatensauce;spaghetti napoli;tomatennudeln|400|14|82|8
+Nudeln mit Pesto|nudeln mit pesto;pesto nudeln|350|15|76|28
+Nudeln mit Sahnesoße und Schinken|schinken sahne;nudeln schinken sahne;schinkennudeln;tortellini schinken sahne|420|25|78|32
+Nudeln mit Lachs in Sahnesoße|nudeln mit lachs;lachsnudeln;lachs sahne nudeln|430|30|75|30
+Käse Makkaroni|mac and cheese;käsemakkaroni|350|22|65|30
+Lasagne|lasagne;lasagne bolognese|400|28|45|28
+Gemüselasagne|gemüselasagne|400|18|46|22
+Tortellini mit Soße|tortellini|350|18|65|18
+Gnocchi mit Soße|gnocchi|350|10|75|14
+Risotto|risotto|350|11|65|17
+Nudelauflauf|nudelauflauf|400|24|60|26
+Nudelsalat|nudelsalat|200|6|35|20
+@Hausmannskost|🍲
+Schnitzel paniert|schnitzel;wiener schnitzel;schweineschnitzel paniert|180|34|22|21
+Schnitzel mit Pommes|schnitzel mit pommes;schnitzel pommes|350|39|75|42
+Schnitzel mit Kartoffeln und Soße|schnitzel mit kartoffeln|450|40|60|26
+Jägerschnitzel mit Pommes|jägerschnitzel|450|42|78|48
+Cordon bleu|cordon bleu|200|36|22|26
+Hähnchen mit Reis und Gemüse|hähnchen mit reis;huhn mit reis;hähnchen reis;chicken and rice;reis mit hähnchen|450|45|65|9
+Hähnchengeschnetzeltes mit Reis|geschnetzeltes;geschnetzeltes mit reis|450|40|65|20
+Gulasch mit Klößen|gulasch;gulasch mit klößen;gulasch mit nudeln|500|40|70|22
+Rouladen mit Klößen und Rotkohl|roulade;rouladen;rinderroulade|550|42|75|28
+Sauerbraten mit Klößen|sauerbraten|500|42|78|20
+Schweinebraten mit Klößen|schweinebraten;braten mit klößen|500|42|68|32
+Ente mit Klößen und Rotkohl|ente;gänsebraten;gans;ente mit klößen|550|45|75|45
+Thüringer Klöße, 1 Stück|kloß;klöße;thüringer klöße;knödel;semmelknödel|150|3|38|0.5
+Frikadelle|frikadelle;bulette;boulette;fleischpflanzerl;hackbällchen;frikadellen|100|17|9|18
+Hackbraten mit Soße|hackbraten;falscher hase|200|32|14|32
+Königsberger Klopse mit Kartoffeln|königsberger klopse;klopse|450|30|48|28
+Chili con Carne|chili con carne;chili|400|32|38|16
+Linsensuppe mit Wurst|linsensuppe;linseneintopf|450|26|48|16
+Erbsensuppe mit Wurst|erbsensuppe;erbseneintopf|450|26|48|16
+Kartoffelsuppe mit Wurst|kartoffelsuppe|450|15|45|18
+Gulaschsuppe|gulaschsuppe|350|22|22|13
+Hühnersuppe mit Nudeln|hühnersuppe;nudelsuppe;hühnernudelsuppe|400|20|25|7
+Soljanka|soljanka|400|18|18|22
+Tomatensuppe|tomatensuppe|300|4|20|8
+Kürbissuppe|kürbissuppe|350|5|28|14
+Kartoffelbrei|kartoffelbrei;kartoffelpüree;püree|200|4|30|7
+Bratkartoffeln|bratkartoffeln|250|6|48|13
+Salzkartoffeln|salzkartoffeln;gekochte kartoffeln;kartoffeln|200|4|34|0.2
+Ofenkartoffel mit Quark|ofenkartoffel;kartoffel mit quark;kartoffeln mit quark|400|22|62|6
+Kroketten, 1 Stück|kroketten;krokette|22|0.8|6|2
+Kartoffelsalat mit Mayo|kartoffelsalat|200|4|30|17
+Kartoffelpuffer, 1 Stück|kartoffelpuffer;reibekuchen;puffer|75|2|17|9
+Kartoffelauflauf|kartoffelauflauf;kartoffelgratin;gratin|350|12|45|28
+Rührei mit 3 Eiern|rührei;rühreier|190|20|2|23
+Spiegelei, 1 Stück|spiegelei;spiegeleier|55|7|0.5|8
+Gekochtes Ei, 1 Stück|gekochtes ei;hart gekochtes ei;frühstücksei;ei;eier|60|7.6|0.4|5.9
+Omelett|omelett;omelette|180|20|2|24
+Senfeier mit Kartoffeln|senfeier|400|20|42|24
+Käsespätzle|käsespätzle;kässpätzle|350|24|60|30
+Maultaschen, 1 Stück|maultaschen;maultasche|50|4|10|4
+Spinat mit Ei und Kartoffeln|spinat mit ei;spinat mit kartoffeln|450|22|45|20
+Fischstäbchen, 1 Stück|fischstäbchen|30|3.8|5.5|2.6
+Lachs mit Kartoffeln und Gemüse|lachs mit kartoffeln;lachs mit gemüse|450|36|38|26
+Steak|steak;rumpsteak;rindersteak;hüftsteak|200|50|0|14
+Gefüllte Paprika mit Reis|gefüllte paprika|450|28|55|20
+Kohlroulade mit Kartoffeln|kohlroulade;krautroulade|450|26|45|22
+Sauerkraut mit Wurst und Kartoffelbrei|sauerkraut mit wurst|450|22|40|34
+Raclette, üblicher Abend|raclette|600|45|55|55
+Fondue, üblicher Abend|fondue|550|60|50|45
+Kaiserschmarrn|kaiserschmarrn;kaiserschmarren;kaiserschmarn|300|18|80|22
+Pfannkuchen, 1 Stück|pfannkuchen;eierkuchen;palatschinken;crepe;crêpe|90|6|22|8
+Pancake, 1 Stück|pancake;pancakes|40|2.5|11|3
+Waffel, 1 Stück|waffel;waffeln|80|5|32|16
+Milchreis|milchreis|300|10|55|9
+Grießbrei|grießbrei|300|11|48|9
+Hefekloß mit Vanillesoße|dampfnudel;hefekloß;germknödel|300|11|85|15
+Quarkkeulchen, 1 Stück|quarkkeulchen|60|5|18|6
+@Brot und Bäcker|🥨
+Toast, 1 Scheibe|toast;toastbrot;scheibe toast;toastscheibe;weißbrot|26|2|12.5|1
+Toast mit Käse|toast mit käse;käsetoast;käse toast|55|9|13|9
+Toast Hawaii|toast hawaii|130|15|20|13
+Schinken Käse Toast|sandwich toast;schinken käse toast;toastie;sandwichtoast|130|19|27|14
+Brot, 1 Scheibe|brot;scheibe brot;mischbrot;graubrot;brotscheibe|45|3|21|0.6
+Vollkornbrot, 1 Scheibe|vollkornbrot;körnerbrot;schwarzbrot|50|3.5|20|1.5
+Brötchen|brötchen;semmel;schrippe;weck;weizenbrötchen|60|5.5|32|1
+Körnerbrötchen|körnerbrötchen;vollkornbrötchen|75|8|34|4
+Brötchen mit Käse|käsebrötchen;brötchen mit käse;brot mit käse;käsebrot|100|14|32|15
+Brötchen mit Salami|salamibrötchen;brötchen mit salami;salamibrot;brot mit salami|95|12|32|16
+Brötchen mit Schinken|schinkenbrötchen;brötchen mit schinken;schinkenbrot;brot mit schinken|95|14|32|7
+Brötchen mit Pute|putenbrötchen;brötchen mit pute;brot mit pute|95|14|32|4
+Brötchen mit Marmelade|marmeladenbrötchen;brötchen mit marmelade;brot mit marmelade|90|6|48|6
+Brötchen mit Nutella|nutellabrötchen;nutellabrot;brötchen mit nutella;brot mit nutella;nutella brot|90|7|49|11
+Mettbrötchen|mettbrötchen;brötchen mit mett;brot mit mett;hackepeter;gehacktesbrötchen;hackepeterbrötchen|130|17|33|14
+Schnitzelbrötchen|schnitzelbrötchen|180|28|46|20
+Eibrötchen|eibrötchen;brötchen mit ei|140|14|33|14
+Brezel|brezel;laugenbrezel;breze|90|8|48|3
+Butterbrezel|butterbrezel|110|8|49|16
+Laugenstange|laugenstange|80|7|42|3
+Laugenstange mit Käse überbacken|käsestange;laugenstange mit käse|110|13|44|11
+Croissant|croissant;buttercroissant|60|5|27|13
+Schokocroissant|schokocroissant;schokobrötchen|80|6|38|19
+Berliner|berliner;pfannkuchen gefüllt;krapfen|75|5|36|11
+Donut|donut;donuts|60|4|28|14
+Zimtschnecke|zimtschnecke;franzbrötchen|100|6|52|14
+Streuselschnecke|streuselschnecke;streuseltaler|110|6|62|16
+Käsekuchen, 1 Stück|käsekuchen;quarkkuchen|130|10|38|18
+Apfelkuchen, 1 Stück|apfelkuchen|130|3|42|11
+Streuselkuchen, 1 Stück|streuselkuchen|90|5|45|15
+Marmorkuchen, 1 Stück|marmorkuchen;rührkuchen;kuchen;stück kuchen|80|5|38|17
+Torte, 1 Stück|torte;sahnetorte;stück torte|130|5|42|26
+Muffin|muffin;schokomuffin|90|5|46|20
+Brownie|brownie|70|4|36|17
+Stollen, 1 Scheibe|stollen;christstollen|60|4|32|12
+Pizzazunge vom Bäcker|pizzazunge;pizzaschnecke|150|15|45|18
+@Frühstück und Kleines|🥣
+Haferflocken mit Milch|haferflocken mit milch;porridge;haferbrei;oatmeal|350|17|52|10
+Müsli mit Milch|müsli;müsli mit milch|300|13|55|12
+Cornflakes mit Milch|cornflakes;cornflakes mit milch;cerealien|240|9|42|4
+Skyr mit Beeren|skyr mit beeren;skyr mit obst|350|28|24|1
+Quark mit Obst|quark mit obst;quark mit früchten;früchtequark|350|32|28|1
+Joghurt mit Müsli|joghurt mit müsli|300|13|45|9
+Weißwurst, 1 Stück|weißwurst;weißwürste|70|8.5|0.3|18
+Weißwurst mit Brezel|weißwurst mit brezel|220|24|50|32
+Avocado Brot mit Ei|avocadobrot;avocado toast;avocado brot|170|13|24|21
+Banane|banane;bananen|120|1.3|25|0.3
+Apfel|apfel;äpfel|150|0.5|19|0.3
+Mandarine|mandarine;mandarinen;clementine|70|0.5|7.5|0.2
+Orange|orange;orangen|170|1.6|16|0.3
+Weintrauben, Handvoll|weintrauben;trauben|100|0.7|16|0.3
+Salat gemischt mit Dressing|salat;gemischter salat;beilagensalat|200|3|10|12
+Salat mit Hähnchen|salat mit hähnchen;hähnchensalat;chicken salad|400|35|15|18
+Caesar Salad mit Hähnchen|caesar salad|350|34|18|30
+Griechischer Salat|griechischer salat;bauernsalat|350|12|12|28
+Suppe, klar mit Einlage|suppe;brühe|350|10|18|6
+Protein Shake mit Wasser|protein shake;proteinshake;eiweißshake;shake;whey|330|24|3|2
+Protein Shake mit Milch|protein shake mit milch;eiweißshake mit milch;shake mit milch|330|34|18|7
+Protein Riegel|proteinriegel;protein riegel;eiweißriegel|55|20|18|7
+Käse, 1 Scheibe|käse;scheibe käse;gouda|25|6.2|0|7.3
+Schinken, 1 Scheibe|schinken;kochschinken;scheibe schinken|20|4|0.2|0.7
+Salami, 1 Scheibe|salami;scheibe salami|10|2|0.1|3.5
+Butter, dünn gestrichen|butter|8|0.1|0|6.6
+Nutella, 1 Esslöffel|nutella;nuss nougat creme|20|1.2|11.5|6.2
+Marmelade, 1 Esslöffel|marmelade;konfitüre|20|0.1|12|0
+Honig, 1 Esslöffel|honig|20|0.1|16|0
+@Beilagen|🍚
+Reis gekocht, Portion|reis;portion reis|180|5|50|0.5
+Hähnchen gebraten, Portion|hähnchen;hühnchen;hähnchenbrust;hähnchenfilet;pute|150|37|0|5
+Nudeln gekocht, Portion|nudeln;spaghetti;pasta|200|11|60|2
+Gemüse, Portion|gemüse;brokkoli|200|5|12|1
+Soße, Kelle|soße;sauce;bratensoße;sosse|70|1.5|5|5
+Rotkohl, Portion|rotkohl;rotkraut;blaukraut|150|2|15|2
+Sauerkraut, Portion|sauerkraut|150|2|5|1
+Würstchen, 1 Stück|würstchen;wiener;wienerle;frankfurter|60|8|0.5|15
+Leberwurst, Brotbelag|leberwurst|25|3.5|0.5|7
+Mett, Brotbelag|mett;hackepeter belag|50|9|0.3|9
+Frischkäse, Brotbelag|frischkäse|25|2|1|5
+Ketchup, 1 Esslöffel|ketchup|20|0.2|5|0
+Mayo, 1 Esslöffel|mayo;mayonnaise|20|0.2|0.6|14
+Senf, 1 Teelöffel|senf|10|0.6|0.6|0.4
+Zucker, 1 Teelöffel|zucker|5|0|5|0
+Sahne, 1 Esslöffel|sahne;schlagsahne|20|0.5|0.7|6
+@Süßes und Knabbern|🍫
+Schokolade, 1 Tafel|tafel schokolade;tafel schoki|100|7|57|31
+Schokolade, 1 Stück|schokolade;stück schokolade;schoki|5|0.4|2.9|1.5
+Schokoriegel|schokoriegel;snickers;mars;twix;bounty|50|3.5|31|12
+Gummibärchen, Handvoll|gummibärchen;fruchtgummi;gummibären|40|2.7|31|0.1
+Chips, Schale|chips;kartoffelchips|50|3|26|16
+Chips, ganze Tüte|tüte chips;packung chips|175|11|91|57
+Erdnüsse, Handvoll|erdnüsse;nüsse|30|7.5|4|15
+Studentenfutter, Handvoll|studentenfutter|30|4|10|10
+Popcorn, große Tüte|popcorn|150|14|100|25
+Popcorn, kleine Tüte|kleines popcorn|60|6|40|10
+Eis, 1 Kugel|eis;kugel eis;eiskugel;kugeln eis|60|2|15|5
+Eis am Stiel|eis am stiel;magnum|80|3|24|16
+Eisbecher|eisbecher;spaghettieis|300|8|65|25
+Keks, 1 Stück|keks;kekse;plätzchen|10|0.7|6.5|2
+Lebkuchen, 1 Stück|lebkuchen|40|2.5|26|6
+Schokoladenpudding|pudding;schokopudding|150|4.5|25|4.5
+Tiramisu|tiramisu|150|7|38|22
+Nachos mit Käsesoße|nachos;nachos mit käse|200|11|80|38
+@Getränke|🥤
+Kaffee schwarz|kaffee;kaffee schwarz;espresso;filterkaffee|200|0.2|0.6|0
+Kaffee mit Milch|kaffee mit milch;milchkaffee klein|220|0.9|1.6|0.7
+Cappuccino|cappuccino|200|5|7|5
+Latte Macchiato|latte;latte macchiato;milchkaffee|300|9|13|9
+Eiskaffee mit Sahne|eiskaffee|300|6|32|16
+Kakao|kakao;heiße schokolade;trinkschokolade|250|9|28|9
+Tee ohne Zucker|tee;kräutertee|250|0|0.5|0
+Wasser|wasser;mineralwasser;sprudel|250|0|0|0
+Cola|cola;coca cola;pepsi|330|0|35|0
+Cola Zero|cola zero;cola light;zero;pepsi max|330|0|0|0|1
+Limo|limo;limonade;fanta;sprite|330|0|31|0
+Apfelschorle|apfelschorle;schorle|330|0.3|18|0
+Orangensaft|orangensaft;o saft;osaft|250|1.7|22|0.5
+Eistee|eistee|330|0|22|0
+Energy Drink|energy;energy drink;red bull;monster|250|0|28|0
+Energy Drink ohne Zucker|energy zero;monster zero;red bull sugarfree;energy ohne zucker|500|0|3|0|15
+Milch, 1 Glas|milch;glas milch|250|8.5|12|4
+Milchshake|milchshake|400|11|65|14
+Bier, 0,5 l|bier;pils;helles;halbe|500|2.5|15|0|210
+Bier, 0,33 l|kleines bier;flasche bier 0.33|330|1.6|10|0|140
+Bier alkoholfrei, 0,5 l|alkoholfreies bier;bier alkoholfrei|500|2|25|0|120
+Weizen, 0,5 l|weizen;weißbier;hefeweizen;weizenbier|500|2.5|15|0|220
+Radler, 0,5 l|radler;alster|500|1.5|30|0|200
+Wein, 1 Glas|wein;rotwein;weißwein;glas wein|200|0.2|4|0|160
+Sekt, 1 Glas|sekt;prosecco|100|0.2|3|0|80
+Glühwein|glühwein|200|0.2|22|0|200
+Aperol Spritz|aperol;aperol spritz|250|0|20|0|190
+Schnaps, 1 Kurzer|schnaps;kurzer;shot;wodka|20|0|0|0|45
+Gin Tonic|gin tonic|250|0|17|0|170
+Whisky Cola|whisky cola;cuba libre;cola rum|250|0|22|0|180`;
+const FF0=FASTFOOD.slice(), DISHES=[], DALIAS=new Map(), dNorm=t=>normTxt(t).replace(/[^a-z0-9.]+/g," ").trim();
+{ let cat="", emo=""; DISH_TXT.split("\n").forEach(l=>{ if(!l) return; const x=l.split("|"); if(l[0]==="@"){ cat=x[0].slice(1); emo=x[1]; CHAIN_EMO[cat]=emo; FF_TIPS[cat]="Werte sind Näherungen für eine übliche Portion. Menge lässt sich beim Antippen ändern."; return; }
+  const [g,p,c,f]=x.slice(2,6).map(Number), k=x[6]!=null?Number(x[6]):Math.round(4*p+4*c+9*f), h=v=>Math.round(v/g*1000)/10; const o={n:x[0],brand:"Basis",k100:k/g*100,p100:h(p),c100:h(c),f100:h(f),serving:g,dish:1,cat}; DISHES.push(o); BASIC_FOODS.push(o); FASTFOOD.push([cat,x[0],k,p,c,f]); [x[0].split(",")[0]].concat(x[1].split(";")).forEach(a=>{ const q=dNorm(a); if(q&&!DALIAS.has(q)) DALIAS.set(q,o); }); }); }
+FF0.forEach(([ch,n,k,p,c,f])=>{ const q=dNorm(n); if(!DALIAS.has(q)) DALIAS.set(q,{n,brand:"Basis",k100:k,p100:p,c100:c,f100:f,serving:100,dish:1,cat:ch,por:1}); });
+const PCS=[[/^Sushi (Box|Menü)|^EatHappy/,28],[/^(Pizza |Tiefkühlpizza)/,120],[/^Pommes/,3],[/^Erdnüsse|^Studentenfutter/,1],[/^Gummi/,2.5],[/^Weintrauben/,5],[/^Salzkartoffeln|^Bratkartoffeln/,80],[/^Ofenkartoffel/,100],[/^Chips/,2],[/^Schokolade, 1 Tafel/,5],[/^Gnocchi|^Tortellini/,5],[/^Nachos/,5]];
+FF_TIPS["Sushi"]="Nigiri und Sashimi mit Lachs bringen am meisten Eiweiß, Crunchy Rollen am meisten Fett. Bei gekauften Boxen steht das Gewicht drauf.";
+const SMALL=/\b(klein(?:e[rnsm]?)?|halbvoll\w*|winzig\w*)\b/i, BIG=/\b(gro(?:ß|ss)(?:e[rnsm]?)?|riesig\w*|riesen|doppelte[rnsm]?|fette[rnsm]?|xxl)\b/i;
+function dishFind(name){ const n=dNorm(name); if(!n) return null; const t=q=>DALIAS.get(q)||null; let r=t(n); if(r) return r; for(const e of ["en","er","n","s","e"]) if(n.endsWith(e)&&(r=t(n.slice(0,-e.length)))) return r; return t(n+"s")||t(n+"n"); }
+const drinkO=m=>m&&m.cat==="Getränke";
+{ const f=lineGrams; lineGrams=function(L,m){ if(!m||!m.dish) return f(L,m); if(L.u==="g"||L.u==="ml") return L.a; const a=L.a==null?1:L.a; if(L.u==="EL"||L.u==="TL"||L.u==="Handvoll"||L.u==="Prise") return a*UNIT_G[L.u]; if(drinkO(m)&&["Glas","Flasche","Tasse","Dose"].includes(L.u)) return a*({Glas:250,Flasche:500,Tasse:200,Dose:330})[L.u]; const pc=(PCS.find(x=>x[0].test(m.n))||[])[1]; if(pc&&(L.st||a>=4&&pc!==120)) return a*pc; return a*m.serving; }; }
+// Ein Satz wie „war beim Döner und habe mir einen gegönnt“ wird zu Zeilen mit Menge und Name
+const wRe=(w,f)=>new RegExp("(?<![\\p{L}])(?:"+w+")(?![\\p{L}])",f||"giu");
+const FILL=wRe("gegönnt|gegoennt|geholt|bestellt|reingezogen|reingehauen|verdrückt|verputzt|gefressen|gemampft|gesnackt|probiert|gekauft|mitgenommen|gemacht|gekocht|gabs|gab|es|wir|haben|hatten|dann|danach|später|vorhin|heute|gestern|abend|mittag|morgen|früh|lecker\\p{L}*|richtig|einfach|nur|zu hause|zuhause|unterwegs|mit allem|mit alles|mit scharf|ohne\\s+\\S+|jo|also|glaube|waren|war|bin|sind|beim|zum essen|essen|und zwar|portion(?:en)?|teller|schüssel|scheiben?|bisschen|etwas"), SELF=wRe("ich|hab|habe|hatte|mir|und|einen?|eine[rnm]?|noch|gerade|eben|mal|so|dazu|auch|gegessen|getrunken"), PLACE=/(?<![\p{L}])(?:auf (?:dem|der|einem|einer)|vom|bei(?: der| dem)?|beim|im|in der|aus (?:dem|der))\s+([\p{L}'-]+)/giu, SIDE1=wRe("zum (?:frühstück|mittag|mittagessen|abendessen|abendbrot|abend|nachtisch|snack|kaffee trinken)|als (?:nachtisch|snack|beilage)");
+function tellFood(text){
+  let t=" "+String(text).replace(/\n/g,", ")+" "; const strip=x=>x.replace(FILL," ").replace(SELF," ").replace(/[\s,.;!?]+/g," ").trim();
+  t=t.replace(/(?<![\p{L}])kein(?:e|en|er|em|s)?(?![\p{L}])[^,.;]*?(?=,|\.\s|;|\saber\s|\snur\s|\ssondern\s|\sdafür\s|$)/giu," "); t=t.replace(wRe("aber|sondern|dafür|sowie|plus|danach|dann")," , ").replace(SIDE1," , ").replace(wRe("nen?|’?n")," ein ").replace(/halbe[sn]? (?:hähnchen|hühnchen|broiler|hendl)/gi," broiler ");
+  const cut=t.replace(/(?<![\p{L}])(?:(?:ich|wir)\s+)?(?:war|waren|bin|sind)(?![\p{L}])[^,.;]*?(?<![\p{L}])(?:beim|bei der|bei|im|in der|zum)\s+[^\s,.;]+/giu," "); if(strip(cut).length>2) t=cut;
+  t=t.replace(/(rührei|omelett\p{L}*)\s+aus\s+(\d+|zwei|drei|vier|fünf|sechs)\s+eiern/giu,(m,a,n)=>" "+Math.round((NUMW[n.toLowerCase()]||num(n)||3)/3*100)/100+" "+a); t=t.replace(/(?<![\p{L}])ein(?:e|en)?\s+(?=\d)/giu," "); t=t.replace(PLACE,(m,w)=>dishFind(w)?" "+w:" "); t=t.replace(/([\p{L}])\s+(?=\d+(?:[.,]\d+)?\s*(?:g|ml|kg|gramm)(?![\p{L}]))/giu,"$1, ");
+  if(!/tafel|\d\s+von|von\s+\d|hälfte/i.test(t)) t=t.replace(/(?<![\p{L}])stück(?:e|en|chen)?\s+(?:vo[nm]\s+(?:der\s+)?)?(?=\p{L})/giu," stkx"); t=t.replace(FILL," ").replace(/\s+/g," ");
+  const out=[]; parseSentence(t).forEach(L=>{ if(!L||!L.n) return; let n0=L.n.replace(/^((einen?|eine[rnm]?|zum|zur|im|am|beim|als|ein paar|paar)\s+)+/i,"").trim(); if(/^stkx/i.test(n0)){ n0=n0.slice(4); L.st=1; const q=dishFind(n0+"stück")||dishFind("stück "+n0); if(q) n0=dNorm(n0)==="pizza"?"pizzastück":n0; } if(!n0||/^(einen?|eine[rnm]?|was|etwas|nichts|mit|von|und)$/i.test(n0)) return; L.n=n0; if(!dishFind(L.n)){ const s=SMALL.test(L.n)?.7:BIG.test(L.n)?1.35:0; if(s){ const q=L.n.replace(SMALL," ").replace(BIG," ").replace(/\s+/g," ").trim(); if(q){ L.n=q; L.sz=s; } } }
+    const ps=L.n.split(/\s+mit\s+/i).map(x=>x.trim()).filter(Boolean); if(ps.length>1&&!dishFind(L.n)&&dishFind(ps[0])){ const d=dishFind(ps[0]), br=d.cat==="Brot und Bäcker"; ps.forEach((x,i)=>{ if(i&&dNorm(d.n).split(" mit ")[1]&&dNorm(d.n).includes(dNorm(x).slice(0,4))) return; out.push(i?{n:x,a:br&&L.u!=="g"?L.a:1,u:"Stk"}:Object.assign({},L,{n:x})); }); return; } out.push(L); });
+  return out; }
+// Nur Treffer, in denen jedes Wort vorkommt. Sonst lieber nachfragen als etwas Falsches eintragen
+function foodMatch(L){ const raw=L.u==="g"||L.u==="ml"; let d=dishFind(L.n); if(d&&raw&&(d.por||d.cat==="Beilagen"&&/^(Reis|Nudeln|Hähnchen)/.test(d.n))) d=null; const kw=keyWords(L.n), own=state.myfoods.find(m=>dNorm(m.n)===dNorm(L.n)), b=(matchFood(L.n)||[]).filter(m=>{ const h=" "+keyWords(m.n+" "+(m.brand||"")).join(" ")+" "; return kw.length&&kw.every(w=>{ const z=w.length>4?w.replace(/(en|er|n|e|s)$/,""):w; return h.includes(" "+z)||w.length>4&&h.includes(z); }); }); if(!d&&!b.length&&!raw){ const W=[...new Set(L.n.split(/\s+/).filter(x=>x.length>2).map(dishFind).filter(Boolean))]; if(W.length===1) d=W[0]; } const M=[]; if(own) M.push(Object.assign({},own)); if(d&&!M.some(m=>m.n===d.n)) M.push(Object.assign({},d)); b.forEach(m=>{ if(!M.some(x=>x.n===m.n&&(x.brand||"")===(m.brand||""))) M.push(m); }); return M.length?M.slice(0,9):null; }
+function tellLines(text){ return tellFood(text).map(L=>{ const u=L.u||"Stk", a=(L.a!=null?L.a:1)*(L.sz&&!["g","ml","Anteil"].includes(u)?L.sz:1); return Object.assign(L,{matches:foodMatch(L),a,u}); }); }
+// Zeigt die KI, was die festen Regeln nicht verstanden haben. Kalorien kommen immer aus der Datenbank
+async function tellAi(text){ const r=await aiAsk("Zerlege den Satz in einzelne Lebensmittel und Getränke. Schreibe je Zeile genau: Anzahl;Einheit;Name. Einheit ist Stück, g, ml, Glas, Tasse oder Scheibe. Name ist kurz und auf Deutsch, zum Beispiel Döner, Kaiserschmarrn, Käse. Keine Kalorien, keine Erklärung.\nSatz: "+text.slice(0,400),20000); if(!r) return null; const L=r.split("\n").map(l=>l.replace(/^[\s•*]+/,"").split(";").map(x=>x.trim())).filter(x=>x.length===3&&x[2].length>1&&x[2].length<50&&num(x[0])>0&&num(x[0])<2000).slice(0,12).map(([a,u,n])=>{ const U=/^g/i.test(u)&&!/glas/i.test(u)?"g":/^ml/i.test(u)?"ml":/glas/i.test(u)?"Glas":/tasse/i.test(u)?"Tasse":"Stk", o={a:num(a),u:U,n}; o.matches=foodMatch(o); return o; }); return L.length?L:null; }
+const GUESS=[["Kleinigkeit",150],["klein",350],["normal",600],["groß",900]];
+function guessRow(L,redraw){ const w=el("div"); w.append(el("div","note","Das kenne ich noch nicht. Wie viel war es ungefähr?"),chipRow(GUESS.map(([t,k])=>[k,t+", ca. "+k]),null,k=>{ if(!k) return; const n=L.n.charAt(0).toUpperCase()+L.n.slice(1); L.matches=[{n:n+" (geschätzt)",brand:"Basis",k100:k,p100:Math.round(k*.05),c100:Math.round(k*.1125),f100:Math.round(k*.35/9),serving:100,dish:1}]; L.pick=0; L.a=1; L.u="Stk"; redraw(); })); return w; }
+
+// ---------- Barcode vom Laden: Codes mit 2 am Anfang druckt der Markt selbst, darin steckt oft der Preis. Nur die ersten 7 Ziffern gehören zur Ware
+const shopCode=c=>/^2\d{12}$/.test(String(c)), shopKey=c=>String(c).slice(0,7);
+{ const f=lookupCode; lookupCode=async function(code){ if(!shopCode(code)) return f.apply(this,arguments); const own=state.myfoods.find(m=>m.code===code); if(own) return own; await loadFoodDb(); if(FOODIDX&&FOODIDX.has(code)) return Object.assign(dbItem(FOODDB[FOODIDX.get(code)]),{code}); return null; }; }
+async function openUnknown(k,code,why){ await loadFoodDb(); const shop=shopCode(code), C0=shop?state.myfoods.filter(m=>shopCode(m.code)&&shopKey(m.code)===shopKey(code)).slice(0,4):[], C=shop?FOODDB.filter(x=>shopCode(x[0])&&shopKey(x[0])===shopKey(code)).slice(0,4).map(dbItem):[];
+  openSheet(p=>{ sheetHead(p,shop?"Frische Ware vom Laden":"Noch nicht in der Datenbank"); p.append(el("div","note",shop?"Diesen Code druckt der Markt selbst, oft steckt der Preis drin. Deshalb findet ihn keine Datenbank. Such die Ware einmal aus. Beim nächsten Scannen steht sie gleich oben, auch bei anderem Preis.":(why||"Code "+code+" kenne ich noch nicht.")+" Nimm etwas Ähnliches oder trag die Werte ein. Danach kennt die App den Code."));
+    const box=el("div"), take=m=>{ closeSheet(); setTimeout(()=>openAmount(k,Object.assign({},m,{code})),240); }, rows=(t,L)=>{ if(!L.length) return; box.append(el("div","cat",t)); L.forEach(m=>{ const b=btnEl("ukRow","",()=>take(m)); const g=m.serving||100; b.append(el("b",null,m.n),el("small",null,(m.brand&&m.brand!=="Basis"?m.brand+" · ":"")+Math.round(m.k100||0)+" kcal je 100 g"+(m.serving?" · Portion "+Math.round(g)+" g":""))); box.append(b); }); };
+    const [l,i]=field("Was ist es?","search",""); i.placeholder="z. B. Sushi, Hackfleisch, Käse"; const draw=()=>{ box.innerHTML=""; const v=i.value.trim(); if(v.length<2){ rows("Das hattest du bei diesem Code schon",C0); rows("Vielleicht das?",C); if(shop) rows("Sushi von der Theke",DISHES.filter(d=>d.cat==="Sushi"&&/Box|EatHappy/.test(d.n))); return; } const w=normTxt(v).split(/\s+/), hit=m=>w.every(x=>normTxt(m.n+" "+(m.brand||"")).includes(x)); const L=state.myfoods.filter(hit).slice(0,5).concat(DISHES.filter(hit).slice(0,8),dbSearch(v,20)); rows("Gefunden",L); if(!L.length) box.append(el("div","note","Nichts gefunden. Trag die Werte von der Packung ein.")); }; let tm=null; i.oninput=()=>{ clearTimeout(tm); tm=setTimeout(draw,200); };
+    p.append(l,btnEl("btn wide ghost","Werte selbst eintragen",()=>{ closeSheet(); setTimeout(()=>openManual(k,code),240); }),box); draw(); }); }
+
+// ---------- Trainingsübersicht: die Woche, das heutige Training, Offenes zum Wegstreichen
+const uKey=u=>{ const m=dayShort(u).match(/\s(\w{1,2})$/); return m?m[1]:dayShort(u).slice(0,2); };
+function weekPlan(){ const k=calToday(), mon=addDays(k,-((parseKey(k).getDay()+6)%7)), n=SEQ.length, D=[]; let j=state.train.idx%n; const pk=curPick(), did=state.train.log.some(e=>e.d===k&&(e.u==="P"||!e.skip)); 
+  for(let i=0;i<7;i++){ const d=addDays(mon,i), L=state.train.log.filter(e=>e.d===d), done=L.filter(e=>e.u!=="P"&&!e.skip); let x={d,st:"none",u:null,e:done[0]||null}; if(state.sick[d]) x.st="sick"; else if(done.length) x.st="done"; else if(L.some(e=>e.skip&&missedList().includes(e))) x.st="open";
+    if(d>=k&&!(d===k&&did)){ const ov=(state.trainOv||{})[d]; let u=SEQ[j%n]; if(d===k&&pk) u=pk.u; else if(state.sick[d]||ov===false&&u!=="P") u=null; else { if(ov===true&&u==="P"){ let q=0; while(SEQ[j%n]==="P"&&q++<n) j++; u=SEQ[j%n]; } j++; } if(u&&x.st==="none"){ x.u=u; x.st=u==="P"?"rest":d===k?"now":"plan"; } } D.push(x); } return D; }
+function restartRound(){ const T=state.train, snap=JSON.stringify(T); missedList().forEach(e=>{ e.drop=true; }); T.idx=0; delete T.pick; delete T.swaps; T.r0={d:activeDay(),t:Date.now(),plan:P().plan}; applyPlan(); afterPick("Neue Runde, los geht es mit "+dayShort(SEQ.find(u=>u!=="P")),()=>{ state.train=JSON.parse(snap); applyPlan(); }); }
+function openWeekDay(x){ openSheet(p=>{ sheetHead(p,parseKey(x.d).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})); const L=state.train.log.filter(e=>e.d===x.d&&e.u!=="P"&&!e.skip); L.forEach(e=>p.append(btnEl("btn wide ghost",uTxtOf(e)+(e.min?", "+e.min+" Min.":"")+" ansehen oder ändern",()=>{ closeSheet(); setTimeout(()=>openSessionEdit(e),240); })));
+    if(x.u&&x.u!=="P"){ p.append(el("div","note","Geplant: "+UNITS[x.u].t)); const t=dayTiles().L.find(q=>q.u===x.u); if(t&&x.d!==calToday()&&t.st!=="cur"&&!liveRun()) p.append(btnEl("btn wide","Heute schon machen",()=>{ closeSheet(); setTimeout(()=>tapDay(t),240); })); } else if(x.st==="rest") p.append(el("div","note","Ruhetag laut Plan. Spazieren, gut essen, früh schlafen."));
+    if(!L.length&&x.d<=calToday()) p.append(btnEl("btn wide ghost","Training nachtragen",()=>{ closeSheet(); setTimeout(()=>openBackfill(x.d),240); })); if(x.d>=calToday()) p.append(btnEl("btn wide ghost","Freien Tag eintragen",()=>{ closeSheet(); setTimeout(()=>openFreeDay(x.d),240); })); }); }
+const uTxtOf=e=>e.name||e.act||(UNITS[e.u]?dayShort(e.u):"Freies Training");
+renderDays=function(){ const box=$("seq"); if(!box) return; box.className="wkBox"; box.innerHTML=""; const k=calToday(), h=$("dayHint"); if(h) h.remove();
+  const s=el("div","wkRow"); weekPlan().forEach(x=>{ const b=btnEl("wkD w-"+x.st+(x.d===k?" today":""),"",()=>openWeekDay(x)); b.append(el("small",null,parseKey(x.d).toLocaleDateString("de-DE",{weekday:"short"}).replace(".","")),el("i",null,x.st==="done"?"✓":x.st==="sick"?"🤒":x.st==="open"?"!":x.u&&x.u!=="P"?uKey(x.u):"·")); const n=({done:"geschafft",sick:"krank",open:"übersprungen",now:"heute dran",plan:"geplant",rest:"Ruhetag",none:"nichts"})[x.st]; b.setAttribute("aria-label",parseKey(x.d).toLocaleDateString("de-DE",{weekday:"long"})+", "+n+(x.u&&x.u!=="P"?", "+dayName(x.u):x.e?", "+uTxtOf(x.e):"")); s.append(b); }); box.append(s);
+  };
+function renderOpen(){ const hero=$("trHero"), seq=$("seq"); if(!hero) return; if(seq&&seq.nextElementSibling!==hero) hero.before(seq); let box=$("wkOpenBox"); if(!box){ box=el("div","wkBox"); box.id="wkOpenBox"; hero.after(box); } box.innerHTML=""; const pz=prepOf(nextSlot(),activeDay()); if(pz&&!liveRun()) box.append(el("div","alert","✏️ Nur heute angepasst: "+pz.L.length+" Übungen, "+pz.L.reduce((a,e)=>a+(e.sets||0),0)+" Sätze")); const T=dayTiles(), O=T.L.filter(x=>x.st==="open"); O.forEach(x=>{ const r=el("div","wkOpen"), t=el("div"); t.append(el("b",null,dayShort(x.u)),el("small",null,"offen seit "+fmtDate(x.e.d))); const d=btnEl("zx","×",()=>{ const M=missedList().filter(e=>e.u===x.u); M.forEach(e=>{ e.drop=true; }); afterPick(dayShort(x.u)+" gestrichen",()=>M.forEach(e=>{ const z=state.train.log.find(q=>q===e||q.d===e.d&&q.u===e.u&&q.skip); if(z) delete z.drop; })); }); d.setAttribute("aria-label",dayShort(x.u)+" streichen"); r.append(t,btnEl("btn small ghost","Nachholen",()=>tapDay(x)),d); box.append(r); });
+  if(O.length&&state.train.idx%SEQ.length===0){ const a=el("div","alert"); a.append(document.createTextNode("Deine Runde ist durch. Hol Offenes nach oder fang frisch an. "),btnEl("link","Neue Runde starten",restartRound)); box.append(a); } };
+{ const f=openDaySwap; openDaySwap=function(){ f.apply(this,arguments); const p=$("pane"); if(liveRun()||p.dataset.kind!=="daySwap") return; p.append(btnEl("link","Runde neu starten",()=>{ closeSheet(); setTimeout(restartRound,240); }),el("div","note","Fängt wieder beim ersten Training an. Offenes wird gestrichen, dein Verlauf bleibt.")); }; }
+function trDress(k){ try{ renderOpen(); const go=[...document.querySelectorAll("#unitBtns .btn")].find(x=>x.textContent==="Training starten"); if(go&&!document.querySelector("#unitBtns .prepB")) go.after(btnEl("btn ghost prepB","Anpassen",openPrep)); const u=nextSlot(), pr=prepOf(u,k), l=$("unitList"); if(pr&&go&&l&&!l.querySelector(".prepBack")){ l.innerHTML=""; pr.L.forEach(e=>{ const r=el("div","ex"), t=el("div"); t.append(el("div","nm",e.n),el("div","hint",PAT[e.pk]?PAT[e.pk].n:"")); r.append(exPicEl(e.n,e.pk),t,el("div","exR",e.sets?e.sets+" Sätze":e.sr)); l.append(r); }); l.append(btnEl("btn wide ghost prepBack","Zurück zum Plan",()=>{ delete state.train.prep; persist(); render(); })); } }catch(e){ console.error(e); } }
+// Training vor dem Start ändern, nur heute oder für immer
+const prepOf=(u,k)=>{ const p=state.train.prep; return p&&p.u===u&&p.d===k&&p.plan===P().plan&&Array.isArray(p.L)&&p.L.length&&p.L.every(e=>e&&PAT[e.pk]&&options(e.pk)[e.oi])?p:null; };
+function openPrep(){ if(liveRun()){ openLive(); return; } const u=nextSlot(), k=activeDay(); if(u==="P"||!UNITS[u]) return; const ph=phase(planWeek(k)), base=()=>unitSetup(u,k,ph).map(({i,pk,o,sr,r,sets})=>({i,pk,oi:Math.max(0,options(pk).findIndex(z=>z[0]===o[0])),n:o[0],sr,sets:r?sets:0,s0:sets})), E=prepOf(u,k)?JSON.parse(JSON.stringify(prepOf(u,k).L)):base(); const keep=()=>{ state.train.prep={u,d:k,plan:P().plan,L:E}; };
+  openSheet(p=>{ p.classList.add("tall"); const draw=()=>{ const y=p.scrollTop; p.innerHTML=""; sheetHead(p,dayShort(u)+" anpassen"); const mn=E.reduce((a,e)=>a+(e.sets||0),0); p.append(el("div","note",E.length+" Übungen, "+mn+" Sätze, etwa "+Math.round((10+mn*3+E.filter(e=>!e.sets).length*15)/5)*5+" Minuten")); const B=el("div","prL"); E.forEach((e,i)=>{ const r=el("div","prR"), s=el("select"); options(e.pk).forEach((o,j)=>{ if(!usable(o,ph.hand)&&j!==e.oi) return; const q=el("option",null,o[0]); q.value=j; s.append(q); }); s.value=e.oi; s.setAttribute("aria-label","Übung "+(i+1)); s.onchange=()=>{ e.oi=+s.value; e.n=options(e.pk)[e.oi][0]; buzz(5); }; const c=el("div","prC"), bt=(t,l,f,off)=>{ const b=btnEl("",t,()=>{ f(); buzz(5); draw(); }); b.setAttribute("aria-label",e.n+" "+l); b.disabled=!!off; c.append(b); return b; }; if(parseSR(e.sr)){ bt("−","weniger Sätze",()=>{ e.sets--; },e.sets<=1); c.append(el("span",null,e.sets+(e.sets===1?" Satz":" Sätze"))); bt("+","mehr Sätze",()=>{ e.sets++; },e.sets>=10); } else c.append(el("span",null,e.sr)); c.append(el("em")); bt("↑","nach oben",()=>{ [E[i-1],E[i]]=[E[i],E[i-1]]; },!i); bt("↓","nach unten",()=>{ [E[i+1],E[i]]=[E[i],E[i+1]]; },i===E.length-1); bt("×","weglassen",()=>{ E.splice(i,1); },E.length<2); r.append(s,c); B.append(r); }); p.append(B);
+      const a=el("select"), G={}; { const o=el("option",null,"+ Übung dazu"); o.value=""; a.append(o); } Object.keys(PAT).forEach(pk=>{ const g=PK_MUSCLE[pk]||"Sonstiges"; (G[g]=G[g]||[]).push(pk); }); Object.keys(G).forEach(g=>{ const og=el("optgroup"); og.label=g; G[g].forEach(pk=>options(pk).forEach((o,j)=>{ if(!usable(o,ph.hand)) return; const q=el("option",null,o[0]); q.value=pk+"|"+j; og.append(q); })); if(og.children.length) a.append(og); }); a.className="prAdd"; a.setAttribute("aria-label","Übung dazu"); a.onchange=()=>{ if(!a.value) return; const [pk,j]=a.value.split("|"), sr=defSR(pk), r=parseSR(sr); E.push({pk,oi:+j,n:options(pk)[+j][0],sr,sets:r?r.sets:0,s0:r?r.sets:0}); draw(); }; p.append(a);
+      p.append(btnEl("btn wide","So starten",()=>{ keep(); closeSheet(); startLive(u,k,ph); }),btnEl("btn wide ghost","Für heute merken",()=>{ keep(); persist(); closeSheet(); render(); toast("Nur heute geändert"); }),btnEl("btn wide ghost","Immer so machen",()=>{ prepForever(u,E); closeSheet(); })); if(state.train.prep) p.append(btnEl("link","Zurück zum Plan",()=>{ delete state.train.prep; E.splice(0,99,...base()); persist(); draw(); render(); })); p.scrollTop=y; }; draw(); }); }
+function prepForever(u,E){ const snap=JSON.stringify({m:(state.unitMod||{})[u]||null,sw:state.swap,so:state.srOv,p:state.train.prep||null}), m=modOf(u), N=E.map(e=>e.i!=null&&m[e.i]?m[e.i]:{pk:e.pk,sr:e.sr,from:null}); shiftKeys(u,n=>{ const j=E.findIndex(e=>e.i===n); return j<0?null:j; }); E.forEach((e,j)=>{ state.swap[u+j]=e.oi; const r=parseSR(e.sr); if(r&&e.sets!==e.s0) state.srOv[u+j]=e.sets+" × "+r.lo+" bis "+r.hi; }); delete state.train.prep; saveMod(u,N); render(); toast("Ab jetzt immer so",()=>{ const s=JSON.parse(snap); state.swap=s.sw; state.srOv=s.so; state.unitMod=state.unitMod||{}; if(s.m) state.unitMod[u]=s.m; else delete state.unitMod[u]; if(s.p) state.train.prep=s.p; applyUnitMods(); persist(); render(); },"Rückgängig"); }
+{ const f=startLive; startLive=function(u,k,ph){ const pr=prepOf(u,k); f.apply(this,arguments); const run=liveRun(); if(!pr||!run||run.u!==u) return; let x=0; run.ex=pr.L.map((e,i)=>{ const o=options(e.pk)[e.oi], r=parseSR(e.sr), own=e.i!=null; const q=liveEx(u,own?e.i:1000+(++x),o,e.sr,r,e.sets,i===0); return own?q:Object.assign(q,{pk:e.pk,extra:true}); }); if(x) run.extra=x; try{ ssApply(run); ssClean(run); }catch(e){ console.error(e); } delete state.train.prep; persist(); renderLive(); }; }
+
+// ---------- Fragen Marathon: neue Themen als Fragerunden, dazu ein Durchlauf ohne Ende
+const Q_TXT=`@m1|🧭|Kopf und Gewohnheiten|8
+Wann am Tag bist du am besten drauf?=morgens/mittags/nachmittags/abends/nachts/wechselt mit der Schicht
+Was bringt dich zuverlässig ins Studio?=feste Uhrzeit|Leg das Training in die gleiche Lücke deiner Schicht. Gewohnheit schlägt Lust./gepackte Tasche|Pack sie am Vorabend und stell sie an die Tür./Musik/ein Trainingspartner/schlechtes Gewissen/nichts zuverlässig|Fang mit einer Mini Regel an: hinfahren und eine Übung machen. Danach darfst du gehen.
+>nichts zuverlässig>Was hält dich kurz vorher ab?=die Couch|Fahr direkt nach der Arbeit, ohne vorher nach Hause zu gehen./das Handy|Lass es bis nach dem Training in der Tasche./der Weg/das Wetter/Müdigkeit|Geh für 10 Minuten hin. Ist es dann nicht besser, gehst du heim.
+Wie viele Anläufe hattest du schon mit Sport?=der erste/zwei bis drei/viele/ich war immer dabei
+>viele,zwei bis drei>Was war beim besten Anlauf anders?=Partner dabei/klarer Plan/mehr Zeit/ein Termin/weniger Stress/mehr Spaß
+Wie gehst du mit einem verpassten Training um?=hake es ab/hole es nach/ärgere mich lange|Ein Training ändert nichts. Zwei hintereinander verpassen ist die Grenze, auf die du achtest./lasse dann alles schleifen|Neue Regel: nie zweimal hintereinander. Einmal ist egal.
+*Was lobst du an dir selbst?=Disziplin/Ehrgeiz/Geduld/Kraft/Ehrlichkeit/dass ich angefangen habe/fällt mir schwer
+>fällt mir schwer>Was hast du diese Woche trotzdem geschafft?=ein Training/besser gegessen/früher geschlafen/mich bewegt/diese Fragen hier
+Was motiviert dich mehr?=Fortschritt sehen/Angst, zurückzufallen/Wettbewerb/Lob/Ruhe im Kopf
+Magst du Wettbewerb?=ja, sehr|Setz dir ein Kraftziel mit Datum, das zieht bei dir./gegen mich selbst|Schau vor jedem Satz auf den Wert vom letzten Mal./eher nicht
+Wie reagierst du auf Kritik?=spornt mich an/kommt auf den Ton an/zieht mich runter
+Was ist deine häufigste Ausrede?=keine Zeit|Die Kurzversion dauert 20 Minuten. Damit ist die Ausrede weg./zu müde/morgen fange ich an|Dann mach heute eine Sache, die 5 Minuten dauert./das Wetter/Schicht/habe keine
+Wie lange hältst du neue Vorsätze durch?=ein paar Tage/zwei bis drei Wochen|Genau da wird es zur Gewohnheit. Plane für Woche drei eine leichtere Woche./ein paar Monate/dauerhaft
+>ein paar Tage,zwei bis drei Wochen>Was kippt es dann?=zu viel vorgenommen|Halbiere den Plan. Was du sicher schaffst, bleibt./Alltag kommt dazwischen/keine Ergebnisse gesehen/Langeweile/ein schlechter Tag
+Setzt du dir eher große oder kleine Ziele?=große/kleine/beides/gar keine|Fang mit einem Ziel für 4 Wochen an. Mehr brauchst du nicht.
+Woran merkst du Stress zuerst?=schlafe schlecht/esse mehr/esse weniger/bin gereizt/Verspannung/merke es zu spät
+Was machst du, wenn du gestresst bist?=Training|Gut. An sehr stressigen Tagen lieber einen Satz weniger pro Übung./essen|Trink erst ein Glas Wasser und geh 5 Minuten raus. Danach entscheidest du neu./zocken/Handy|Leg es für 20 Minuten in einen anderen Raum./rausgehen/schlafen
+Wie viel freie Zeit hast du an einem Arbeitstag?=unter 1 Stunde/1 bis 2 Stunden/2 bis 4 Stunden/mehr
+Wie oft planst du deine Woche?=immer/manchmal/nie|Trag nur deine Schichten ein. Ich verteile das Training drumherum.
+Was ist dir wichtiger?=jeden Tag ein bisschen/an wenigen Tagen richtig
+Brauchst du Abwechslung?=viel|Tausch alle 6 bis 8 Wochen zwei Nebenübungen, die großen bleiben./etwas/gar nicht
+Wer weiß von deinem Ziel?=niemand|Sag es einer Person. Das hilft vielen beim Dranbleiben./ein, zwei Leute/alle
+Was wäre in 12 Wochen ein richtig gutes Ergebnis?=sichtbar schlanker/deutlich stärker/feste Routine/mehr Energie/alles ein bisschen
+Und was wäre das Minimum, mit dem du zufrieden bist?=drangeblieben/ein paar Kilo/ein Rekord/besser schlafen
+@m2|🍳|Essen im Alltag|10
+Wie viele Mahlzeiten isst du am liebsten?=zwei/drei/vier/fünf oder mehr/ganz unregelmäßig|Drei feste Mahlzeiten machen es leichter, genug Eiweiß zu schaffen.
+Frühstückst du?=immer/nur frei/selten/nie
+>immer,nur frei>Was gibt es meistens?=Brot oder Brötchen|Pack Quark, Ei oder Pute dazu, dann hält es länger satt./Haferflocken/Eier/Quark oder Skyr/Müsli|Fertigmüsli hat oft viel Zucker. Haferflocken mit Obst sind die bessere Basis./süßes Gebäck/nur Kaffee
+Wer kocht bei dir?=ich/jemand anderes/abwechselnd/kaum jemand
+>ich,abwechselnd>Wie lange darf Kochen dauern?=10 Minuten/20 Minuten/30 bis 45 Minuten/egal
+*Was hast du an Küchengeräten?=Heißluftfritteuse|Hähnchen bei 190 Grad für etwa 15 bis 18 Minuten, innen durch. Einfacher geht Eiweiß kaum./Reiskocher/Mikrowelle/Backofen/Mixer/Küchenwaage/Grill
+Kochst du vor?=jede Woche/manchmal/nie
+>nie>Woran scheitert es?=keine Zeit/schmeckt am dritten Tag nicht|Frier die Hälfte ein. Dann wechselst du ab./keine Boxen/keine Lust|Koch beim Abendessen einfach die doppelte Menge.
+*Wo kaufst du ein?=Netto/Rewe/Edeka/Herkules/Aldi/Lidl/Kaufland/Penny/Globus/dm oder Rossmann
+Wie oft kaufst du ein?=jeden Tag/zwei bis drei Mal/einmal die Woche/wenn der Kühlschrank leer ist|Halte fünf Dinge immer da: Eier, Quark, Tiefkühlgemüse, Reis und Thunfisch oder Bohnen.
+Kaufst du nach Liste?=immer/manchmal/nie|Mit Liste kaufst du weniger Spontanes. Die App kann dir eine machen.
+*Was kaufst du ein, obwohl du es nicht willst?=Chips/Schokolade/Eis/Softdrinks/Fertigpizza/Gebäck/nichts
+Was isst du am liebsten warm?=Nudeln/Reisgerichte/Kartoffeln/Fleisch pur/Aufläufe/Suppen/Pizza/asiatisch
+*Welches Gemüse magst du?=Brokkoli/Paprika/Gurke/Tomate/Möhren/Bohnen/Mais/Spinat/Zucchini/Salat/fast keins|Fang mit einer Handvoll zum Abendessen an. Tiefgekühlt zählt genauso.
+*Welches Obst magst du?=Banane/Apfel/Beeren/Trauben/Orange/Melone/Ananas/fast keins
+Magst du scharf?=gar nicht/ein bisschen/richtig scharf
+Wie viel Soße kommt drauf?=wenig/normal/viel|Soße ist oft der größte versteckte Posten. Probier Joghurt mit Kräutern oder Senf.
+Womit brätst du?=Öl nach Gefühl|Ein Esslöffel Öl hat rund 120 kcal. Einmal abmessen lohnt sich./Butter/wenig Öl/beschichtet ohne Fett
+Wie schnell isst du?=sehr schnell|Leg das Besteck zwischendurch ab. Satt sein braucht etwa 15 bis 20 Minuten./normal/langsam
+Isst du vor dem Fernseher oder am Handy?=fast immer|Eine Mahlzeit am Tag ohne Bildschirm. Du merkst eher, wann du satt bist./manchmal/selten
+Wie oft holst du dir unterwegs was?=fast jeden Tag/zwei bis drei Mal die Woche/selten
+>fast jeden Tag,zwei bis drei Mal die Woche>Was nimmst du dann?=Döner|Mit viel Fleisch und Salat, Soße nur auf einer Seite. Passt gut rein./Burger/Bäcker/Pizza/Sushi/Asia Nudeln/Supermarkt
+Was isst du nachts in der Schicht?=nichts/kleine Snacks/eine richtige Mahlzeit|Halt sie leicht und eiweißreich, schweres Essen macht nachts müde./Süßes gegen Müdigkeit|Nimm Skyr oder ein belegtes Vollkornbrot, Zucker lässt dich danach abstürzen./arbeite nicht nachts
+Wie schwer fällt es dir, etwas liegen zu lassen?=kein Problem/ich esse immer auf|Nimm einen kleineren Teller und hol bei echtem Hunger nach./kommt aufs Essen an
+Welcher Geschmack fehlt dir am schnellsten?=süß/salzig/fettig/knusprig/nichts
+>süß>Was stillt es, ohne auszuarten?=Obst/Protein Pudding/ein Stück dunkle Schokolade/Eis am Stiel/noch nichts gefunden|Probier Skyr mit Beeren und etwas Süße.
+Wie gehst du mit Feiern und Buffets um?=genieße es einfach/plane es ein|Genau so. Mittags leicht und eiweißreich, abends entspannt./verliere den Überblick|Erst ein Teller mit Fleisch und Gemüse, dann der Rest.
+Was wäre deine Traummahlzeit nach dem Training?=Burger/Bowl/Pasta/Pancakes/Shake/Steak
+Trägst du dein Essen gern ein?=ja/geht so/nervt|Drei Tage pro Woche reichen, um ein Gefühl zu bekommen.
+@m3|🥤|Trinken und Koffein|4
+Wie viel Wasser trinkst du am Tag?=unter 1 Liter|Stell eine volle Flasche an deinen Platz. Leer bis Schichtende ist das Ziel./1 bis 2 Liter/2 bis 3 Liter/über 3 Liter/keine Ahnung
+Vergisst du zu trinken?=ständig|Trink zu jeder Mahlzeit ein großes Glas. Das ist leicht zu merken./manchmal/nie
+Trinkst du beim Training?=ja/nur wenig/nie|Ein halber Liter in kleinen Schlucken reicht.
+Wie viele Kaffee am Tag?=keinen/einen/zwei bis drei/vier oder mehr|Für gesunde Erwachsene gelten bis etwa 400 mg Koffein am Tag als unbedenklich, das sind rund 4 Tassen.
+>einen,zwei bis drei,vier oder mehr>Wie trinkst du ihn?=schwarz/mit Milch/mit Zucker/als Latte oder Cappuccino|Eine große Latte hat schnell 150 bis 200 kcal. Zählt mit.
+Trinkst du Energy Drinks?=nie/vor dem Training/in der Schicht/fast täglich|Eine Dose hat meist 80 bis 160 mg Koffein. Nicht nach der Mitte deiner Wachzeit.
+Wirkt Koffein bei dir stark?=ja, zittrig|Halbiere die Menge, die Wirkung reicht dann oft./normal/merke kaum was
+Wie oft trinkst du Alkohol?=nie/selten/am Wochenende/mehrmals die Woche
+Magst du kohlensäurehaltige Getränke?=ja/still ist mir lieber/egal
+Was würdest du am ehesten weglassen?=Softdrinks/Saft/Energy/Kaffee am Abend/nichts davon
+@m4|🛏️|Schlaf genauer|6
+Wie viele Stunden brauchst du, um dich gut zu fühlen?=unter 6/6 bis 7/7 bis 8/8 bis 9/mehr
+Wie oft schaffst du das?=fast immer/etwa die halbe Woche/selten|Schlaf ist dein stärkster Hebel. Ein fester Zeitpunkt zum Hinlegen bringt am meisten.
+>etwa die halbe Woche,selten>Was hält dich länger wach?=Handy|Die Zeitfresser Karte zeigt dir, wie viel davon wirklich drauf geht./Serien/Zocken/Arbeit/Gedanken/bin einfach nicht müde
+Was machst du in der letzten halben Stunde?=Handy/Fernsehen/lesen/duschen/reden/arbeiten
+Liegt das Handy am Bett?=direkt daneben|Leg es heute Abend in Laufweite, dann ist der Wecker auch schwerer zu ignorieren./im Zimmer/woanders
+Wie oft drückst du auf Schlummern?=nie/einmal/mehrmals|Die Minuten danach bringen kaum Erholung. Stell den Wecker lieber später und steh dann auf./verschlafe manchmal ganz
+>mehrmals,verschlafe manchmal ganz>Was würde dich wirklich aus dem Bett holen?=Licht/laufen müssen/lauter Ton/Kaffee der fertig ist/ein Termin/nichts bisher
+Machst du Mittagsschlaf?=nie/kurz, 20 Minuten|Perfekt vor einer Spät oder Nachtschicht./über 1 Stunde|Danach bist du oft müder. Entweder 20 oder volle 90 Minuten./nur vor der Nacht
+Schläfst du vor der Nachtschicht vor?=ja/nein|Schon 90 Minuten am Nachmittag machen die Nacht deutlich leichter./habe keine Nachtschicht
+Wie dunkel ist dein Zimmer am Tag?=stockdunkel/dämmrig/hell|Eine Schlafmaske kostet wenig und bringt nach der Nacht viel.
+Trägst du nachts eine Uhr?=immer/manchmal/nie
+Träumst du viel?=ja/kaum/weiß nicht
+Schläfst du allein?=ja/nein/mit Haustier
+Wann gehst du an freien Tagen ins Bett?=wie immer/1 bis 2 Stunden später/viel später|Mehr als 2 Stunden Verschiebung fühlt sich montags an wie Jetlag.
+Wie ist dein Bett?=super/okay/zu weich/zu hart/alt
+Was war deine beste Schlafphase im letzten Jahr?=im Urlaub/bei Frühschicht/bei Spätschicht/mit viel Training/keine Ahnung
+Hilft dir Training beim Schlafen?=ja/egal/spät trainiert schlafe ich schlechter|Dann schließ das Training 2 bis 3 Stunden vor dem Schlafen ab.
+@m5|🏋️|Training genauer|11
+Was machst du zuerst im Studio?=Aufwärmen auf dem Rad/direkt ans Gerät|Mach wenigstens zwei leichte Sätze der ersten Übung./Dehnen/umschauen, was frei ist
+Welche Trainingszeit ist am vollsten?=morgens/mittags/nachmittags/abends/egal
+Wie voll ist dein Studio, wenn du da bist?=leer/geht/sehr voll|Leg dir für jede Hauptübung eine Ersatzübung zurecht. Die App hat dafür Tauschen.
+Wie lange pausierst du zwischen schweren Sätzen?=unter 1 Minute|Nimm bei großen Übungen 2 bis 3 Minuten. Das bringt mehr Wiederholungen./1 bis 2 Minuten/2 bis 3 Minuten/nach Gefühl
+Was machst du in der Pause?=Handy|Stell die Pausenzeit in der App an. Sonst werden aus 2 schnell 5 Minuten./rumlaufen/sitzen/reden/nächstes Gerät aufbauen
+Wie nah gehst du ans Versagen?=weit weg/2 bis 3 bleiben übrig/1 bleibt übrig/immer bis nichts geht|Heb dir das für den letzten Satz kleiner Übungen auf. Sonst leidet der Rest.
+>weit weg>Warum hörst du früher auf?=Angst vor Verletzung|Maschinen sind dafür ideal. Dort kannst du gefahrlos näher ran./brennt zu sehr/weiß nicht, wie viel geht|Mach einmal im letzten Satz weiter, bis es wirklich langsam wird. Dann kennst du dein Gefühl./keine Lust
+Trainierst du lieber schwer oder viele Wiederholungen?=schwer, 5 bis 8/mittel, 8 bis 12/leicht, 12 bis 20/gemischt
+Maschinen oder freie Gewichte?=Maschinen/freie Gewichte/beides
+>Maschinen>Was stört dich an freien Gewichten?=unsicher/zu voll dort/Hand oder Gelenke/Aufbau nervt/nichts, mag Maschinen lieber
+*Welche Übungen kannst du richtig gut?=Bankdrücken/Kniebeuge/Kreuzheben/Klimmzug/Rudern/Schulterdrücken/Beinpresse/Curls/noch keine
+*Und bei welchen bist du unsicher?=Bankdrücken/Kniebeuge/Kreuzheben/Klimmzug/Rudern/Schulterdrücken/Ausfallschritte/keine
+Filmst du dich manchmal?=ja/nein/würde ich gern|Ein Satz von der Seite reicht, um Rücken und Tiefe zu sehen.
+Schaffst du einen Klimmzug?=ja, mehrere/einen/noch nicht|Langsames Ablassen über 5 Sekunden ist der schnellste Weg dahin.
+>ja, mehrere>Wie viele sauber?=2 bis 4/5 bis 8/9 bis 12/mehr als 12
+Wie viele saubere Liegestütze schaffst du?=unter 5/5 bis 15/16 bis 30/über 30/lange nicht probiert
+Ist eine Seite stärker?=rechts/links/gleich/nie geprüft|Mach eine Übung pro Woche einarmig, dann siehst du es.
+>rechts,links>Wo merkst du es am meisten?=Arme/Schultern/Brust/Rücken/Beine
+Wo spürst du Muskelkater am häufigsten?=Brust/Rücken/Beine/Arme/Schultern/selten irgendwo
+Wie lange hält er?=1 Tag/2 bis 3 Tage/länger|Steigere Sätze langsamer. Mehr als 3 Tage heißt, es war zu viel auf einmal.
+Machst du Bauchtraining?=jedes Mal/manchmal/nie|Zweimal pro Woche drei Sätze reichen völlig.
+Machst du Waden?=ja/nein|Zwei Übungssätze am Ende vom Beintag, langsam und tief.
+Magst du Beintraining?=ja/geht so/hasse es
+>hasse es,geht so>Was ist das Schlimmste daran?=Luft weg/Muskelkater danach/Kniebeugen|Beinpresse und Hackenschmidt bauen genauso auf. Kniebeuge ist keine Pflicht./sehe nichts davon/dauert zu lange
+Trainierst du mit Gürtel oder Hilfen?=nein/Gürtel/Zughilfen/Handschuhe/mehreres
+Was hörst du beim Training?=Musik/Podcast/Studiomusik/nichts
+Wie merkst du dir deine Gewichte?=App/im Kopf|Trag sie ein, sonst trainierst du leicht monatelang dasselbe./gar nicht
+Wie oft wechselst du Übungen?=ständig|Bleib 8 Wochen bei den Hauptübungen. Sonst siehst du keinen Fortschritt./alle paar Monate/nie
+Was wäre dein Traum Gewicht bei der Bank?=60 kg/80 kg/100 kg/120 kg/mehr/mir egal
+Trainierst du gern allein?=ja/lieber zu zweit/egal
+Hast du schon mal eine leichte Woche gemacht?=ja, regelmäßig/einmal/nie|Alle 6 bis 10 Wochen die Sätze halbieren. Danach geht oft ein Rekord.
+@m6|🚶|Alltag und Bewegung|6
+Wie viele Schritte gehst du an einem Arbeitstag?=unter 4000/4000 bis 8000/8000 bis 12000/mehr/keine Ahnung
+Und an freien Tagen?=weniger|Ein Spaziergang nach dem Essen macht den Unterschied, 20 Minuten reichen./ähnlich/mehr
+Wie kommst du zur Arbeit?=Auto/Rad/zu Fuß/Bus oder Bahn
+>Auto>Könntest du manchmal anders hin?=mit dem Rad|Einmal pro Woche reicht zum Anfangen./zu Fuß/nein, zu weit/will ich nicht
+Gehst du gern spazieren?=ja/nur mit Grund|Nimm Telefonate oder einen Podcast mit raus./nein
+Welches Cardio ist am wenigsten schlimm?=Rad/Laufband mit Steigung/Crosstrainer/Rudergerät/Treppe/Schwimmen/keins
+Wie schnell bist du aus der Puste?=Treppe reicht/zwei Stockwerke gehen/ziemlich fit
+>Treppe reicht>Seit wann ist das so?=schon immer/seit ein paar Monaten/seit kurzem|Wenn das neu ist oder schlimmer wird, lass es ärztlich anschauen./seit ich weniger mache
+Wie viel sitzt du außerhalb der Arbeit?=1 bis 2 Stunden/3 bis 5 Stunden/mehr
+Dehnst du dich?=regelmäßig/nur wenn es zieht/nie
+Wo bist du am steifsten?=Schultern/Hüfte/Rücken/Beinrückseite/Fußgelenke/nirgends
+Machst du noch anderen Sport?=nein/Fußball/Rad/Schwimmen/Kampfsport/Klettern
+Bist du gern draußen?=ja/nur bei gutem Wetter/eher drinnen
+Was machst du an freien Tagen am liebsten?=ausschlafen/schrauben und basteln/zocken/rausfahren/Freunde treffen/nichts
+Wie oft hast du im Haushalt oder beim Basteln richtig zu tun?=oft/manchmal/selten
+Würdest du einen Tag pro Woche nur spazieren?=ja|Trag ihn als aktive Erholung ein, 40 Minuten sind genug./vielleicht/nein
+@m7|🔄|Schicht genauer|6
+Wie weit vorher kennst du deine Schichten?=ein paar Tage/eine Woche/mehrere Wochen/ich suche sie mir aus
+Was fällt dir beim Wechsel am schwersten?=Schlaf/Essen/Training/Stimmung/nichts
+>Schlaf>Wie viele Tage brauchst du zum Umstellen?=einen/zwei bis drei/fast die ganze Woche|Verschieb die Schlafzeit schon am freien Wochenende jeden Tag um eine Stunde.
+>Essen>Was passiert dann?=lasse Mahlzeiten aus/esse mehr Snacks/keine Kantine offen|Zwei Boxen im Kühlschrank vor der ersten Schicht lösen das./esse zu spät
+Wann trainierst du in der Frühwoche?=direkt nach der Arbeit/nach einem Nickerchen/abends/gar nicht|Direkt danach ist am sichersten. Einmal zu Hause wird es schwer.
+Wann trainierst du in der Spätwoche?=vormittags/nach der Schicht/gar nicht|Vormittags ist das Studio leer und du bist wach.
+Wie lang ist deine Pause auf Arbeit?=15 Minuten/30 Minuten/45 Minuten oder mehr/unregelmäßig
+*Was gibt es dort?=Mikrowelle/Kühlschrank/Kantine/Automat/nichts davon
+Wie anstrengend ist deine Schicht körperlich?=kaum/mittel/hart|An harten Tagen zählt ein kurzes Training doppelt so viel wie keins.
+Wie wach bist du in der letzten Stunde?=noch fit/geht so/völlig platt
+Was machst du nach der Spätschicht?=direkt ins Bett/essen/zocken oder Handy/trainieren
+>zocken oder Handy>Wie lange dann noch?=30 Minuten/1 Stunde/2 Stunden oder mehr|Setz dir einen Wecker fürs Aufhören, nicht nur fürs Aufstehen.
+Welche Schicht würdest du immer nehmen?=Früh/Spät/Nacht/egal
+Tauschst du oft?=nie/ab und zu/ständig
+Wie sind deine Wochenenden?=fast immer frei/gemischt/oft Arbeit
+@m8|📱|Handy und Zeit|5
+Wie viele Stunden bist du am Tag am Handy?=unter 2/2 bis 4/4 bis 6/über 6/will ich nicht wissen|Schau in die Zeitfresser Karte. Wissen ist schon die halbe Miete.
+*Welche App frisst am meisten?=TikTok/Instagram/YouTube/Snapchat/Spiele/WhatsApp/Nachrichten
+Wann ist es am schlimmsten?=direkt nach dem Aufwachen|Handy erst nach dem Zähneputzen. Das ist die einfachste Regel./in Pausen/abends auf der Couch/im Bett/auf Klo
+Wie fühlst du dich nach einer Stunde Scrollen?=entspannt/leer/genervt von mir/merke nichts
+>leer,genervt von mir>Was hättest du lieber gemacht?=trainiert/geschlafen/gebastelt/Leute getroffen/gekocht/nichts
+Hast du schon ein Limit probiert?=ja, hat geholfen/ja, weggeklickt|Räum die App vom Startbildschirm. Ein Klick mehr bremst besser als ein Limit./nein
+Was wäre dein Ziel pro Tag für diese Apps?=30 Minuten/1 Stunde/2 Stunden/keins
+Schaust du beim Essen aufs Handy?=immer/manchmal/nie
+Wie viele Benachrichtigungen kommen rein?=wenige/viele/habe alles stumm
+>viele>Welche brauchst du wirklich?=Anrufe/Nachrichten von Leuten/Arbeit/keine|Schalte bei allen anderen Apps die Mitteilungen aus. Dauert 5 Minuten.
+Was könntest du mit einer Stunde mehr am Tag machen?=schlafen/trainieren/kochen/Hobby/Leute treffen
+Zockst du?=nie/ab und zu/fast täglich
+>fast täglich>Bis wann abends?=vor 22 Uhr/bis Mitternacht/länger|Mach eine letzte Runde mit fester Uhrzeit aus.
+Lernst du auch was am Handy?=ja/selten/nie
+@m9|⚖️|Körper und Fortschritt|5
+Wie oft wiegst du dich?=täglich/ein paar Mal die Woche/selten/nie|Zwei bis drei Mal pro Woche morgens reicht. Es zählt der Schnitt.
+Was macht die Zahl mit dir?=nichts/spornt an/zieht mich runter|Dann schau nur auf den Wochenschnitt. Einzelne Tage schwanken schnell um ein bis zwei Kilo.
+Wo willst du zuerst etwas sehen?=Bauch/Arme/Brust/Schultern/Rücken/Beine/Gesicht
+Wo siehst du Fortschritt zuerst?=Spiegel/Kleidung/Kraft/Fotos/Kommentare von anderen/noch nirgends
+Was war dein bester Stand bisher?=jetzt/vor einem Jahr/vor mehreren Jahren/kommt noch
+>vor einem Jahr,vor mehreren Jahren>Was hast du damals anders gemacht?=öfter trainiert/besser gegessen/mehr geschlafen/weniger Stress/mehr Zeit
+Wie geduldig bist du mit deinem Körper?=sehr/geht so/gar nicht|Rechne in Monaten, nicht in Tagen. Die Kurve zeigt mehr als der Spiegel.
+Vergleichst du dich mit anderen?=nie/manchmal/ständig|Vergleich dich mit deinen eigenen Werten von vor 8 Wochen.
+Was ist dir wichtiger, stark sein oder stark aussehen?=stark sein/stark aussehen/beides
+Machst du Fotos von dir?=ja/würde ich gern/nein, mag ich nicht
+Wie zufrieden bist du gerade mit deiner Kraft?=sehr/okay/unzufrieden
+Welche Kleidung soll wieder passen?=Hose/Hemd oder Shirt/Anzug/keine bestimmte
+Hast du ein Vorbild beim Körper?=ja, sehr muskulös|Das dauert viele Jahre. Dein nächster Schritt sind die nächsten 12 Wochen./ja, sportlich schlank/nein
+Wie wichtig ist dir dein Aussehen im Sommer?=sehr/etwas/egal
+@m10|🎒|Vorbereitung und Umfeld|5
+Wie weit ist dein Studio weg?=unter 5 Minuten/5 bis 15 Minuten/über 15 Minuten
+>über 15 Minuten>Liegt es auf dem Arbeitsweg?=ja/fast/nein|Dann bündle: drei gute Trainings schlagen fünf kurze.
+Packst du deine Tasche vorher?=ja/im letzten Moment/vergesse oft was|Leg eine zweite Garnitur ins Auto.
+*Was vergisst du am ehesten?=Handtuch/Flasche/Kopfhörer/Schuhe/Schloss/nichts
+Duschst du im Studio?=ja/nein/je nach Zeit
+Was ziehst du am liebsten an?=weit und bequem/eng/egal
+Unterstützt dich dein Umfeld?=ja/ist denen egal/eher nicht|Sag klar, welche zwei Termine pro Woche dir gehören.
+Isst dein Umfeld ähnlich wie du?=ja/nein|Koch dieselbe Mahlzeit und mach dir nur mehr Eiweiß drauf./esse meist allein
+Was tust du, wenn das Studio zu hat?=zu Hause trainieren/spazieren/nichts|In der App gibt es unter Zu Hause eine Einheit ohne Geräte.
+*Was hast du zu Hause?=Hanteln/Bänder/Matte/Klimmzugstange/Bank/nichts
+Hast du Urlaub geplant?=ja, bald/dieses Jahr/noch nicht
+>ja, bald,dieses Jahr>Willst du dort trainieren?=ja, normal/nur ein bisschen/nein, Pause|Zwei Wochen Pause kosten kaum Kraft. Iss dein Eiweiß und lauf viel.
+Wie oft bist du im Jahr krank?=kaum/zwei bis drei Mal/oft
+Wie steigst du nach einer Krankheit ein?=direkt voll|Erste Woche halbe Sätze. Danach bist du nach zwei Wochen wieder da./langsam/warte zu lange
+@m11|🥩|Eiweiß und Supplements|5
+Weißt du, wie viel Eiweiß du brauchst?=ja/ungefähr/nein|Rund 1,6 bis 2 g je kg Körpergewicht sind für Kraftsport ein guter Bereich.
+In welcher Mahlzeit fehlt es am meisten?=Frühstück|250 g Magerquark oder Skyr bringen fast 30 g./Mittag/Abend/passt überall
+Wie stehst du zu Eiern?=liebe sie/okay/mag ich nicht
+Wie stehst du zu Fisch?=gern/nur Lachs/nur Sushi/gar nicht
+>nur Sushi>Welches am liebsten?=Lachs|Lachs Nigiri bringen mehr Eiweiß als Maki mit Gurke./Thunfisch/Garnele/California Rolls/vegetarisch
+Wie stehst du zu Quark?=pur/mit Obst/nur versteckt|Rühr ihn in Soßen oder Teig, dann merkst du ihn kaum./gar nicht
+Nutzt du Proteinpulver?=täglich/ab und zu/nie
+>täglich,ab und zu>Wann nimmst du es?=nach dem Training/zum Frühstück/abends/wenn zu wenig gegessen
+Nimmst du Kreatin?=ja, täglich/unregelmäßig|Es wirkt über den vollen Speicher. 3 bis 5 g jeden Tag, Uhrzeit egal./nein/weiß nicht, was das ist|Das ist einer der am besten untersuchten Stoffe für Kraft. Erklärung steht bei den Supplements.
+Glaubst du, Supplements machen viel aus?=ja|Schlaf, Eiweiß und Training machen fast alles. Der Rest ist Feinschliff./ein bisschen/kaum
+Würdest du öfter Hülsenfrüchte essen?=ja/nur in Chili oder Suppe/nein
+Magst du Hüttenkäse?=ja/nein/nie probiert|Auf Brot mit Pfeffer probieren. Halbe Packung hat rund 12 g Eiweiß.
+Wie würzt du Hähnchen?=Paprika und Knoblauch/Curry/nur Salz/asiatisch/mag kein Hähnchen
+Isst du vor dem Schlafen noch Eiweiß?=ja/manchmal/nie
+@m12|🗣️|Ich als dein Coach|5
+Wie oft soll ich mich melden?=jeden Tag/nur an Trainingstagen/einmal die Woche/nur wenn etwas ist
+Wie direkt darf ich sein?=voll auf die Zwölf/klar, aber nett/lieber sanft
+Was soll ich zuerst sagen, wenn etwas schiefläuft?=die Zahl/die Lösung/was trotzdem gut war
+Soll ich dir erklären, warum?=immer/nur wenn ich frage/kurz reicht
+Darf ich dich an schlechten Tagen in Ruhe lassen?=ja/nein, gerade dann nicht
+Was nervt dich an Fitness Apps?=zu viele Meldungen/zu viel eintragen/unnötige Bilder/Werbung/zu kompliziert
+*Worauf soll ich besonders achten?=Training/Essen/Schlaf/Dranbleiben/Kraft/Gewicht/Handyzeit
+Was soll ich nie zu dir sagen?=du musst/nur noch heute/das ist verboten/egal
+Wie feierst du Erfolge?=gutes Essen/neues Teil/gar nicht|Such dir für das nächste Ziel vorher eine Belohnung aus./erzähle es wem
+Welche Belohnung zieht bei dir?=Klamotten/Technik/Ausflug/freier Tag/gutes Essen
+Willst du Herausforderungen von mir?=ja, jede Woche/ab und zu/nein
+>ja, jede Woche,ab und zu>Welche Art?=Schritte/Rekord/ohne Süßes/früh ins Bett/weniger Handy/überrasch mich
+Glaubst du, dass du dein Ziel schaffst?=sicher/wahrscheinlich/unsicher|Dann machen wir das Ziel kleiner, bis du sicher Ja sagst.
+>unsicher>Was fehlt dir dazu?=Zeit/Wissen/Kraft im Kopf/Geduld/Unterstützung
+Was soll in einem Jahr anders sein?=mein Körper/meine Kraft/mein Schlaf/meine Routine/alles
+@m13|🧪|Entweder oder|4
+Süß oder herzhaft?=süß/herzhaft
+Morgens oder abends trainieren?=morgens/abends
+Kurz und hart oder lang und locker?=kurz und hart/lang und locker
+Kabel oder Hantel?=Kabel/Hantel/Maschine
+Brust oder Rücken?=Brust/Rücken
+Bizeps oder Trizeps?=Bizeps/Trizeps|Der Trizeps macht den größeren Teil vom Oberarm aus. Gute Wahl.
+Reis oder Kartoffeln?=Reis/Kartoffeln|Kartoffeln machen bei gleichen Kalorien oft satter./Nudeln
+Pizza oder Döner?=Pizza/Döner
+Kaffee oder Energy?=Kaffee/Energy/keins
+Laufen oder Rad?=Laufen/Rad/keins von beiden
+Sauna oder kalte Dusche?=Sauna/kalte Dusche/keins
+Viele kleine Mahlzeiten oder wenige große?=viele kleine/wenige große
+Früher aufstehen oder später ins Bett?=früher aufstehen/später ins Bett
+Zahlen oder Gefühl?=Zahlen/Gefühl
+Allein oder mit anderen?=allein/mit anderen
+Mehr Gewicht oder mehr Wiederholungen?=mehr Gewicht/mehr Wiederholungen
+Sommer oder Winter?=Sommer/Winter
+Musik laut oder leise?=laut/leise
+Vorkochen oder frisch?=vorkochen/frisch
+Plan oder spontan?=Plan/spontan
+@m14|🏆|Rückblick und Zukunft|5
+Worauf bist du beim Training am meisten stolz?=dranbleiben/Kraft/Technik/Aussehen/dass ich wieder angefangen habe
+Was war dein größter Fehler bisher?=zu schnell gesteigert/zu wenig gegessen/zu wenig geschlafen/kein Plan/aufgehört/keiner
+>zu schnell gesteigert>Was ist dann passiert?=Schmerzen/Stillstand/Lust weg/nichts Schlimmes
+Was hast du über deinen Körper gelernt?=braucht Schlaf/braucht viel Essen/reagiert schnell/reagiert langsam/noch nichts
+Welche Übung hat dich am weitesten gebracht?=Drücken/Rudern oder Ziehen/Beinpresse oder Kniebeuge/Kreuzheben/kann ich nicht sagen
+Was willst du noch lernen?=Kniebeuge/Kreuzheben/Klimmzug/Kochen/besser schlafen/nichts Bestimmtes
+>Klimmzug>Wie nah bist du dran?=weit weg/mit Band geht es/fast|Dreimal pro Woche 3 langsame Ablasser, dann klappt der erste bald.
+>Kochen>Was zuerst?=Hähnchen und Reis/Chili/Bowls/Frühstück/Aufläufe
+Gibt es einen Termin, auf den du hinarbeitest?=Urlaub/Feier/Fotos/Wettkampf/nein
+>Urlaub,Feier,Fotos,Wettkampf>Wie lange noch?=unter 4 Wochen/1 bis 3 Monate/länger|Trag ihn im Jahresplan ein, dann rechne ich rückwärts.
+Was würdest du deinem Ich von vor einem Jahr sagen?=fang früher an/hab Geduld/schlaf mehr/iss mehr Eiweiß/gut gemacht
+Wie lange willst du das machen?=bis zum Ziel/ein paar Jahre/für immer
+Was wäre ein Grund aufzuhören?=Verletzung/kein Spaß mehr/keine Zeit/gibt es nicht
+Welcher Monat ist für dich der schwerste?=Januar und Februar/Sommer/Herbst/Dezember/alle gleich
+Was machst du ab morgen besser?=früher ins Bett/mehr Eiweiß/Training fest einplanen/weniger Handy/mehr trinken/nichts, läuft`;
+const qHash=t=>{ let h=5381; for(const c of t) h=(h*33^c.charCodeAt(0))>>>0; return "q"+h.toString(36); };
+{ let R=null, last=null; Q_TXT.split("\n").forEach(l=>{ if(!l) return; if(l[0]==="@"){ const x=l.slice(1).split("|"); R=ROUNDS[x[0]]={n:x[2],e:x[1],m:+x[3],q:[]}; return; } const add=(s,o)=>{ const m=s[0]==="*", i=s.indexOf("="), t=s.slice(m?1:0,i), z=q(qHash(t),t,s.slice(i+1).split("/"),Object.assign(m?{m:1}:{},o||{})); R.q.push(z); return z; }; if(l[0]===">"){ const j=l.indexOf(">",1), par=last, W=[]; let s=","+l.slice(1,j)+","; par.a.map(lab).sort((a,b)=>b.length-a.length).forEach(a=>{ if(s.includes(","+a+",")){ W.push(a); s=s.replace(","+a+",",",,"); } }); add(l.slice(j+1),{if:A=>[].concat(A[par.k]==null?[]:A[par.k]).some(v=>W.includes(v))}); } else last=add(l); }); }
+const MAR=["erst","m1","m8","m2","m13","m5","m4","schlaf","m7","essen","m3","m11","m6","ueb","m9","m10","kopf","alltag","m12","m14"];
+const MDUP={"kopf.stress":"stress","essen.prob":"essp"}, marDup=(id,x)=>{ const k=MDUP[id+"."+x.k]; return !!k&&(rGet("erst")[k]!=null||!!marSk()["erst."+k]); };
+const marSk=()=>{ const c=CO(); if(!c.mk||typeof c.mk!=="object"||Array.isArray(c.mk)) c.mk={}; return c.mk; };
+const marIds=()=>{ const ed=healthFlags().ed; return MAR.filter(id=>!(ed&&["essen","m2","m9","m11"].includes(id))); };
+function marOpen(id){ const A=rGet(id), S=marSk(); return ROUNDS[id].q.filter(x=>A[x.k]==null&&!S[id+"."+x.k]&&!marDup(id,x)&&(!x.if||x.if(A))); }
+function marCount(){ let all=0, open=0, ans=0; marIds().forEach(id=>{ const A=rGet(id); ROUNDS[id].q.forEach(x=>{ if(x.if&&!x.if(A)||A[x.k]==null&&marDup(id,x)) return; all++; if(A[x.k]!=null) ans++; }); open+=marOpen(id).length; }); return {all,open,ans}; }
+const tipFor=(x,v)=>{ if(!Array.isArray(x.a)||v==null) return ""; const L=[].concat(v), a=x.a.find(z=>z.includes("|")&&L.includes(lab(z))); return a?a.split("|")[1]:""; };
+function openMarathon(first){ const id=(first&&marOpen(first).length?first:null)||marIds().find(x=>marOpen(x).length); if(!id){ openSheet(p=>{ const S=Object.keys(marSk()).length; sheetHead(p,"Alles beantwortet 🏁"); p.append(el("div","note",marCount().ans+" Antworten. So gut kennt dich kaum ein Coach. Ändern kannst du alles über die einzelnen Themen.")); if(S) p.append(btnEl("btn wide","Übersprungene nochmal zeigen",()=>{ CO().mk={}; persist(); openMarathon(); })); p.append(btnEl("btn wide ghost","Fertig",closeSheet)); }); return; }
+  const start=marCount().ans, mar={last:"",skip:x=>!!marSk()[id+"."+x.k]||marDup(id,x),skipped:x=>{ marSk()[id+"."+x.k]=calToday(); persist(); },label:()=>{ const c=marCount(); return "Frage "+Math.min(c.all,c.all-c.open+1)+" von "+c.all; },pct:()=>{ const c=marCount(); return (c.all-c.open)/c.all*100; },done:p=>{ const A=rGet(id), T=roundTips(id,A), nx=marIds().find(x=>marOpen(x).length), c=marCount(), fl=healthFlags(); (CO().rt=CO().rt||{})[id]=Date.now(); persist(); p.innerHTML=""; sheetHead(p,ROUNDS[id].e+" "+ROUNDS[id].n+" geschafft"); p.append(el("div","note",(c.ans-start)+" neue Antworten, noch "+c.open+" Fragen offen.")); if(fl.stop) p.append(el("div","alert bad","Bevor wir loslegen: Lass die Warnzeichen bitte erst ärztlich abklären. Bei starkem Brustschmerz oder Ohnmacht sofort 112.")); else if(T.length){ p.append(el("div","cat","Das nimmst du mit")); T.slice(-3).forEach(t=>p.append(el("div","alert",t))); } p.append(btnEl("btn wide",nx?"Weiter: "+ROUNDS[nx].n:"Zum Schluss",()=>openMarathon(nx)),btnEl("btn wide ghost","Pause, später weiter",()=>{ closeSheet(); render(); })); p.scrollTop=0; }}; openRound(id,{rest:true,mar}); }
+{ const f=openRounds; openRounds=function(){ f.apply(this,arguments); const p=$("pane"), n=p.querySelector(".note"), c=marCount(); if(!n) return; const b=btnEl("btn wide","🏃 Fragen Marathon"+(c.all-c.open?" weitermachen":""),()=>openMarathon()); n.after(b,el("div","note",c.open?c.open+" Fragen warten. Jede Antwort wird sofort gespeichert, aufhören geht immer.":"Alles beantwortet.")); }; }
+
+// ---------- Potenzial: was am meisten bringt, aus den eigenen Daten
+function potList(){ const c=CO(), a=c.pot&&typeof c.pot==="object"&&!Array.isArray(c.pot)?c.pot:(c.pot={}), k=calToday(), D=[]; for(let i=1;i<=14;i++) D.push(addDays(k,-i)); const av=L=>L.length>=3?L.reduce((x,y)=>x+y,0)/L.length:null, sl=av(D.slice(0,7).map(d=>state.hc.sleep[d]).filter(x=>x>60)), F=D.slice(0,10).map(d=>foodSum(d)).filter(x=>x.n>=2&&x.kcal>800), pr=av(F.map(x=>x.p)), cb=av(F.map(x=>x.c)), G=P(), t0=Math.max(0,...state.train.log.filter(e=>e.u!=="P"&&!e.skip).map(e=>dayDiff(e.d,k)))+1, tr=state.train.log.filter(e=>e.u!=="P"&&!e.skip&&!e.act&&dayDiff(e.d,k)<28).length/Math.max(1,Math.min(4,t0/7)), rir=Object.values(state.lifts||{}).flatMap(L=>L.filter(s=>s.rir!=null&&dayDiff(s.d,k)<28).map(s=>s.rir)), zf=zLate(7), w=new Date(k).getMonth(), winter=w>8||w<3;
+  const X=(id,w,t,ok,sub,ask)=>({id,w,t,ok:ok==null&&ask?(a[id]==null?null:ask[1].includes(a[id])):ok,sub,ask,v:a[id]});
+  return [X("sl",3,"Mindestens 7 Stunden Schlaf",sl==null?null:sl>=420,sl==null?"Der stärkste Hebel überhaupt.":"Schnitt der Woche: "+fmtMin(Math.round(sl)),[["meistens","selten"],["meistens"]]),X("tr",3,"Regelmäßig trainieren",t0>=14?tr>=2.5:null,"Schnitt: "+String(Math.round(tr*10)/10).replace(".",",")+" Trainings pro Woche",[["ja","noch nicht"],["ja"]]),
+   X("pr",3,"Genug Eiweiß",pr==null?null:pr>=(G.p||150)*.9,pr==null?"Dein Ziel: "+(G.p||150)+" g am Tag":"Schnitt "+Math.round(pr)+" g, Ziel "+(G.p||150)+" g",[["meistens","selten"],["meistens"]]),X("te",3,"Saubere Technik",rir.length>=6?rir.filter(x=>x===-1).length/rir.length<.15:null,"Volle Bewegung, langsam ablassen, kein Schwung.",[["sitzt","geht so"],["sitzt"]]),
+   X("fa",2,"Nicht jeden Satz bis zum Versagen",rir.length>=6?rir.filter(x=>x<=0).length/rir.length<.6:null,"Meist 1 bis 2 Wiederholungen übrig lassen. Der letzte Satz darf ans Limit.",[["mache ich so","immer ans Limit"],["mache ich so"]]),X("cb",2,"Genug Kohlenhydrate rund ums Training",cb==null?null:cb>=(G.c||250)*.7,cb==null?"Sie geben Kraft für harte Sätze.":"Schnitt "+Math.round(cb)+" g, Ziel "+(G.c||250)+" g",[["ja","eher nicht"],["ja"]]),
+   X("sc",2,"Abends nicht endlos scrollen",zf==null?null:zf<20,zf==null?"Das Handy klaut vor allem Schlaf.":"Nach 23 Uhr im Schnitt "+Math.round(zf)+" Minuten",[["passt","mache ich"],["passt"]]),X("fe",2,"Wenig Fertigessen",null,"Muss nicht null sein. Hauptsache, der Großteil ist selbst gemacht.",[["selten","fast täglich"],["selten"]]),
+   X("ei",1,"Eisen und Eiweiß aus gutem Essen",null,"Rindfleisch ist gut, aber kein Muss. Fisch, Eier, Quark und Hülsenfrüchte gehen genauso.",[["ja","eher nicht"],["ja"]]),X("d3",1,"Vitamin D",null,winter?"Im Winter reicht die Sonne hier nicht aus. Ob du etwas brauchst, zeigt ein Blutwert in der Praxis.":"Im Sommer reicht meist etwas Sonne auf Arme und Gesicht.",[["kümmere mich","noch nicht"],["kümmere mich"]]),
+   X("mg",1,"Magnesium",null,"Bringt nur bei Mangel etwas. Nüsse, Haferflocken und Vollkorn decken meist alles.",[["passt","keine Ahnung"],["passt"]]),X("sa",1,"Sauna",null,"Schön zum Runterkommen. Für Muskeln ist der Nutzen kaum belegt, also ganz nach Lust.",[["gern","brauche ich nicht"],["gern","brauche ich nicht"]])]; }
+function openPot(){ openSheet(p=>{ const draw=()=>{ const y=p.scrollTop; p.innerHTML=""; sheetHead(p,"🔋 Dein Potenzial"); const L=potList(), K=L.filter(x=>x.ok!=null), S=K.reduce((a,x)=>a+x.w,0), pc=S?Math.round(K.reduce((a,x)=>a+(x.ok?x.w:0),0)/S*100):0; const b=el("div","potB"), i=el("i"); i.style.width=pc+"%"; b.append(i); p.append(el("div","potN",S?pc+" % genutzt":"Noch keine Daten"),b,el("div","note","Was viel bringt, zählt dreifach. Vieles lese ich aus deinen Daten, den Rest tippst du an.")); const bad=K.filter(x=>!x.ok).sort((x,z)=>z.w-x.w)[0]; if(bad) p.append(el("div","alert","Größter Hebel gerade: "+bad.t+".")); [[3,"Bringt viel"],[2,"Bringt etwas"],[1,"Feinschliff"]].forEach(([w,t])=>{ p.append(el("div","cat",t)); L.filter(x=>x.w===w).forEach(x=>{ const r=el("div","potR "+(x.ok==null?"q":x.ok?"y":"n")), d=el("div"); d.append(el("b",null,x.t),el("small",null,x.sub)); if(x.ok==null||x.v!=null&&x.ask) d.append(chipRow(x.ask[0],x.v,v=>{ const q=CO().pot; if(v==null) delete q[x.id]; else q[x.id]=v; persist(); draw(); })); r.append(el("i",null,x.ok==null?"?":x.ok?"✓":"!"),d); p.append(r); }); }); p.append(el("div","note","Vor neuen Nahrungsergänzungen bei Krankheiten oder Medikamenten bitte in der Praxis fragen.")); p.scrollTop=y; }; draw(); }); }
+{ const f=openCoach; openCoach=function(){ f.apply(this,arguments); const g=$("pane").querySelector(".coGrid"); if(!g) return; const b=btnEl("addTile","",()=>{ closeSheet(); setTimeout(openPot,240); }); b.append(el("span","ae","🔋"),el("b",null,"Dein Potenzial")); g.prepend(b); }; }
+{ const f=coSaid; coSaid=function(){ const L=f(); return L.length>24?L.slice(0,10).concat(L.slice(-30).sort(()=>Math.random()-.5).slice(0,14)):L; }; }
+
+// ---------- Zeitfresser: wie viel Zeit für Apps wie TikTok draufgeht. Alles bleibt auf diesem Handy, nicht in Konto oder Sicherung
+const ZP=isNative?plug("ScreenTime"):window.__ZT||null, ZAPPS={"com.zhiliaoapp.musically":"TikTok","com.ss.android.ugc.trill":"TikTok","com.instagram.android":"Instagram","com.google.android.youtube":"YouTube","com.snapchat.android":"Snapchat"};
+let ZT={on:0,no:0,lvl:"frech",limit:60,apps:Object.keys(ZAPPS),days:{},names:{}}, zAt=0, zAll={}, zOk=null; const zTake=t=>{ try{ const z=JSON.parse(t||"null"); if(z&&typeof z==="object"&&!Array.isArray(z)) ZT=Object.assign(ZT,z); }catch(e){} if(!Array.isArray(ZT.apps)) ZT.apps=Object.keys(ZAPPS); ["days","names"].forEach(k=>{ if(!ZT[k]||typeof ZT[k]!=="object") ZT[k]={}; }); };
+let zReady=!isNative; if(isNative&&ZP) ZP.load().then(r=>zTake(r&&r.v)).catch(()=>{}).then(()=>{ zReady=true; render(); }); else zTake((()=>{ try{ return localStorage.getItem("wa_zeit"); }catch(e){ return null; } })());
+const zSave=()=>{ if(!zReady) return; if(isNative) ZP.save({v:JSON.stringify(ZT)}).catch(()=>{}); else lsSet("wa_zeit",JSON.stringify(ZT)); }, zName=p=>ZAPPS[p]||ZT.names[p]||p.split(".").pop(), zDay=d=>{ const x=ZT.days[d]; return x?ZT.apps.reduce((a,p)=>a+(x[p]||[]).reduce((q,v)=>q+v,0),0):null; }, zT=m=>{ m=Math.round(m); return m<60?m+" Min.":Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":""); };
+function zLate(n){ if(!ZT.on) return null; const L=[]; for(let i=1;i<=n;i++){ const x=ZT.days[addDays(calToday(),-i)]; if(x) L.push(ZT.apps.reduce((a,p)=>a+(x[p]?x[p][23]+x[p][0]+x[p][1]+x[p][2]+x[p][3]:0),0)); } return L.length>=3?L.reduce((a,b)=>a+b,0)/L.length:null; }
+const zLvl=()=>ZT.lvl==="brutal"&&healthFlags().ed?"normal":ZT.lvl;
+const ZL={normal:["{t} heute. Willst du das so?","{t} sind weg. Der Rest vom Tag gehört dir.","Mit {t} ginge auch ein Spaziergang und eine warme Mahlzeit."],
+ frech:["{t} gewischt. Dein Daumen hat Muskelkater, der Rest von dir nicht.","{t} fremden Leuten beim Leben zugeschaut. Wie war deins so?","{t}. Der Algorithmus sagt danke, dein Ziel eher nicht.","Fun Fact: In {t} hätte dein Eiweiß dreimal gekocht werden können.","{t} Bildschirm. Die Hantel fragt, ob du noch weißt, wo sie wohnt."],
+ brutal:["{t} in die Tonne getreten. Kommen nie wieder.","{t}. Kannst du dich an drei Videos davon erinnern? Eben.","Keine Zeit fürs Training, aber {t} fürs Wischen. Erzähl mir mehr.","{t} für nichts. Kein Muskel, kein Geld, kein Schlaf. Nur Akku leer.","Du wolltest nur kurz gucken. Das war vor {t}.","{t} verbrannt. Die Ausrede mit der wenigen Zeit ist damit offiziell tot."]};
+function zSay(){ const k=calToday(), m=zDay(k)||0, y=zDay(addDays(k,-1)), h=m/60, lv=zLvl(), T=[], tr=Math.floor(m/60), did=state.train.log.some(e=>e.d===k&&e.u!=="P"&&!e.skip); if(m<20) return y>90?"Bisher fast nichts. Gestern waren es "+zT(y)+". Genau so bleiben.":"Bisher sauber. Handy weg, Leben an."; if(ZT.limit&&m<ZT.limit*.6) return zT(m)+", noch im grünen Bereich."+(did?" Und trainiert hast du auch. Stark.":"");
+  const L=ZL[lv].slice(); if(tr>=1&&!did&&lv!=="normal") L.push("{t}. Das "+(tr===1?"war ein Training":"waren "+tr+" Trainings")+". Gemacht hast du heute null."); if(did&&lv!=="normal") L.push("{t} gewischt, aber trainiert hast du. Das lasse ich gerade noch so durchgehen."); const n=ZT.days[k]?ZT.apps.reduce((a,p)=>a+(ZT.days[k][p]?ZT.days[k][p].slice(0,5).reduce((q,v)=>q+v,0):0),0):0; if(n>20&&state.shift[k]!=="nacht"&&state.shift[addDays(k,-1)]!=="nacht") L.push("Nach Mitternacht noch "+zT(n)+" gescrollt und jetzt müde? Wer hätte das gedacht."); return L[(parseKey(k).getDate()*7+Math.floor(m/45))%L.length].replace("{t}",zT(m)); }
+async function zSync(force){ if(!ZP||!ZT.on||!force&&Date.now()-zAt<3e5) return; zAt=Date.now(); try{ const s=await ZP.status(); zOk=!!s.ok; if(!zOk){ renderZeit(); return; } const r=await ZP.usage({days:7}); zAll={}; Object.entries(r.days||{}).forEach(([d,A])=>{ const o=ZT.days[d]=ZT.days[d]||{}; Object.entries(A).forEach(([p,H])=>{ if(!Array.isArray(H)||H.length!==24) return; const M=H.map(x=>Math.round(x/6)/10); zAll[p]=(zAll[p]||0)+M.reduce((a,b)=>a+b,0); if(ZT.apps.includes(p)){ const old=o[p]; o[p]=old&&d!==calToday()&&old.reduce((a,b)=>a+b,0)>M.reduce((a,b)=>a+b,0)?old:M; } }); }); Object.assign(ZT.names,Object.fromEntries(Object.entries(r.names||{}).filter(([p])=>ZT.apps.includes(p)))); zNames=r.names||{}; Object.keys(ZT.days).sort().slice(0,-60).forEach(d=>{ delete ZT.days[d]; }); zSave(); zConf(); renderZeit(); }catch(e){ console.warn(e); } }
+let zNames={}; const zConf=()=>{ if(ZP&&zReady) ZP.config({on:!!ZT.on,limit:ZT.limit||0,apps:ZT.apps,texts:ZL[zLvl()]}).catch(()=>{}); };
+async function zOn(){ ZT.on=1; ZT.no=0; zSave(); zConf(); try{ const s=await ZP.status(); zOk=!!s.ok; if(!zOk){ toast("Such Winterarc in der Liste und schalte den Zugriff ein"); await ZP.open(); } }catch(e){} zSync(true); render(); }
+function zBars(n){ const b=el("div","zfBars"), D=[]; for(let i=n-1;i>=0;i--) D.push(addDays(calToday(),-i)); const V=D.map(zDay), mx=Math.max(60,ZT.limit||0,...V.map(x=>x||0)); D.forEach((d,i)=>{ const c=el("div"), z=el("i"); z.style.height=Math.max(2,Math.round((V[i]||0)/mx*56))+"px"; if(ZT.limit&&V[i]>ZT.limit) z.className="over"; c.append(z,el("small",null,parseKey(d).toLocaleDateString("de-DE",{weekday:"short"}).replace(".",""))); c.setAttribute("aria-label",fmtDate(d)+": "+(V[i]==null?"keine Daten":zT(V[i]))); b.append(c); }); return b; }
+function renderZeit(){ const f=$("scFeel"); if(!f||!ZP||!zReady) return; const c=cardAt("zeitCard",$("coachCard")||f); c.innerHTML=""; c.hidden=!ZT.on&&!!ZT.no; if(c.hidden) return; const h=el("div","between"); h.append(el("h3",null,"⏳ Zeitfresser")); c.append(h);
+  if(!ZT.on){ c.append(el("div","note","Wie viel Zeit fressen TikTok, Instagram, YouTube und Snapchat? Ich zähle mit und sage es dir ins Gesicht. Bleibt nur auf deinem Handy.")); const r=el("div","row"); r.append(btnEl("btn small","Einschalten",zOn),btnEl("btn small ghost","Nein danke",()=>{ ZT.no=1; zSave(); render(); toast("Findest du später im Profil"); })); c.append(r); return; }
+  h.append(btnEl("link","Öffnen ›",openZeit)); if(zOk===false){ c.append(el("div","note","Android braucht noch deine Freigabe: Nutzungsdatenzugriff für Winterarc einschalten."),btnEl("btn small","Freigeben",()=>ZP.open().catch(()=>{}))); return; } const m=zDay(calToday()); c.append(el("div","zfBig"+(ZT.limit&&m>ZT.limit?" over":""),m==null?"Zähle …":zT(m)),el("div","zfSay",m==null?"Gleich siehst du die Wahrheit.":zSay())); }
+function openZeit(){ openSheet(p=>{ const draw=()=>{ const y=p.scrollTop; p.innerHTML=""; sheetHead(p,"⏳ Zeitfresser"); const k=calToday(), W=[]; for(let i=1;i<=7;i++){ const v=zDay(addDays(k,-i)); if(v!=null) W.push(v); } const s=W.reduce((a,b)=>a+b,0), av=W.length?s/W.length:0; p.append(el("div","zfBig",zT(zDay(k)||0)),el("div","zfSay",zSay()),zBars(7)); if(W.length>=3) p.append(el("div","alert","Schnitt "+zT(av)+" am Tag. Aufs Jahr sind das "+Math.round(av*365/60/24)+" volle Tage, rund um die Uhr. Oder "+de(Math.round(av*365/60))+" Trainings.")); p.append(el("div","cat","Heute")); const T=ZT.days[k]||{}; const by={}; ZT.apps.forEach(a=>{ const v=(T[a]||[]).reduce((q,x)=>q+x,0); by[zName(a)]=(by[zName(a)]||0)+v; }); const E=Object.entries(by).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]); if(!E.length) p.append(el("div","note","Noch nichts.")); E.forEach(([n,v])=>{ const r=el("div","between zfRow"); r.append(el("b",null,n),el("span","num",zT(v))); p.append(r); });
+      p.append(el("div","cat","Limit am Tag"),chipRow([[30,"30 Min."],[60,"1 Std."],[90,"1,5 Std."],[120,"2 Std."],[0,"keins"]],ZT.limit,v=>{ ZT.limit=v==null?0:v; zSave(); zConf(); draw(); }),el("div","note","Drüber? Dann meldet sich Winterarc, höchstens zweimal am Tag. Dafür müssen Mitteilungen erlaubt sein.")); p.append(el("div","cat","Ton"),chipRow([["normal","normal"],["frech","frech"]].concat(healthFlags().ed?[]:[["brutal","brutal"]]),zLvl(),v=>{ ZT.lvl=v||"normal"; zSave(); zConf(); draw(); }));
+      p.append(el("div","cat","Welche Apps zählen")); const X=[...new Set(ZT.apps.filter(a=>ZT.days[k]&&ZT.days[k][a]||zAll[a]||ZAPPS[a]).concat(Object.entries(zAll).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0])))], nm=a=>ZAPPS[a]||zNames[a]||zName(a), seen={}; const O=X.filter(a=>{ const n=nm(a); if(seen[n]) return false; seen[n]=1; return true; }); p.append(chipRow(O.map(a=>[a,nm(a)]),O.filter(a=>ZT.apps.includes(a)),v=>{ const S=new Set(v||[]); if(S.has("com.zhiliaoapp.musically")) S.add("com.ss.android.ugc.trill"); ZT.apps=[...S]; ZT.apps.forEach(a=>{ if(zNames[a]) ZT.names[a]=zNames[a]; }); zSave(); zConf(); zSync(true).then(()=>{ if(p.isConnected&&!$("sheet").hidden&&p.querySelector(".zfBig")) draw(); }); },1)); p.append(btnEl("link danger","Ausschalten und Daten löschen",()=>{ ZT=Object.assign(ZT,{on:0,no:1,days:{},names:{}}); zSave(); zConf(); closeSheet(); render(); toast("Zeitfresser ist aus"); }),el("div","note","Nur Zeit je App, keine Inhalte. Bleibt auf diesem Handy, nicht in Konto oder Sicherung.")); p.scrollTop=y; }; draw(); }); }
+{ const f=openProfile; openProfile=function(){ f.apply(this,arguments); const L=$("pane").querySelector(".profList"); if(!L||!ZP) return; const b=btnEl("profRow","",()=>{ closeSheet(); setTimeout(()=>ZT.on?openZeit():zOn(),240); }); b.append(el("span","profIc","⏳")); const m=el("span","profTx"); m.append(el("b",null,"Zeitfresser"),el("small",null,ZT.on?"Zeit für TikTok und Co.":"Einschalten")); b.append(m,el("span","profGo","›")); L.append(b); }; }
+{ const f=render; render=function(){ f.apply(this,arguments); try{ if(tab==="training") trDress(activeDay()); if(tab==="heute"){ renderZeit(); zSync(); } }catch(e){ console.error(e); } }; }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) zSync(zOk===false||Date.now()-zAt>6e4); });
+{ const f=hlSave; hlSave=function(){ const r=f.apply(this,arguments); if(ZT.on) zConf(); return r; }; }
+{ const f=rememberFood; rememberFood=function(m){ if(m&&shopCode(m.code)) state.myfoods=state.myfoods.filter(x=>!(x.n===m.n&&shopCode(x.code)&&shopKey(x.code)===shopKey(m.code))); return f.apply(this,arguments); }; }
+AREAS.zeitCard="Zeitfresser"; delete AREAS.weekStripCard;
+
+// ---------- Wecker „Brutal“: aus geht nur mit einem Barcode außerhalb vom Bett oder mit echten Schritten
+{ const f=waCfg; waCfg=function(){ const r=f.apply(this,arguments), c=state.alarmCfg; return Object.assign(r,{out:c.out==="steps"?"steps":"code",code:typeof c.code==="string"?c.code:"",flash:c.flash!==false,recheck:c.recheck!==false,freeN:c.freeN!==false}); }; }
+waSync=async function(force){ if(!WA) return; const c=waCfg(), br=x=>c.mode==="brutal"&&(!c.freeN||["frueh","spaet","nacht"].includes(state.shift[x.d])), list=c.on?waDesired().filter(x=>!x.skip).map(x=>({id:x.id,at:x.at,label:x.label,br:br(x)})):[], key=JSON.stringify([list,c]); if(!force&&key===waLast) return; waLast=key; try{ await WA.sync({alarms:list,cfg:{snooze:c.snooze,maxSnooze:c.maxSnooze,mode:c.mode,ramp:c.ramp,minVol:0.9,sound:c.sound,tasks:c.tasks,out:c.out,code:c.code,steps:40,flash:c.flash,recheck:c.recheck}}); }catch(e){ console.error(e); } };
+function brutalRows(card,c,set){ const box=el("div","brBox"); card.append(box); box.append(el("b",null,"🔥 Liegen bleiben ist vorbei"),el("div","note","Volle Lautstärke, jeden Tag andere schrille Töne, kein Schlummern. Aus geht nur, wenn du aufstehst.")); box.append(el("span","label","Womit geht er aus?")); const s=el("div","seg"); [["code","📷 Barcode"],["steps","🚶 40 Schritte"]].forEach(([v,t])=>{ const b=btnEl("",t,async()=>{ if(v==="steps"){ try{ const r=await WA.askSteps(); if(!r.stepSensor){ toast("Dein Handy hat keinen Schrittsensor. Nimm den Barcode."); return; } if(!r.steps){ toast("Ohne die Freigabe kann ich keine Schritte zählen"); return; } }catch(e){} } set("out",v); }); b.setAttribute("aria-pressed",c.out===v?"true":"false"); s.append(b); }); box.append(s);
+  if(c.out==="code"){ box.append(el("div","note",c.code?"Festgelegt: Code mit … "+c.code.slice(-4)+". Lass das Teil dort stehen, wo du hin sollst.":"Such dir etwas im Bad oder in der Küche, zum Beispiel Zahnpasta oder Kaffee. Morgens musst du genau das scannen."),btnEl("btn wide"+(c.code?" ghost":""),c.code?"Anderen Barcode festlegen":"Barcode festlegen",async()=>{ const x=await readCode(); if(!x) return; set("code",String(x)); toast("Gemerkt. Teste ihn jetzt einmal mit dem Probealarm."); })); if(!c.code) box.append(el("div","alert bad","Noch kein Barcode festgelegt. Bis dahin zählen Schritte oder Rechenaufgaben.")); } else box.append(el("div","note","Du läufst 40 Schritte mit dem Handy in der Hand. Bleibst du stehen, wird es wieder laut. Schütteln im Bett zählt nicht."));
+  toggleRow(box,"Kontrolle danach",c.recheck,()=>set("recheck",!c.recheck),"Fragt nach 5 und 10 Minuten: Bist du wach? Ohne Antwort geht es nach einer Minute voll weiter"); toggleRow(box,"Blitzlicht blinkt",c.flash,()=>set("flash",!c.flash),"Langsam an und aus. Bei Lichtempfindlichkeit ausschalten"); toggleRow(box,"An freien Tagen normal",c.freeN,()=>set("freeN",!c.freeN),"Brutal nur bei Früh, Spät und Nacht");
+  box.append(el("div","note","Für Notfälle gibt es unten einen Notausgang mit 10 schweren Rechenaufgaben. Bei einem Anruf wird er leise. Handy ausschalten kann ich nicht verhindern, nach dem Neustart klingelt er aber weiter. Mach vor der ersten Nacht einen Probealarm und stell in den ersten Tagen zusätzlich deinen Handywecker.")); }
 
 // ---------- Start
 (async function(){
